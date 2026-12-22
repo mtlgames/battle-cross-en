@@ -1,0 +1,6 @@
+# cold boot: Start skips the attract intro to the title, Start again opens the first menu
+900 -
+6 start
+200 -
+6 start
+300 -
