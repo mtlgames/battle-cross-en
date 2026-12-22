@@ -51,6 +51,7 @@ def test_writes_stay_in_their_places(rom, english):
     allowed += size(28 * 64, 0x03BE47, 0x03C647) + size(14, 0x09F32F) + size(10, 0x09FAFF)  # odds, grid, absent, The End
     allowed += [range(a, a + 2 + 2 * rom[a + 1]) for a in (0x09F8FA, 0x09F910, 0x09F926, 0x09F93C)]  # praise
     allowed += size(1, 0x09B29C)  # the first O of FWOOOO
+    allowed += size(2, 0x03AE09, 0x03AE11, 0x03AE19, 0x03AE21, 0x03AE29)  # the edge colour of the story stage's text
     at = 0x09F27E  # Oyaji's tips
     for _ in range(6):
         allowed.append(range(at + 2, at := at + 2 + rom[at + 1]))

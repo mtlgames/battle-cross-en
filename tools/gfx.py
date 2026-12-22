@@ -23,7 +23,7 @@ FONTS = Path(__file__).resolve().parents[1] / "fonts"
 FACES = {"tiny": ("Tiny5.ttf", 8), "small": ("Silkscreen-Regular.ttf", 8), "bold": ("Silkscreen-Bold.ttf", 8),
          "start": ("Silkscreen-Bold.ttf", 8, 1.4),
          "text": ("Jersey10-Regular.ttf", 16), "label": ("Jersey20-Regular.ttf", 17), "title": ("Jersey20-Regular.ttf", 34),
-         "button": ("Jersey20-Regular.ttf", 17, 1.5), "card": ("Jersey20-Regular.ttf", 68), "slogan": ("Bangers-Regular.ttf", 18),
+         "tall": ("Jersey10-Regular.ttf", 16, 1.5), "button": ("Jersey20-Regular.ttf", 17, 1.5), "card": ("Jersey20-Regular.ttf", 68), "slogan": ("Bangers-Regular.ttf", 18),
          "roar": ("Jersey20-Regular.ttf", 28, .8), "roaring": ("Jersey20-Regular.ttf", 34, .67),
          "slogan20":("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan34": ("Bangers-Regular.ttf", 34)}
 AROUND = [(-1, 0), (1, 0), (0, -1), (0, 1)]

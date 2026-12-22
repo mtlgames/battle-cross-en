@@ -9,30 +9,30 @@
   "id": "party_01",
   "box": "party",
   "jp": "　　　　　　　　　　　　人[000:056][000:056]であそぶ　　　　　　",
-  "en": "            Players"
+  "en": "            Playing"
  },
  {
   "id": "party_02",
   "box": "party",
   "jp": "　　　　　　　　　　　レ~ス　　あそぶ　　　　　　",
-  "en": "            Races"
+  "en": "           -Race Match"
  },
  {
   "id": "party_03",
   "box": "party",
   "jp": "　　　　　　　　レ~ス　　スタ~ト　　　　　　　　",
-  "en": "        Start the Race"
+  "en": "         Start the Race"
  },
  {
   "id": "party_04",
   "box": "party",
   "jp": "　　　マルチプレイヤ<thin>5　ないよ　　　　",
-  "en": "   Multiplayer 5?"
+  "en": "     Multiplayer 5?"
  },
  {
   "id": "party_05",
   "box": "party",
   "jp": "　　　　　コントロ~ラ~　　　　　　　こ　　　　",
-  "en": "     Controllers"
+  "en": "      Controllers"
  }
 ]

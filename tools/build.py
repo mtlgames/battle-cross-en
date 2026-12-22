@@ -30,6 +30,8 @@ KANA_TILES, PAGE_TILE = 0x1C0, 0xCE  # asm/text.asm: the page buffer is CE-1BF, 
 ART = 0x1FA000  # file offset where graphics blocks that outgrew their place go: behind the text of the marker ROM (ends 1F9CFF)
 CODES, TILES = 0xA18000, 0xA28000 # string codes (one bank, asm/text.asm: !CODE_BANK), page tiles
 POINTERS = {0x92E8D9: "pad_00", 0x9290D9: "menu_04"}  # strings the code names itself (LDA #address)
+OUTLINED = "story", "grandprix"  # boxes on the story stage: its audience shows between the letters, so they get a black edge
+STAGE_PALETTES = 0x3AE09  # colour 1 of the stage's text palettes 0-4 (the original's smoothing), 8 bytes apart
 FOX = "The quick brown fox jumps over the lazy dog, 0123456789 times! " * 3
 
 
@@ -114,9 +116,10 @@ def put_pages(rom, out, game_font, script):
     """Draw every string, store codes and tiles, and point the tables at them."""
     boxes, code_at, tile_at, new = extract.boxes(), CODES, TILES, {}
     for g, name, a, rows, _ in extract.strings(rom):
-        px = boxes[extract.box(g, name, rows)]
+        box = extract.box(g, name, rows)
+        px = boxes[box]
         try:
-            codes, tiles = vwf.page(game_font, script.get(name) or marker(game_font, name, px), px)
+            codes, tiles = vwf.page(game_font, script.get(name) or marker(game_font, name, px), px, box in OUTLINED)
         except ValueError as e:
             raise ValueError(f"{name}: {e}") from None
         if (tile_at & 0x7FFF) + len(tiles) > 0x8000:
@@ -144,10 +147,19 @@ def put_pages(rom, out, game_font, script):
         assert new[slots[s]] == new[name], f"{s:06X} does not name {name}"
     for s, a in slots.items():
         out[off(s):off(s) + 2] = new[a].to_bytes(2, "little")
+    return {name: CODES & 0xFF0000 | a for name, a in new.items() if isinstance(name, str)}
 
 
-def english(rom: bytes, script: dict) -> bytes:
-    """script: {id: English}; an id without any shows its marker."""
+def tile_addresses(rom, built):
+    """{id: address the game reads a label or map line from}; a packed map: where its block starts."""
+    loaded = {off(old & 0x7FFFFF): new for (_, _, old), (_, _, new) in zip(lz.blocks(rom), lz.blocks(built))}
+    cpu = lambda o: 0x808000 | o // 0x8000 << 16 | o % 0x8000
+    return {name: cpu(top[0]) if block is None else loaded[block] | 0x800000
+            for _, name, block, top, *_ in extract.tile_lines(rom, extract.blocks(rom))}
+
+
+def english(rom: bytes, script: dict, where: dict | None = None) -> bytes:
+    """script: {id: English}; an id without any shows its marker. where: gets {id: address} for textcover.py."""
     out = bytearray(rom) + b"\xFF" * len(rom)
     out[0x7FD7] += 1  # header: 2 MB
     at = next(off(src & 0x7FFFFF) for i, _, src in lz.blocks(rom) if i == FONT)
@@ -155,8 +167,12 @@ def english(rom: bytes, script: dict) -> bytes:
     font = bytearray(game)
     font[:KANA_TILES * 16] = bytes(KANA_TILES * 16)
     blocks = put_labels(rom, out, font, script) | {at: font}
-    put_pages(rom, out, game, script)
+    pages = put_pages(rom, out, game, script)
+    for o in range(STAGE_PALETTES, STAGE_PALETTES + 5 * 8, 8):
+        out[o:o + 2] = b"\0\0"
     put_blocks(rom, out, gfx.redraw(rom, blocks, out))
+    if where is not None:
+        where |= pages | tile_addresses(rom, out)
     return bps.snes_checksum(assemble(bytes(out)))[0]
 
 
@@ -201,5 +217,11 @@ if __name__ == "__main__":
     path = OUT.with_name("battle-cross_marker.sfc") if markers else OUT
     path.unlink(missing_ok=True)  # a failed build must not leave a stale ROM
     path.parent.mkdir(exist_ok=True)
-    path.write_bytes(english(ROM.read_bytes(), dict(t.split("=", 1) for t in args.text) if markers else extract.english()))
+    where = {}
+    path.write_bytes(english(ROM.read_bytes(), dict(t.split("=", 1) for t in args.text) if markers else extract.english(), where))
+    if not markers:
+        rows = "".join(f"{name}\t{a:X}\n" for name, a in where.items())
+        path.with_name("strings.tsv").write_text(rows, encoding="utf-8", newline="\n")  # warp.lua logs the ones a scene reads
+        rows = "id\tgroup\tjp\ten\n" + "".join("\t".join((e["id"], e["box"], e["jp"], e["en"])) + "\n" for e in extract.entries())
+        path.with_name("text.tsv").write_text(rows, encoding="utf-8", newline="\n")  # qa_gate.py: which scenes a text change touches
     print(f"built {path.relative_to(ROOT).as_posix()}")

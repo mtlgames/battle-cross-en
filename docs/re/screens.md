@@ -29,6 +29,10 @@ The demo flag `$06BE` with timer `$0CF4` (16-bit, frames) reaches that exit by i
 Driver kinds `$06CC+n`: 0 player, 1 computer, 3 nobody. Course `$06BA`, 0-9 in the order of the name table `$93:B8AA`; 9 (かくし)
 only opens while L or R is held on the course page (battle `$92:A7A1`, trial `$92:F2F2`).
 
+Start pauses (`$81:864C`): RETIRE? YES/NO, drawn in English by the original; `$071A` = 1 while YES is picked, and leaving that way
+skips the results (trial: back to its menu, `$92:F208`). Trial panel: `$1C34` dots points, `$1474` hits, `$147A` time points, each up
+to 100. Party mode: `$1C2E` players (one digit), purses `$3000+5n`, five digits; `$0153` nonzero = a multitap is plugged in.
+
 ## Grand prix
 
 - `$1C2F` chapter, `$1C30` racers cleared (bits 0-3), `$1C32` course, `$1C34+n` points, `$1B69` stage count.

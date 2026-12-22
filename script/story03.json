@@ -93,13 +93,13 @@
   "id": "story03_17",
   "box": "story",
   "jp": "「へへへへへ　　　<n>　（じゅるじゅる）」<n><speed1>　　　　　　　　　　　　　　　<speed4><speed15><sweat><speed4><n><n>",
-  "en": "\"Heh heh heh heh heh.<n> (Slurp, slurp.)\"<n><speed15><sweat><speed4>"
+  "en": "\"Heh heh heh heh heh.<n> (Slurp, slurp.)\"<speed15><sweat><speed4>"
  },
  {
   "id": "story03_18",
   "box": "story",
   "jp": "<つよし><n>「おひるごはん　　<n>　まだかな？」<n><n>",
-  "en": "<tsuyoshi><n>\"Is it lunchtime<n> yet?\""
+  "en": "<tsuyoshi><n>\"Is it lunchtime yet?\""
  },
  {
   "id": "story03_19",

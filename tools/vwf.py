@@ -52,12 +52,12 @@ def glyph(c):
 
 
 def symbol(font, tag):
-    """A symbol of the game's font block as glyph() gives it (its brightest colour only)."""
+    """A symbol of the game's font block as glyph() gives it (its two brighter colours: one alone made the drop an arrow)."""
     rows = []
     for half in SYMBOLS[tag]:
         for y in range(8):
             rows.append([i * 8 + x for i, t in enumerate(half) for x in range(8)
-                         if font[t * 16 + y * 2] & font[t * 16 + y * 2 + 1] & 0x80 >> x])
+                         if font[t * 16 + y * 2 + 1] & 0x80 >> x])
     return rows, 8 * len(SYMBOLS[tag][0]) + 1
 
 
@@ -79,11 +79,21 @@ def width(font, line):
 
 
 def two_planes(rows):
-    """8 bytes of pixels as a 2bpp tile in colour 3."""
+    """Bytes of pixels as 2bpp tiles in colour 3."""
     return bytes(b for r in rows for b in (r, r))
 
 
-def draw_line(font, line, px):
+def outlined(ink, x):
+    """Tiles of cell x of a line ({cell: 16 rows}): letters in colour 3, a one-pixel edge in colour 1. Only cells with ink
+    are drawn, so an edge that would need a cell of its own is left out."""
+    none = [0] * 16
+    wide = [a << 16 | b << 8 | c for a, b, c in zip(*(ink.get(i, none) for i in (x - 1, x, x + 1)))]
+    wide = [r << 1 | r | r >> 1 for r in wide]
+    edge = [(a | b | c) >> 8 & 0xFF for a, b, c in zip([0] + wide, wide, wide[1:] + [0])]
+    return bytes(b for e, r in zip(edge, ink[x]) for b in (e, r))
+
+
+def draw_line(font, line, px, outline=False):
     """(codes, tiles) with cell codes counted from 0 in this line."""
     pen = max(0, (px - width(font, line)) // 2) if line.startswith("<center>") else 0
     ink, events, speed = {}, [], None  # events: (cell they come before, code)
@@ -135,14 +145,15 @@ def draw_line(font, line, px):
         if x in ink:
             skip()
             codes.append(len(tiles) // 32)
-            tiles += two_planes(ink[x][:8]) + two_planes(ink[x][8:])
+            tiles += outlined(ink, x) if outline else two_planes(ink[x])
         else:
             blank += 1
     return codes, tiles
 
 
-def page(font, text, px):
-    """(codes, tiles) of a string; font: the game's unpacked font block, px: the width of each row of the box."""
+def page(font, text, px, outline=False):
+    """(codes, tiles) of a string; font: the game's unpacked font block, px: the width of each row of the box.
+    outline: colour 1 around the letters, for the boxes whose palettes have black there (build.OUTLINED)."""
     lines = text.removesuffix(NL).split(NL)
     if len(lines) > len(px):
         raise ValueError(f"{len(lines)} lines, the box has {len(px)}")
@@ -150,7 +161,7 @@ def page(font, text, px):
     for i, (line, room) in enumerate(zip(lines + [""] * (len(px) - len(lines)), px)):
         if (w := width(font, line)) > room:
             raise ValueError(f"line {i + 1} is {w} px wide, the box {room}: {line}")
-        c, t = draw_line(font, line, room)
+        c, t = draw_line(font, line, room, outline)
         codes += [number(x + len(tiles) // 32) if x < 0xA0 else x for x in c] + [0xFF]
         tiles += t
     if len(tiles) > CELLS * 32 or len(codes) > MAX_CODES:

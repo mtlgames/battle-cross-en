@@ -341,6 +341,28 @@ local function trial(score) -- a trial race, then its result panel and the comme
   result(0x0A)
 end
 
+local function pause(menus, quit) -- a race, then its pause panel; quit: leave the race there ($071A = 1)
+  menus()
+  press("start")
+  till(in_race)
+  wait(400)
+  press("start")
+  if quit then
+    poke(0x071A, 1)
+    press("start")
+  end
+end
+
+local function rich() -- 99999 in every player's purse ($3000, five digits each) once the odds grid is up
+  local done = false
+  L.on_frame(function()
+    if not done and peek(0x1C92) == 0x21 then
+      for i = 0, 24 do poke(0x3000 + i, 9) end
+      done = true
+    end
+  end)
+end
+
 local SCENES = {
   title = function() till(function() return peek(0x1C23) == 0x04 end) press("start") till(function() return peek(0x1B65) == 1 end) end,
   menu_battle = function() menu() end,
@@ -356,10 +378,21 @@ local SCENES = {
     wait(120)
     press("start")
     till(in_race)
+    wait(200) -- the coffee mugs
+    for i = 1, 6 do
+      wait(14)
+      L.shot(string.format("absent_%02d.png", i))
+    end
   end,
   courses = courses,
   battle_result =function() battle_end(FIRST, 0) end,
   party_setup = function() party() end,
+  party_races = function() -- the second line's prompt, with a multitap plugged in
+    L.on_read(0x7E0153, 0x7E0153, function() return 1 end)
+    party()
+    wait(20)
+    press("down")
+  end,
   bet_hello = function() party({}) end,
   bet = function() party({ bet = true }) end,
   bet_faces = function() -- all six conditions at once; the game draws them by chance
@@ -374,6 +407,19 @@ local SCENES = {
   trial_menu = function() menu(2) screen(2) end,
   trial_help = function() menu(2) screen(2) wait(60) press("down") press("start") screen(9) end,
   trial_race = function() menu(2) screen(2) wait(60) press("start") till(in_race) end,
+  race_pause = function() pause(function() battle({ 0, 1, 1, 1, 1, 1 }) wait(120) end) end,
+  trial_quit = function() pause(function() menu(2) screen(2) wait(60) end, true) result(2) wait(60) end, -- back on the menu
+  trial_max = function() -- the longest numbers the panel can get
+    L.on_exec(0x92F205, 0x92F205, function()
+      for a, v in pairs({ [0x1C34] = 100, [0x1C35] = 0, [0x1474] = 100, [0x1475] = 0, [0x147A] = 100 }) do poke(a, v) end
+    end)
+    trial()
+  end,
+  bet_max = function() -- five players with 99999 each
+    rich()
+    L.on_exec(0x92C8E5, 0x92C8E5, function() poke(0x1C2E, 5) end)
+    bet_grid({ amount = true })
+  end,
   trial_result0 = function() trial(50) end,
   trial_result1 = function() trial(150) end,
   trial_result2 = function() trial(250) end,
@@ -427,6 +473,25 @@ local function run()
   if group and not SCENES[SCENE] then return view({ group }) end
   if not SCENES[SCENE] then error("warp.lua: no scene " .. SCENE) end
   SCENES[SCENE]()
+end
+
+-- Text coverage: log "TEXT <address>" the first time the game reads a string of build/strings.tsv (English build only)
+if rom(0x92E574) == 0x22 then
+  local new, banks = {}, {}
+  for line in io.lines(ROOT .. "build/strings.tsv") do
+    local a = tonumber(line:match("\t(%x+)$"), 16)
+    new[a] = true
+    local b = banks[a >> 16] or { a, a }
+    banks[a >> 16] = { math.min(a, b[1]), math.max(a, b[2]) }
+  end
+  for _, b in pairs(banks) do
+    L.on_read(b[1], b[2], function(a)
+      if new[a] then
+        new[a] = nil
+        L.log(string.format("TEXT %X f%d", a, L.frame))
+      end
+    end)
+  end
 end
 
 -- No SCENE, WIN=1 or LOSE=1: end every race of a normal game (any driver kinds) after a second

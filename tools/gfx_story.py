@@ -35,8 +35,8 @@ def hooray(c):  # やったネ, either side of him
     c.heal((66, 16, 96, 48), {1, 5, 12, 13})
     c.heal((61, 32, 66, 40), {5, 12, 13})
     c.shape([(60, 37), (95, 55), (95, 63), (60, 39)], 5, on={4, 15})
-    c.text(1, 21, "HOO", 5, "slogan20", edge=12, around=SHADOW)
-    c.text(64, 21, "RAY!", 5, "slogan20", edge=12, around=SHADOW)
+    c.text(3, 21, "HOO", 5, "button", edge=12, around=SHADOW)
+    c.text(94, 21, "RAY!", 5, "button", edge=12, around=SHADOW, align="r")
 
 
 def card(c):  # お店 きてね
@@ -71,7 +71,7 @@ def win(c):  # かち
     c.heal((74, 0, 96, 13), {1, 2})
     c.heal((82, 10, 94, 19), {1, 2})
     c.text(4, 4, "WE", 1)
-    c.text(94, 2, "WIN!", 1, align="r")
+    c.text(94, 2, "WIN", 1, align="r")  # a ! would push the W behind Oyaji's headband
 
 
 def sunset(c):  # きゅ〜 ぐるるる
@@ -115,8 +115,8 @@ def easy(c):  # よゆう よゆう かかって こんかい
     c.heal((0, 42, 37, 60), {2, 3, 15, 4})
     c.heal((58, 42, 96, 58), {2, 3, 15, 4})
     c.heal((66, 58, 96, 63), {2, 3, 15, 4})
-    c.text(17, 3, "TOO", 7, "slogan22", edge=6, around=SHADOW, align="c")
-    c.text(95, 5, "EASY!", 7, "slogan", edge=6, around=SHADOW, align="r")
+    c.text(17, 5, "TOO", 7, "tall", edge=6, around=SHADOW, align="c")
+    c.text(94, 5, "EASY!", 7, "tall", edge=6, around=SHADOW, align="r")
     c.text(3, 47, "BRING", 15, edge=3)
     c.text(93, 47, "IT ON!", 15, edge=3, align="r")
 
@@ -127,19 +127,23 @@ def manga(c):  # 人生。すなわち 走ること。 ははははは ちくし
     c.fill((88, 31, 96, 34), 15, on={5, 10})
     c.heal((1, 23, 16, 50), {12, 13, 14, 1, 2}, "h")
     c.heal((1, 50, 16, 64), {12, 13}, "h")
-    c.heal((53, 26, 66, 58), {12, 13, 14}, "h")
+    c.fill((53, 26, 64, 44), 15, on={1, 12, 13, 14})
+    c.fill((59, 40, 67, 44), 15, on={1, 12})
+    c.fill((60, 44, 66, 51), 15, on={1, 12, 13, 14})
+    c.fill((61, 51, 69, 64), 15, on={1, 12, 13, 14})
     c.text(49, 2, "LIFE IS", 5, edge=10, around=SHADOW)
     c.text(53, 14, "A RACE.", 5, edge=10, around=SHADOW)
     for i in range(5):
         c.text(9 + i % 2, 23 + i * 6, "HA", 12, "small", align="c")
-    c.text(45, 36, "DARN!", 12, "tiny")
+    c.text(43, 36, "DARN!", 12, "tiny")
 
 
 def tv(c):  # バトルクロス 開催!
     c.heal((11, 5, 81, 16), {5}, "v")
     c.heal((14, 42, 64, 57), {5}, "h")
     c.fill((46, 48, 50, 57), 15)
-    c.text(48, 6, "BATTLE CROSS", 5, align="c")
+    c.text(12, 8, "BATTLE", 5)  # a pixel less than a space between them, and below the round corners
+    c.text(85, 8, "CROSS", 5, align="r")
     c.text(16, 45, "IS ON!", 5, edge=15)
 
 
@@ -283,6 +287,7 @@ def over_tsuyoshi(c):  # げーむ おーばー; くるくる
 
 def over_final(c):  # ゲームオーバー; ほほほ ははは
     c.heal((22, 0, 72, 14), {12})
+    c.heal((19, 0, 22, 6), {12}, "v")  # the first は, up to his hair
     c.heal((0, 41, 96, 64), {8})
     c.fill((0, 52, 96, 64), 12)
     c.fill((0, 41, 18, 64), 12)

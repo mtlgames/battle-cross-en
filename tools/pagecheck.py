@@ -36,7 +36,7 @@ def page(rom, at, rows):
             x, y = 0, y + 1
         elif c < 0xA0:
             for r in range(16):
-                b = rom[tiles + c * 32 + r * 2]
+                b = rom[tiles + c * 32 + r * 2 + 1]  # plane 1: the letters without their black edge
                 ink |= {(x * 8 + k, y * 16 + r) for k in range(8) if b & 0x80 >> k}
             x += 1
         elif c < 0xF0:
