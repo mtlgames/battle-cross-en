@@ -63,7 +63,7 @@
   "id": "story13_10",
   "box": "story",
   "jp": "「さて<speed15>　<speed4><n>　きになる<n>　ヒート2のコースは<speed15>・・・<speed4>」<n><n>",
-  "en": "\"Now<speed15> <speed4><n> for the big question:<n> the course for Heat 2 is<speed15>...<speed4>\""
+  "en": "\"Now,<speed15> <speed4><n> for the big question:<n> the course for Heat 2 is<speed15>...<speed4>\""
  },
  {
   "id": "story13_11",
@@ -123,7 +123,7 @@
   "id": "story13_18",
   "box": "story",
   "jp": "「<speed1>おおかみコース！<speed4>　　<n>　どのライダーのしょうりの<n>　おたけびが<speed15>　<speed4>やまやまに<n>　こだまするのでしょうか」<n>",
-  "en": "\"<speed1>The Wolf Course!<speed4><n> Which rider's victory howl<n> will<speed15> <speed4>echo<n> through the mountains?\"",
+  "en": "\"<speed1>The Wolf Course!<speed4><n> Which rider's victory howl<speed15> <speed4><n> will echo<n> through the mountains?\"",
   "also": [
    "story14_11"
   ]
@@ -150,7 +150,7 @@
   "id": "story13_21",
   "box": "story",
   "jp": "「<speed1>とけいだいコースです！<speed4>　　　<n>　やまあり　たにあり<speed15>　<speed4><n>　ほんとうのいみでの<n>　はやさがひつようです！」<n>",
-  "en": "\"<speed1>It's the Clock Tower Course!<speed4><n> Full of ups and downs!<speed15> <speed4><n> You'll need speed<n> in the truest sense!\"",
+  "en": "\"<speed1>It's the Clock Tower Course!<speed4><n> Full of ups and downs!<speed15> <speed4><n> You'll need<n> to be truly fast!\"",
   "also": [
    "story14_14"
   ]

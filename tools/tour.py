@@ -20,7 +20,7 @@ SHOTS = {"intro": "intro_*.png", "credits": "credits_*.png", "courses": "course_
 BOX, PER_SHEET = (0, 150, 256, 239), 8
 INIT = ["init", "work/qa/manifest.tsv", "work/qa/tour", "--glob", "*.png", "--build", "build/battle-cross_en.sfc",
         "--text-src", "script/**", "--export", "build/text.tsv", "--cover", "work/states/_run", "--strings", "build/strings.tsv",
-        "--ignore", "docs/**", "work/**", "tests/**", "*.md", ".*/**", "tools/tour.py", "tools/debug/**"]
+        "--ignore", "docs/**", "work/**", "tests/**", "*.md", ".*/**", "tools/tour.py", "tools/release.py", "tools/debug/**"]
 
 
 def scenes():

@@ -31,7 +31,8 @@ of tool calls as the command that makes it.
   player would get stuck too.
 
 ## This game
-- B confirms and turns story pages, A usually goes back, the D-pad moves the cursor. Start skips the intro to the title, and
+- B confirms and turns story pages, Y goes back where the game allows it (the Battle driver screen and the Skill Test menu have
+  no way back, as in the original), the D-pad moves the cursor. Start skips the intro to the title, and
   again opens the main menu. On a story page Start skips the rest of the scene up to the next race: don't use it unless told.
 - Main menu: battle (up to six riders, courses, party mode when nobody is a human player), grand prix (story, passcode), skill
   test, options (sound).
@@ -39,6 +40,9 @@ of tool calls as the command that makes it.
   three heats on points, a last race, an ending. With all four racers cleared, a finale and the staff credits follow.
 - `WIN=1`: every race ends by itself about a second after it starts with player 1 first. `LOSE=1`: last. The odd ending of the
   race itself is the cheat, not a bug.
+- Passcodes: `APDIK` / `APDCE` / `APDHJ` / `APDEG` start the finale as Hayato / Oyaji / Erika / Tsuyoshi.
+- Story pages: `b b b b --gap 420 --wait 420 --every 142` puts four full pages on one sheet. After a race starts, `--wait 850` lands
+  on RESULT. Emulator slots are shared: use a timeout of 600000 ms.
 - `docs/synopsis.md` tells the story per racer.
 
 ## Watch for (each shot)

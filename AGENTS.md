@@ -13,7 +13,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/battle-cross_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` after code, font or graphics changes: a state and proof shot per scene; `view_*`, `intro`, `credits` leave one shot per string or page in `work/states/_run/<scene>/`
 - QA:       after the states, `python -X utf8 tools/tour.py` (sheets, Japanese twins, gate manifest; shots from before a rebuild count while `qa_gate.py scope` leaves them out), `qa_gate.py todo`, `vqa.py` with `docs/visual-qa-brief.md`; `python -X utf8 tools/qacheck.py` is the whole gate
 - Code:     `python -X utf8 tools/flow.py 92B64F --m8 --x8` lists a routine along its real paths
-- Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9 adds it; patch + verify; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version X.Y` (every gate, then patch, re-apply, audit, zip in `release/`; about 4 minutes; `--force` rebuilds a version; zip README: `docs/release-readme.txt`; never publish without the user)
+- Playtest: agents per `docs/playtester-brief.md`; every report line ends up ticked in `docs/bugs.md` (release.py checks)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - Fresh clone: `git config core.hooksPath tools/hooks`; `python -X utf8 tools/skill.py fetch_emu.py mesen --version qa-3`, then the same with `asar --version v1.91`; copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`.
 

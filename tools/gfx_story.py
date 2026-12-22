@@ -54,11 +54,13 @@ def arrival(c):  # 参上
     c.heal((0, 0, 26, 19), {1, 2, 5}, "h")
     c.heal((0, 19, 16, 26), {1, 2, 5}, "h")
     c.fill((11, 19, 19, 25), 8, on={1, 2, 5})
+    c.fill((19, 20, 21, 21), 15, on={2, 5})  # the last stroke's end, above the hair
+    c.fill((19, 21, 22, 23), 8, on={2, 5})
     c.heal((28, 0, 52, 15), {1, 5, 2}, "h")
     c.shape([(0, 0), (46, 0), (33, 20), (0, 20)], 15, on={8})  # the burst's edge, straight again
     c.shape([(47, 0), (50, 0), (50, 20), (34, 20)], 8, on={15})
-    c.text(3, 1, "WE'RE", 5, edge=15)
-    c.text(3, 12, "HERE!", 5, edge=15, on={8, 15, 5})
+    c.text(3, 0, "WE'RE", 5, edge=15)
+    c.text(3, 10, "HERE!", 5, edge=15, on={8, 15, 5})
 
 
 def nailed_it(c):  # き、決まった…
@@ -82,6 +84,7 @@ def sunset(c):  # きゅ〜 ぐるるる
     c.heal((4, 0, 15, 22), {12, 13}, "h")
     c.heal((12, 20, 17, 28), {12})
     c.heal((15, 8, 24, 48), {12, 13}, "h")
+    c.fill((14, 24, 15, 25), 7, on={13})
     for x, y, word in ((6, 1, "GRR"), (19, 8, "RUMBLE")):
         for k, letter in enumerate(word):
             c.text(x, y + k * 6 + (k if x > 9 else 0), letter, 12, "bold", align="c")
@@ -93,11 +96,13 @@ def fastest(c):  # 世界最速! うわはは うわはは
     c.heal((0, 0, 57, 16), {5, 8, 1})
     c.heal((0, 16, 55, 20), {5, 8, 1})
     c.heal((2, 18, 34, 64), {12, 13}, "h")
-    c.heal((32, 18, 56, 58), {12, 13}, "h")
+    c.heal((32, 18, 56, 44), {12, 13}, "h")
+    c.heal((32, 44, 47, 58), {12, 13}, "h")
+    c.heal((47, 44, 56, 58), {12}, "h")  # 13 is the outline of his sleeve here
     c.text(2, 0, "WORLD'S", 5, edge=8, around=SHADOW)
     c.text(6, 11, "FASTEST!", 5, edge=8, around=SHADOW)
-    for x, y, word in ((4, 26, "BWA"), (12, 38, "HA HA"), (18, 50, "HA"), (36, 28, "HA"), (40, 50, "HA")):
-        c.text(x, y, word, 12, edge=15)
+    for x, y, word in ((4, 26, "BWA"), (12, 38, "HA HA"), (14, 50, "HA"), (36, 28, "HA"), (33, 50, "HA")):
+        c.text(x, y, word, 12)  # straight on the flames, as the kana were
 
 
 def shirt(c):  # 速
@@ -246,8 +251,8 @@ def podium(c):  # たべもの… アノ〜…
 
 def frantic(c):  # 必死…
     c.heal((22, 0, 76, 10), {11})
-    c.text(39, 0, "ALL", 11, "small", align="r")  # either side of the sweat drop, as the kanji were
-    c.text(49, 0, "OUT...", 11, "small")
+    c.text(39, 0, "DEAD", 11, "small", align="r")  # either side of the sweat drop, as the kanji were
+    c.text(49, 0, "SERIOUS...", 11, "small")
 
 
 def spotlight(c):

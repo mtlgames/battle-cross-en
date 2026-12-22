@@ -3,7 +3,7 @@
   "id": "story10_00",
   "box": "story",
   "jp": "<おやぢ><n>「<speed1>やった～！<speed4>　　　　<n>　やっぱり　　　　<n>　わいが　<speed1>せかいいちや！<speed4>」<n>",
-  "en": "<oyaji><n>\"<speed1>I did it!<speed4><n> I knew it!<n> I'm <speed1>number one in the world!<speed4>\""
+  "en": "<oyaji><n>\"<speed1>I did it!<speed4><n> I knew it! I'm the<n> <speed1>best in the whole wide world!<speed4>\""
  },
  {
   "id": "story10_01",
@@ -27,7 +27,7 @@
   "id": "story10_04",
   "box": "story",
   "jp": "おやぢは　　<n>てにいれたゆうしょう<n>しょうきんをかけて<n><n>",
-  "en": "Oyaji put up<n>the prize money he had won<n>as the grand prize..."
+  "en": "Oyaji put up<n>all the money he had won<n>as the grand prize..."
  },
  {
   "id": "story10_05",

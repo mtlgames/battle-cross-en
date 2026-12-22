@@ -495,7 +495,13 @@ if rom(0x92E574) == 0x22 then
 end
 
 -- No SCENE, WIN=1 or LOSE=1: end every race of a normal game (any driver kinds) after a second
-local function playtest() while true do race(WIN and FIRST or LAST) end end
+-- The finale (chapters 0E-11) is only lost when a Black Brother (driver 5 or 6) comes first.
+local function playtest()
+  while true do
+    till(in_race)
+    race(WIN and FIRST or peek(CHAPTER) >= 0x0E and peek(CHAPTER) <= 0x11 and { 5, 1, 2, 3, 0, 4 } or LAST)
+  end
+end
 
 local co = (SCENE and SCENE ~= "" and coroutine.create(run)) or ((WIN or LOSE) and coroutine.create(playtest)) or nil
 local done, last = SCENE == nil or SCENE == "", nil

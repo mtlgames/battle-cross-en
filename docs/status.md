@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
+- **Phase:** 9. Release: passed. v1.0 is built and verified in `release/` (2026-12-23), not published. Build sha1 is in the zip's README.
 - **Done:** Phase 0 (setup). Phase 1 (recon): text codes, all 250 strings, label tables, LZ format, ROM map, free space and
   the graphics-text survey are in `docs/re/`; `tests/test_recon.py` guards them. No earlier patch turned up in two web
   searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 90 scenes of
@@ -30,9 +30,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   leaving a trial, longest trial numbers, five-player betting, party-mode prompts with a multitap. Fixed: story text has a dark
   edge (the audience's hair made "Hayato" look like "Nayato"), leftover strokes in two pictures, HOORAY, TOO EASY, WE WIN, the TV
   heading, the passcode's O, party-mode rows ("1 Players"), a few line breaks.
-- **Next:** Phase 9 (release): `tools/release.py` from the skill's `assets/release.py`, README, agent playtest of every chapter on
-  the release candidate (`tools/debug/warp.lua` with `--var WIN=1` ends races), then the zip. Use `--passes 2` with `vqa.py`
-  there. After any code, font or art change: `scene_states.py regen`, `tools/tour.py`, verdicts for what `qa_gate.py todo` lists.
+  Phase 9 (release): eight agent playtesters covered every route won and lost, the finale both ways, credits, menus, a real race,
+  Skill Test and party mode; all 14 findings are fixed (`docs/bugs.md`), the changed scenes re-shot and re-reviewed (two passes),
+  the changed chapters re-read. `tools/release.py --version 1.0 --force` exits 0: `release/Battle_Cross_EN_v1.0.zip` (BPS + README).
+- **Next:** the user publishes, if they want to (`references/pipeline.md` "Publish" in the skill).
+  After any code, font or art change: `scene_states.py regen`, `tools/tour.py`, verdicts for what `qa_gate.py todo` lists; after a
+  text change also `batches.py chapters` and the story verdicts (`release.py` stops at both), then `release.py --version 1.1`.
   - Emulator slots are shared with other sessions on this machine: long scenes can wait minutes for one.
   - Tags for `en` are in the docstring of `tools/vwf.py`. Fewer line ends than the box has rows are fine, more are an error.
   - Label and map lines: one letter a cell, leading spaces count; at most 205 different half letters (tiles) over all labels.
@@ -40,6 +43,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     text or name blank tiles in `spare`. Blocks that outgrow their place move to `build.ART` by themselves.
 - **Japanese shots** for comparison: `work/states_jp/` (one per scene, one per string of the viewer); not in git.
 - **Open bugs:** none.
-- **Not verified:** keyboard input in the Mesen window (unattended run; scripted input works). The key map in
+- **Not verified:** real hardware; in play, the hidden Secret course, five human players on a multitap and the race announcements 3-10
+  of party mode (all three only through the debug warp or string viewer); keyboard input in the Mesen window (unattended run; scripted input works). The key map in
   `tools/emu-config/` is arrows, X/Z/S/A = A/B/X/Y, Q/W = L/R, Enter = Start, Right Shift = Select.
 - **Waiting on the user:** nothing.

@@ -44,7 +44,7 @@ def trial(block, out):  # うでだめし, on both screens
             c.fill(rect, 1)
         for x, word in ((64, "SKILL"), (131, "TEST")):
             bevelled(c, x, 11, word, "slogan34", (3, 4, 5, 6, 7, 8, 9, 10, 9, 7, 5, 3, 2, 3, 4, 6, 7, 8), 11, 15)
-    for y, word, count in ((56, "DOTS", "DOTS"), (80, "SLIMES", "HITS"), (104, "TIME", None), (128, "TOTAL", None)):
+    for y, word, count in ((56, "DOTS", "DOTS"), (80, "SLIMES", "POINTS"), (104, "TIME", None), (128, "TOTAL", None)):
         paper, ink = (6, 3) if word != "TOTAL" else (7, 11)
         result.fill((16, y, 64, y + 16), paper)
         result.text(39, y + 2, word.title(), ink, "label", align="c")
