@@ -1,7 +1,7 @@
 [
  {
   "id": "trial_00",
-  "box": "trial",
+  "box": "trial_score",
   "jp": "<instant>さぁ。このてんすうだと<n>どんなかおになるのかな？<typed><n><n><n>",
   "en": ""
  },
@@ -94,25 +94,25 @@
  },
  {
   "id": "trial_16",
-  "box": "trial",
+  "box": "trial_score",
   "jp": "そんなてんすうぢゃ<n>まだまだ<n>ケツがあおいな　　　ぷう～<n><n>",
   "en": ""
  },
  {
   "id": "trial_17",
-  "box": "trial",
+  "box": "trial_score",
   "jp": "そんなてんすうぢゃ<n>ばとるくろすは　せいは<n>できないな　　　ぽよ～ん<n><n>",
   "en": ""
  },
  {
   "id": "trial_18",
-  "box": "trial",
+  "box": "trial_score",
   "jp": "ひゃっほ～う！<n>そうとううまいね<n>このちょーしで　ごー！<n><n>",
   "en": ""
  },
  {
   "id": "trial_19",
-  "box": "trial",
+  "box": "trial_score",
   "jp": "どっひゃ～ん<n>ここまできわめるやつが<n>いたか！　おめでとう！<n><n>",
   "en": ""
  },

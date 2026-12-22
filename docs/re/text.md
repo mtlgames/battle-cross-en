@@ -44,6 +44,28 @@ many `FF`s**. The string index `$1C7B` is 8-bit: at most 256 bytes a string.
   proportional font. BG3 can address 1,024 tiles; the font uses 768 and `$B000-$BFFF` is empty on the menu (guess for
   other screens: check each before using it).
 
+## English engine (`asm/text.asm`, `tools/vwf.py`, `tools/build.py` `english()`)
+
+Pages are drawn at build time in a proportional font (`docs/fonts.md`), one tile sheet per string. The game's text task,
+tilemap queue, waits and box set-up stay; only the "draw one code" step is replaced.
+
+- **ROM:** 2 MB (`$7FD7` = `$0B`). `$A0` code, `$A1` string codes, `$A2+` page tiles. The pointer tables in bank `$93` stay
+  where they are and hold addresses in `$A1`; two strings are named by code (`$92:E8D9` pad, `$92:90D9` greeting). The
+  Japanese strings are overwritten with `FF`.
+- **String:** tile address (3 bytes), tile bytes (2), then codes: `00-78` cell n (8x16) of the page, `A0+n` skip n cells,
+  `F0+n` palette n, `FA-FF` as in the original. Every code takes one step of the text task, so a slow space (`FD`) is a wait.
+- **Hooks:** `$92:E574` text task (draw a code, then wait half as long as the original: a cell is half a kana wide);
+  `$80:908E` vblank (after the tilemap queue, up to `$400` bytes of page tiles).
+- **VRAM:** the kana's tiles are free once text is English: `$01-$CD` letters of the labels (shared, 8x16, `vwf.cell`),
+  `$CE-$1BF` page buffer: 120 cells and an empty one at `$100`, which the game's number labels and the box clear use as blank.
+- **RAM:** `$1CE0-$1CE7`. Write watch on the original over five long scenes: only the reset clears `$1CC0-$1D28` (task stacks
+  start below `$1D33`).
+- **Vblank:** the queue starts at line 232 and must end before 261 (`tools/debug/vblank.lua`). A queued cell costs about 1.4
+  lines, `$400` bytes 6, so instant text is held to 10 cells a frame. The original's own box clear ends at 261-262.
+- **Rows:** `docs/boxes.tsv` gives the width of every row the game draws. The menu help asks for 4 rows although its strings
+  have 3 line ends (the original runs on into the next string's blank first line); the English has all 4.
+- **Label and map lines** are one letter a cell; in maps each letter takes the colour of the nearest Japanese letter.
+
 ## Strings: 250, all in bank `$93`
 
 | Group (`jptext.py`) | Pointer table | Set up at | Columns x rows | What |

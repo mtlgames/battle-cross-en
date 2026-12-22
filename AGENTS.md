@@ -4,6 +4,9 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 
 ## Commands (run from repo root)
 - Build:    `python -X utf8 tools/build.py`        -> build/battle-cross_en.sfc (checks the dump against `rom.sha1` first)
+- Markers:  `python -X utf8 tools/build.py --marker` -> build/battle-cross_marker.sfc, every string `[id] ...` filled to its box; `--text "ID=text"` tries one text
+- Boxes:    `python -X utf8 tools/boxgate.py` (all English fits `docs/boxes.tsv`, the measured width of every row of every box)
+- Scenes:   `python -X utf8 tools/scenes.py ROM OUT SCENE ..` warps to several scenes at once, one sheet; `python -X utf8 tools/pagecheck.py ROM work/states/_run/view_*` compares the string viewer's shots with the pages in the ROM
 - Check:    `python -X utf8 tools/check.py`  (tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (names, frames: `tools/debug/scenes.tsv`; any story page `storyCC_OO`, any string group `view_race`; never ask the user to play to a scene)
@@ -15,7 +18,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 
 ## Paths
 - Original ROM: `rom/battle-cross.sfc` (the No-Intro-named dump, renamed; LoROM, 1 MB, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (gitignored; version and URL in its `SOURCE.txt`; settings in `tools/emu-config/`). Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/` (JSON; `tools/extract.py` made it, layout in `docs/re/text.md`). Letter codes: `tools/jptext.py`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Tool quirks: `docs/skill-gotchas.md`.
+- Text: `script/` (JSON; `tools/extract.py` made it, layout in `docs/re/text.md`), drawn by `tools/vwf.py` (its docstring lists the tags `en` can use), shown by `asm/text.asm`. Letter codes: `tools/jptext.py`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Tool quirks: `docs/skill-gotchas.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

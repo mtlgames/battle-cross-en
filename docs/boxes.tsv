@@ -1,0 +1,16 @@
+# group	wrap	line_max	shot	note	rows (px boxes: the width of each row the game draws, 0 = leave it empty; tools/build.py reads these)
+story	px	240	work/qa/shots/box_story.png	x 8-247; the B button icon covers row 4 from x 208	240,240,240,200
+menu	px	176	work/qa/shots/box_menu.png	x 64-239; row 1 lies above the panel	0,176,176,176
+greeting	px	176	work/qa/shots/box_greeting.png	x 64-239, all 3 rows on the panel	176,176,176
+grandprix	px	240	work/qa/shots/box_grandprix.png	x 8-247, no icon	240,240,240,240
+race	px	208	work/qa/shots/box_race.png	x 24-231, the dark panel is 16-240	208,208,208,208
+trial	px	176	work/qa/shots/box_trial.png	x 64-239, 2 rows a page; the icon sits below them	176,176
+trial_score	px	224	work/qa/shots/box_trial_score.png	x 16-239; row 4 falls on the panel's lower edge	224,224,224,0
+pad	px	176	work/qa/shots/box_pad.png	x 64-239	176,176,176
+course	none	14	work/qa/shots/box_course.png	cells 1-3 blank (the cursor ring), so a name of up to 11, set right: the word Course follows after one cell	-
+course_card	none	32	work/qa/shots/box_course.png	cells 4-17 are overwritten by the course name; Course from cell 19 on	-
+yesno	none	6	work/qa/shots/box_party.png	right column of party mode	-
+trial_menu	none	14	work/qa/shots/box_trial_menu.png	entry 00 has 16 cells, 01 has 14; cells 1-2 of 00 blank as in the original	-
+party	none	28	work/qa/shots/box_party.png	line 00: cells 9-24 (between the ornaments); 01, 02: from cell 13 (a number is drawn on 8-11); 03: cells 4-28; 04: cells 4-21, then the yesno label; 05: cells 6-19, the number is on 23-26, a counter word on 27-28	-
+party_prompt	none	26	work/qa/shots/box_party.png	cell 27 touches the frame, more wraps to the left edge	-
+no_pad	none	31	work/qa/shots/box_no_pad.png	a full-screen page: cells 2-31	-

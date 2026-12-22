@@ -35,8 +35,8 @@
     {
       "phase": 5,
       "name": "Engine spike and marker build",
-      "check": "python -X utf8 \"$SKILL/scripts/boxes.py\" <args>",
-      "passes": false
+      "check": "python -X utf8 tools/build.py --marker && python -X utf8 tools/skill.py emu.py build/battle-cross_marker.sfc --out work/qa/smoke_marker --route tools/routes/boot.txt --smoke && python -X utf8 -m pytest -q -p no:cacheprovider tests/test_english.py && python -X utf8 tools/boxgate.py",
+      "passes": true
     },
     {
       "phase": 6,

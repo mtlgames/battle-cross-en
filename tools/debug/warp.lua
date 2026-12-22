@@ -55,6 +55,10 @@ local fast = false
 L.on_exec(0x92E579, 0x92E579, function()
   if fast then poke(0x1C86, (peek(0x1C7A) == 0 or peek(0x03B8) >= 0x80) and 1 or 0) end
 end)
+-- The English engine (asm/text.asm) never gets to that address and watches the queue itself.
+if rom(0x92E574) == 0x22 then
+  L.on_exec(0x92E574, 0x92E574, function() if fast then poke(0x1C86, 0) end end)
+end
 
 local function menu(item) -- main menu, then its item 0-3
   till(function() return peek(MENU_ITEM) == 0 and peek(0x1B02) == 1 and L.frame > 60 end) -- the intro task runs
@@ -203,7 +207,9 @@ local function view(groups)
     poke(0x1C80, p & 0xFF)
     poke(0x1C81, p >> 8)
     poke(0x1C82, cols)
-    poke(0x1C84, tab == TABLES.trial[1] and (id == 0 or (id > 15 and id < 20)) and 4 or rows) -- trial score comments
+    -- trial score comments; menu help, whose fourth row the original takes from the next string
+    local four = tab == TABLES.trial[1] and (id == 0 or (id > 15 and id < 20)) or tab == TABLES.menu[1] and id < 4
+    poke(0x1C84, four and 4 or rows)
   end)
   for _, group in ipairs(groups) do
     pick(group)
@@ -260,8 +266,10 @@ local function party(step) -- betting: nobody drives
     wait(20)
     press("start")
     till(function() return peek(SCREEN) == 0x0E end)
+    fast = true -- the announcer
     if step.bet then
       while peek(SCREEN) ~= 6 do press("b") end
+      fast = false
     end
   end
 end
@@ -293,6 +301,7 @@ local function bet_end(step) -- past the payout: the announcer's closing page, t
   bet_race(step)
   while peek(SCREEN) == 6 do press("b") end
   screen(0x0E)
+  fast = true
   if step.table then while peek(SCREEN) ~= 0x0F do press("b") end end
 end
 
@@ -383,11 +392,13 @@ local SCENES = {
   gp_total = function() gp_result(0x0C, true) end,
   credits = function() credits() end,
   intro = intro,
-  view_racers = function() view({ "story00", "story01", "story02", "story03" }) end,
+  view_racers = function() view({ "story00", "story01" }) end,
+  view_racers2 = function() view({ "story02", "story03" }) end,
   view_rest = function()
-    view({ "story04", "story05", "story06", "story07", "story08", "story09", "story0A", "story0B", "story0C", "story0D",
-      "story0E", "story12", "story16", "story1A", "menu", "grandprix", "trial", "race" })
+    view({ "story04", "story05", "story06", "story07", "story08", "story09", "story0A", "story0B", "story0C" })
   end,
+  view_rest2 = function() view({ "story0D", "story0E", "story12", "story16", "story1A" }) end,
+  view_other = function() view({ "menu", "grandprix", "trial", "race" }) end,
 }
 for n = 1, 10 do SCENES["credits" .. n] = function() credits(n) end end
 for r = 0, 3 do

@@ -5,5 +5,4 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/Jersey10-Regular.ttf` | Google Fonts, https://github.com/google/fonts/tree/main/ofl/jersey10 (copied 2026-12-22 from the owner's bakutou-dochers repo) | SIL OFL 1.1, `fonts/Jersey10-OFL.txt` | yes, as rendered glyphs | all text pages (proportional, 16 px) and label letters (8x16 cells), `tools/vwf.py` | none in the pages; M W m w redrawn 7 px wide for the labels (`vwf.NARROW`) |

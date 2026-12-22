@@ -24,6 +24,19 @@ MAPS = {"course_card": (0x3CE47, False, [6]), "party": (0xE4057, False, [2, 5, 8
         "party_prompt": (0xE8963, False, [0, 2, 4, 6, 8]), "no_pad": (0xEF9ED, True, [3, 7, 10, 13, 16, 19, 23])}
 
 
+def box(group, name, rows):
+    """The kind of window a string is drawn in: a row of docs/boxes.tsv."""
+    if name == "menu_04":
+        return "greeting"
+    return "story" if group.startswith("story") else "trial_score" if (group, rows) == ("trial", 4) else group
+
+
+def boxes():
+    """{box: [width in px of each row the game draws]} of the string boxes in docs/boxes.tsv; 0 = keep the row empty."""
+    rows = [r.split("\t") for r in (ROOT / "docs/boxes.tsv").read_text(encoding="utf-8").splitlines() if r[:1] not in ("", "#")]
+    return {r[0]: [int(w) for w in r[5].split(",")] for r in rows if r[1] == "px"}
+
+
 def strings(rom):
     """[(group, id, address, rows, ids of later references)], one per string: tables share some."""
     out = {}
@@ -58,7 +71,7 @@ def extract(rom):
     out = {}
     for g, name, a, rows, also in strings(rom):
         text = jptext.decode(rom, a, rows)[0].replace("\n", NL)
-        out.setdefault(g, []).append({"id": name, "box": "story" if g.startswith("story") else g, "jp": text, "en": ""}
+        out.setdefault(g, []).append({"id": name, "box": box(g, name, rows), "jp": text, "en": ""}
                                      | ({"also": also} if also else {}))
     glyphs, data = tiletext.shapes(rom), blocks(rom)
     for g, name, block, top, bottom, size in tile_lines(rom, data):
@@ -68,9 +81,18 @@ def extract(rom):
     return out
 
 
+def entries():
+    return [e for p in sorted(SCRIPT.glob("*.json")) for e in json.loads(p.read_text(encoding="utf-8"))]
+
+
 def load(english=True):
     """{id: text to put in the ROM}, the English where there is some."""
-    return {e["id"]: english and e["en"] or e["jp"] for p in SCRIPT.glob("*.json") for e in json.loads(p.read_text(encoding="utf-8"))}
+    return {e["id"]: english and e["en"] or e["jp"] for e in entries()}
+
+
+def english():
+    """{id: English}, only the ids that have some."""
+    return {e["id"]: e["en"] for e in entries() if e["en"]}
 
 
 def put_strings(rom, objs, script):
@@ -111,6 +133,6 @@ if __name__ == "__main__":
     for g, entries in groups.items():
         path = SCRIPT / f"{g}.json"
         old = {e["id"]: e for e in json.loads(path.read_text(encoding="utf-8"))} if path.exists() else {}
-        entries = [e | {k: v for k, v in old.get(e["id"], {}).items() if k not in ("id", "jp", "also")} for e in entries]
+        entries = [e | {k: v for k, v in old.get(e["id"], {}).items() if k not in ("id", "box", "jp", "also")} for e in entries]
         path.write_text(json.dumps(entries, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(sum(map(len, groups.values())), "strings in", len(groups), "files")

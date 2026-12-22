@@ -1,8 +1,11 @@
 # scene, RAM byte = value once it is reached, frames. scene_states.py regen reads it; warp.lua says how each is reached.
 credits	7E1C1F=01	3700
 intro	7E1C23=46	3350
-view_rest	7E1C29=05	3100
-view_racers	7E1C29=05	2300
+view_rest	7E1C29=05	3700
+view_rest2	7E1C29=05	3400
+view_racers	7E1C29=05	3100
+view_racers2	7E1C29=05	3100
+view_other	7E1C29=05	3000
 trial_result0	7E1C29=0A	2300
 trial_result1	7E1C29=0A	2300
 trial_result2	7E1C29=0A	2300
