@@ -23,12 +23,9 @@ def poster(c):  # バトルクロス 開催! 世界がキミを
 
 def dreaming_track(c):  # うっとり, ステキ…
     c.heal((54, 1, 96, 21), {12, 13})
-    c.text(54, 4, "Swoon", 12)
+    c.text(93, 6, "SWOON...", 12, "tiny", align="r")
     c.fill((4, 44, 34, 51), 15)
-    c.text(5, 44, "Cool", 1)
-    for i in range(3):  # the font's own dots are too wide here
-        c.fill((88 + i * 3, 11, 90 + i * 3, 13), 12)
-        c.fill((29 + i * 2, 51, 30 + i * 2, 53), 1)
+    c.text(5, 45, "COOL...", 1, "tiny")
 
 
 def hooray(c):  # やったネ, either side of him
@@ -61,7 +58,7 @@ def arrival(c):  # 参上
 def nailed_it(c):  # き、決まった…
     c.heal((69, 0, 96, 12), {12, 13, 14})
     c.heal((71, 12, 96, 48), {12, 13, 14})
-    c.text(95, 3, "N-", 12, align="r", edge=15)
+    c.text(95, 13, "N-", 12, align="r", edge=15)
     c.text(95, 24, "NAILED", 12, align="r", edge=15)
     c.text(84, 35, "IT...", 12, align="r", edge=15)
 
@@ -71,7 +68,7 @@ def win(c):  # かち
     c.heal((74, 0, 96, 13), {1, 2})
     c.heal((82, 10, 94, 19), {1, 2})
     c.text(4, 4, "WE", 1)
-    c.text(95, 2, "WIN!", 1, align="r")
+    c.text(94, 2, "WIN!", 1, align="r")
 
 
 def sunset(c):  # きゅ〜 ぐるるる
@@ -161,12 +158,17 @@ def feast(c):  # バトルクロス 開催! 優勝賞金 豪華食事付
     c.text(49, 1, "BATTLE CROSS", 5, edge=15, align="c")
     c.text(4, 33, "IS ON!", 5, edge=15)
     c.text(1, 49, "GRAND PRIZE", 7, "tiny")
-    c.fill((50, 14, 90, 62), 8)
-    c.fill((51, 15, 89, 61), 15)
+    c.fill((50, 14, 90, 64), 8)
+    c.fill((51, 15, 89, 63), 15)
     c.text(70, 18, "WITH A", 12, "small", align="c")
     c.text(70, 26, "FANCY", 5, align="c")
     c.text(70, 38, "FEAST", 5, align="c")
     c.text(70, 50, "TOO!", 12, "small", align="c")
+
+
+def snack(c):  # ポテチ on the bag; it runs on past the picture's edge, as the Japanese does
+    c.heal((78, 32, 96, 45), {7})
+    c.text(80, 32, "CHIPS", 7, "tiny", edge=11, slope=-.4)
 
 
 def food_dream(c):  # うっとり…; じゅる
@@ -269,7 +271,7 @@ def over_final(c):  # ゲームオーバー; ほほほ ははは
     c.fill((0, 52, 96, 64), 12)
     c.fill((0, 41, 18, 64), 12)
     c.fill((72, 46, 96, 64), 12)
-    for x, y, word in ((25, 1, "HA"), (40, 3, "HA"), (55, 1, "HO")):
+    for x, y, word in ((23, 1, "HA"), (41, 3, "HA"), (59, 1, "HA")):
         c.text(x, y, word, 12)
     c.text(48, 46, "GAME OVER", 1, "slogan22", edge=8, align="c")
 
@@ -277,7 +279,7 @@ def over_final(c):  # ゲームオーバー; ほほほ ははは
 PICTURES = {
     (A, 1): walking, (A, 2): poster, (B, 3): poster, (A, 3): dreaming_track, (A, 4): hooray, (A, 7): card, (A, 9): arrival,
     (A, 10): nailed_it, (A, 11): win, (A, 12): sunset, (B, 1): fastest, (B, 2): shirt, (B, 4): dreaming_girls, (B, 5): easy,
-    (B, 7): manga, (C, 2): tv, (C, 3): queen, (C, 4): laugh, (D, 2): feast, (D, 3): food_dream, (D, 4): hungry, (D, 5): podium,
+    (B, 7): manga, (C, 2): tv, (C, 3): queen, (C, 4): laugh, (D, 1): snack, (D, 2): feast, (D, 3): food_dream, (D, 4): hungry, (D, 5): podium,
     (D, 6): frantic, (OVER, 0): over_hayato, (OVER, 1): over_oyaji, (OVER, 2): over_erika, (OVER, 3): over_tsuyoshi,
     (OVER, 4): over_final,
 }

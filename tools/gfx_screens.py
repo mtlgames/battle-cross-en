@@ -1,11 +1,25 @@
 """gfx_screens.py: whole screens drawn by tile maps (rows G02-G24 of docs/re/graphics.md), on gfx.Screens canvases."""
 import gfx
-
+import gfx_story
 TRIAL, TRIAL_RESULT, TRIAL_HELP = 0x0E8C63, 0x0EB96C, 0x0EBF31
 BET, BET_TABLE = 0x0E0000, 0x0EF86A  # and two maps that lie unpacked in the ROM:
 ODDS, GRID = 0x03BE47, 0x03C647
 MENU, TALLY = 0x0A66AA, 0x0EFE14
-STAGE, PRAISE = 0x0AD42D, (0x09F8FA, 0x09F910, 0x09F926, 0x09F93C)
+PORTRAITS, RACE, SIGN = 0x0B332E, 0x020000, 0xC100 // 32
+CARDS, FACES, CRASH = 0x0A0000, 0x0C6F1A, 0x0CCCB3
+MANGA, MANGA_MAP = 0x0E5057, 0x0EEB22
+STAFF, STAFF_MAP, ENDS, FREE = 0x03EE38, 0x0EF00B, 0x09FAFF, 0x09C240  # FREE: where the Japanese strings were
+STAFF_LINES = (  # map row, then a centred line or (x, align, text)s
+    (0, "EXECUTIVE PRODUCER"), (3, "Takayuki Kamikura"), (5, "SUPERVISOR & PRODUCER"), (8, "Shoichi Iida"),
+    (10, "SUPERVISOR"), (13, "Seiji Tashiro"), (15, "MARKETING DIRECTOR"), (18, "Shuhei Iida"), (21, "MARKETING"),
+    (24, "Hideyuki Kashimura"), (26, "DIRECTOR"), (29, "Masahiro Uramoto"), (32, "PUBLICITY DIRECTOR"),
+    (35, "Koichiro Sakurai"), (37, "PRODUCER"), (40, "Ryoji Amano"), (48, "PROGRAMMERS"), (51, "Ryoji Amano"),
+    (54, (110, "l", "Tsuyoshi")), (56, "GRAPHICS"), (59, (110, "r", "Ito-chan")),
+    (62, (110, "r", "Shiopi"), (146, "l", "Hiro-chan")), (64, "TEST PLAYERS"), (67, "Atsuki Takeda"),
+    (70, (116, "r", "Takashi Abe"), (140, "l", "Toshiyuki Hino")), (72, "SPECIAL THANKS"),
+    (75, (116, "r", "Atsushi Osuga"), (140, "l", "Takashi Matsuda")),
+    (78, (116, "r", "Ichiro Honma"), (140, "l", "Tomo-chan's Papa")))
+STAGE, PRAISE =0x0AD42D, (0x09F8FA, 0x09F910, 0x09F926, 0x09F93C)
 TIPS, ABSENT = 0x09F27E, 0x09F32F  # label records (1 row, n tiles, tile numbers); 7x2 bytes copied into each empty player box
 
 
@@ -88,7 +102,7 @@ def bet(block, out):  # the odds page and the grid of bets to its right
     times.fill(None, 10)
     times.text(1, 2, "x", 15, "bold")
     times.save()
-    for t, text in ((0x100, "ON FIRE!!"), (0x108, "GOOD FORM"), (0x140, "SO-SO"), (0x148, "BAD FORM"), (0x180, "LONG SHOT"),
+    for t, text in ((0x100, "ON FIRE!!"), (0x108, "GOOD FORM"), (0x140, "SO-SO"), (0x148, "OFF FORM"), (0x180, "LONG SHOT"),
                     (0x188, "HOPELESS")):
         c = gfx.Canvas(block(BET), range(t, t + 8), 8)
         c.fill(None, 10)
@@ -115,6 +129,7 @@ def menu(block, out):  # the four buttons: 16x16 sprites, five a row; the sixth 
             row[7:] = [row[7]] * (len(row) - 7)
         c.text(43, 9, text, 9, "button", edge=11, align="c")
         c.save()
+    block(MENU)[0xE9 * 32:0xEC * 32] = block(MENU)[0xE6 * 32:0xE9 * 32]  # イマジニア on the roof: the game's own IMAGIN sign
 
 
 def stage(block, out):  # いろは board, the praise written with its letters, the plaque and the two scrolls of the story stage
@@ -123,9 +138,9 @@ def stage(block, out):  # いろは board, the praise written with its letters, 
     for letter, t in corners.items():
         c = gfx.Canvas(block(STAGE), (t, t + 1, t + 16, t + 17), 2)
         c.fill(None, 15)
-        c.text(8, 0 if letter == "M" else 1, letter, 11, "slogan20", align="c")
+        c.text(8, 1, letter, 11, "slogan", align="c")
         c.save()
-    for o, word in zip(PRAISE, ("CHAMP", "GREAT", "NICE!", "FINE")):
+    for o, word in zip(PRAISE, ("CHAMP", "GREAT", "NICE!", "GOOD")):
         assert out[o:o + 2] == bytes((2, 2 * len(word)))
         out[o + 2:o + 2 + 4 * len(word)] = bytes(corners[x] + low + side for low in (0, 16) for x in word for side in (0, 1))
     c = gfx.Canvas(block(STAGE), range(0xA0, 0xAC), 12)
@@ -144,4 +159,113 @@ def stage(block, out):  # いろは board, the praise written with its letters, 
     right.save()
 
 
-SCREENS = [trial, bet, results, menu, stage]
+def portraits(block, out):  # 食 behind Tsuyoshi on the character select, both of his poses
+    for at, paper in ((0x88, 8), (0x188, 6)):
+        c = gfx.Canvas(block(PORTRAITS), [at + row * 16 + x for row in range(8) for x in range(8)], 8)
+        gfx_story.wallpaper(c, {5}, {paper})
+        c.save()
+
+
+def day_off(block, out):  # お休み中, the sign of a rider who sits the race out: 19 windows on a scrolling line
+    line = gfx.Canvas(bytearray(32), [None] * 24, 12)
+    line.fill(None, 1)
+    line.text(16, 2, "ON BREAK", 15, "label")
+    for i in range(19):
+        t = SIGN + i * 4
+        c = gfx.Canvas(block(RACE), range(t, t + 4), 2)
+        c.px = [row[i * 4 + 3:i * 4 + 19] for row in line.px[:16]]
+        c.save()
+
+
+def intro_cards(block, out):  # the attract mode's big words, black on grey here, white on black on screen
+    screens = gfx.Screens(block(CARDS), spare=range(512))
+    ink, paper = 1, 4
+    for o, lines in ((0x0C9704, (("BATTLE", 40), ("CROSS", 88), ("IS ON!", 136))), (0x0C9893, (("AMBITION", 88),)),
+                     (0x0C9961, (("RED HOT", 88),)), (0x0C9A3B, (("BURNING", 88),))):
+        c = screens.canvas(block(o), rows=32)
+        c.fill(None, paper)
+        for text, y in lines:
+            c.text(128, y, text, ink, "card", align="c")
+    halves = [screens.canvas(block(o), rows=32) for o in (0x0C9BBB, 0x0C9CAF)]  # a line 64 cells long, a spotlight moves along it
+    line = gfx.Canvas(bytearray(32), [None] * 64 * 32, 64)
+    line.fill(None, paper)
+    line.text(208, 80, "SHADY FIGURES", ink, "card", align="c")
+    for n, c in enumerate(halves):
+        for y, row in enumerate(c.px):
+            row[:] = line.px[y][n * 256:n * 256 + 256]
+    screens.save()
+
+
+def intro_noises(block, out):  # ゴォ〜 over the four faces (the 〜 repeats, so it is an O); ひ〜っ and いや〜っ in the crash
+    # every other 〜 is shown upside down: its O stands in the middle of the tile, FW on the same line
+    for tiles, cols, text, font, x, y in (([0x120 + r * 16 + k for r in range(4) for k in range(4)], 4, "FW", "roar", 14, 14),
+                                          ((0x124, 0x125, 0x134, 0x135), 2, "O", "roaring", 9, 1),
+                                          ((0x126, 0x127, 0x136, 0x137), 2, "O", "roaring", 7, 1)):
+        c = gfx.Canvas(block(FACES), tiles, cols)
+        c.fill(None, 0)
+        c.text(x, y, text, 15, font, edge=13, align="c")
+        c.save()
+    for first, n, text in ((0x1A2, 6, "EEEK!"), (0x1A8, 8, "NOOOO!")):
+        c = gfx.Canvas(block(CRASH), [first + r * 16 + k for r in range(2) for k in range(n)], n)
+        c.fill(None, 0)
+        c.text(n * 4, 3, text, 11, "text", align="c", gap=1)
+        c.save()
+
+
+def manga(block, out):  # the five panels under the staff credits
+    screens = gfx.Screens(block(MANGA))
+    c = screens.canvas(block(MANGA_MAP), rows=32)
+    dark, paper = 1, 14
+
+    def column(x, y, step, *words):
+        for i, word in enumerate(words):
+            c.text(x, y + i * step, word, dark, "tiny", align="c")
+
+    for rect in ((77, 0, 96, 35), (79, 35, 95, 39), (97, 0, 115, 43), (178, 0, 190, 43),  # bubbles
+                 (0, 63, 23, 118), (9, 114, 14, 119), (75, 63, 96, 96), (80, 94, 92, 98), (97, 64, 122, 94)):
+        c.fill(rect, paper)
+    column(85, 5, 10, "HALT,", "YOU", "LOT!")  # まてい きさまら
+    column(106, 6, 10, "ODD", "GUY", "...")  # 変なヤツ…
+    column(182, 6, 10, "WHO", "IS", "HE?")  # 何あいつ…
+    # よろこぶのは… ワタシをたおしてからにしろっ!!, right to left: here the left bubble is read first
+    column(11, 75, 10, "NOT", "SO", "FAST!")
+    column(85, 67, 7, "BEAT", "ME", "FIRST", "!!")
+    column(109, 67, 7, "LET'S", "GO!", "LET'S", "GO!")  # 行こう 行こう
+    for rect in ((60, 64, 62, 74), (62, 64, 67, 87), (67, 64, 70, 75), (63, 82, 69, 93), (66, 93, 69, 104), (66, 104, 78, 119),  # じゃ〜ん
+                 (146, 66, 158, 86), (155, 86, 162, 96), (124, 94, 143, 105), (136, 104, 154, 113)):  # あっ… ぞろぞろ
+        c.heal(rect, {dark})
+    column(66, 66, 7, *"TADAAA!")
+    c.text(143, 74, "AH...", dark, "tiny")
+    c.text(124, 97, "TROMP", dark, "tiny")
+    c.text(131, 105, "TROMP", dark, "tiny")
+    c.heal((70, 131, 109, 147), {5, 6})  # ひゅるるる
+    c.text(70, 133, "WHOOSH", 5, "text", slope=.1)
+    screens.save()
+
+
+def credits(block, out):  # the staff roll, and おしまい♥: five labels that pop up one by one, four of them two letters wide now
+    screens = gfx.Screens(block(STAFF), bpp=2, spare=range(0x2E0, 0x300))  # blank ones
+    ends = [bytearray(128) for _ in range(5)]
+    labels = [screens.canvas(cells, rows=2, plain=True) for cells in ends]
+    for c, word in zip(labels, ("TH", "E", "EN", "D", "")):
+        c.fill(None, 0)
+        for i, letter in enumerate(word):
+            c.text(i * 16 + 8, 3, letter, 3, "text", align="c")
+    c = screens.canvas(block(STAFF_MAP), rows=96)
+    for y in range(16):
+        labels[4].px[y][:16] = c.px[62 * 8 + y][112:128]  # the heart after しおぴ〜
+    keep = {54: (88, 104), 59: (144, 192), 62: (112, 128)}  # a small drawing, A・H, the heart
+    for row, *words in STAFF_LINES:
+        a, b = keep.get(row, (0, 0))
+        for rect in ((0, row * 8, a, row * 8 + 16), (b, row * 8, 256, row * 8 + 16)):
+            c.fill(rect, 0)
+        for x, align, word in words if isinstance(words[0], tuple) else [(128, "c", words[0])]:
+            c.text(x, row * 8 + 3, word, 3, "text", align=align, gap=int(word.isupper()))
+    screens.save()
+    for i, cells in enumerate(ends):
+        w, at = 2 if i == 4 else 4, FREE + i * 10
+        out[ENDS + i * 2:ENDS + i * 2 + 2] = (0x8000 | at & 0x7FFF).to_bytes(2, "little")
+        out[at:at + 2 + 2 * w] = bytes((2, w, *cells[0:w * 2:2], *cells[64:64 + w * 2:2]))
+
+
+SCREENS = [trial, bet, results, menu, stage, portraits, day_off, intro_cards, intro_noises, manga, credits]

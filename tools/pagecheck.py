@@ -46,6 +46,7 @@ def page(rom, at, rows):
 
 if __name__ == "__main__":
     rom = Path(sys.argv[1]).read_bytes()
+    jp = jptext.ROM.read_bytes()
     seen, bad = set(), 0
     for shot in sorted(s for d in sys.argv[2:] for s in Path(d).glob("*_[0-9][0-9].png")):
         group, i = shot.stem.rsplit("_", 1)
@@ -53,8 +54,8 @@ if __name__ == "__main__":
         ink, head = page(rom, slot(rom, group, int(i)), rows)
         seen.add(head)
         im = Image.open(shot).convert("RGB")
-        lost = sum(min(im.getpixel((LEFT + x, TOP + y))) < 240 for x, y in ink)
-        if lost or not ink:
+        lost = sum(max(im.getpixel((LEFT + x, TOP + y))) < 200 for x, y in ink)  # max: speaker names are in colour
+        if lost or not ink and jptext.decode(jp, 0x930000 | u16(jp, slot(jp, group, int(i))), rows)[0].strip():
             bad += 1
             print(f"{shot}: {lost} of {len(ink)} ink pixels missing")
     missing = [f"{g}_{i:02}" for g, i, _, _ in jptext.strings(jptext.ROM.read_bytes())

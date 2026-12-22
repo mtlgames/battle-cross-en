@@ -7,6 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 
+import blit  # noqa: E402
 import build  # noqa: E402
 import extract  # noqa: E402
 import jptext  # noqa: E402
@@ -104,9 +105,14 @@ def test_no_japanese_letters_left(rom, marker):
     kana = {old[t * 16:t * 16 + 16] for text, cells in glyphs.items() if "ぁ" <= text[0] <= "ヶ" for c in cells for t in c}
     left = [t for t in range(1, 0x1C0) if any(new[t * 16:t * 16 + 16]) and new[t * 16:t * 16 + 16] in kana]
     assert left == []
+    gone = bytearray(marker)
+    for p in blit.table(marker, 0x93FAFF, 5):  # THE END's labels live where strings were (tests/test_graphics.py)
+        w, h, tiles = blit.record(marker, 0x930000, p & 0xFFFF)
+        o = off(0x930000 | p & 0xFFFF)
+        gone[o:o + 2 + w * h] = b"\xFF" * (2 + w * h)
     for _, _, a, rows in jptext.strings(rom):
         n = jptext.decode(rom, a, rows)[1]
-        assert marker[off(a):off(a) + n] == b"\xFF" * n
+        assert gone[off(a):off(a) + n] == b"\xFF" * n
 
 
 def test_label_letters():

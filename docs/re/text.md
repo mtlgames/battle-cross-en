@@ -20,7 +20,7 @@ One JSON list per group: `id` (`<group>_<index>`), `box` (which kind of window),
 
 One byte = one letter, in gojuon order: `00-2D` あ-ん, `2E-36` small kana, `37-4F` が-ぽ, `50-86` katakana, `87-9F` ガ-ポ,
 `A0-A9` 1-9 then 0, `AA-C3` A-Z, `C4+` symbols, `D0` space, `D7-DE` whole speaker names (はやと, おやぢ, えりか, つよし,
-あなうんさぁ, うさぎまん, さめで, ちらし) as one code each. Dakuten letters have codes of their own. Full table: `CODES`.
+あなうんさぁ, うさぎまん, テレビ, ちらし) as one code each. Dakuten letters have codes of their own. Full table: `CODES`.
 
 | Code | Effect |
 |---|---|

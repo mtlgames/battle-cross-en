@@ -20,11 +20,13 @@ MAX_CODES = 250  # the string index is one byte and starts at the header's 5
 TIMING = {"<typed>": 0xFA, "<instant>": 0xFB, "<speed1>": 0xFC, "<speed15>": 0xFD, "<speed4>": 0xFE}
 # speaker names, drawn at once in the colour the original gives them: (text, palette)
 NAMES = {"<hayato>": ("Hayato", 1), "<oyaji>": ("Oyaji", 2), "<erika>": ("Erika", 3), "<tsuyoshi>": ("Tsuyoshi", 4),
-         "<announcer>": ("Announcer", 0), "<usagiman>": ("Usagiman", 0), "<samede>": ("Samede", 0),
+         "<announcer>": ("Announcer", 0), "<usagiman>": ("Usagiman", 0), "<tv>": ("TV", 0),
          "<flyer>": ("Flyer", 0)}
 # the game's own symbols: font tiles, top row then bottom row
 SYMBOLS = {"<heart>": ((0x263, 0x264), (0x273, 0x274)), "<grin>": ((0x261, 0x262), (0x271, 0x272)),
            "<sweat>": ((0x24E,), (0x25E,))}
+# pixels taken out of the font's letters: its e and a are solid at this size, an e read as an o
+HOLES = {"e": [(2, 10), (3, 10), (4, 10), (5, 10)], "a": [(2, 10), (3, 10)]}
 # letters wider than a label cell, redrawn 7 pixels wide; first row = row 4 (capitals) or 6
 NARROW = {
     "M": (4, "##...##", "###.###", "#######", "#######", "##.#.##", "##...##", "##...##", "##...##", "##...##"),
@@ -43,7 +45,10 @@ def glyph(c):
     draw.text((MARGIN, 0), c, font=FONT, fill=1)
     if c != " " and (not c.isascii() or not c.isprintable() or not im.getbbox()):
         raise ValueError(f"no letter {c!r} in the font")
-    return [[x - MARGIN for x in range(24) if im.getpixel((x, y))] for y in range(16)], round(FONT.getlength(c))
+    rows = [[x - MARGIN for x in range(24) if im.getpixel((x, y)) and (x - MARGIN, y) not in HOLES.get(c, ())]
+            for y in range(16)]
+    # the advance of 1 & W j m w ends with their ink at this size: they would touch the next letter
+    return rows, max([round(FONT.getlength(c))] + [r[-1] + 2 for r in rows if r])
 
 
 def symbol(font, tag):

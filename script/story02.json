@@ -26,8 +26,8 @@
  {
   "id": "story02_06",
   "box": "story",
-  "jp": "<さめで><n>「<speed1>さあ<speed4><speed15>　<speed4>きょうは<n>　せかいのおしろの<n>　とくしゅうです」<n>",
-  "en": "<samede><n>\"<speed1>And now,<speed4><speed15> <speed4>we bring you<n> a special feature<n> on castles of the world.\""
+  "jp": "<テレビ><n>「<speed1>さあ<speed4><speed15>　<speed4>きょうは<n>　せかいのおしろの<n>　とくしゅうです」<n>",
+  "en": "<tv><n>\"<speed1>And now,<speed4><speed15> <speed4>we bring you<n> a special feature<n> on castles of the world.\""
  },
  {
   "id": "story02_07",
@@ -38,8 +38,8 @@
  {
   "id": "story02_08",
   "box": "story",
-  "jp": "<さめで><n>「<speed1>なんと<speed4><speed15>　<speed4>このおしろが<n>　いまなら<speed15>　たったの<speed4><n>　100000000G！」<n>",
-  "en": "<samede><n>\"<speed1>And get this:<speed4><speed15> <speed4>this very castle<n> can now be yours for<speed15> a mere<speed4><n> 100,000,000G!\""
+  "jp": "<テレビ><n>「<speed1>なんと<speed4><speed15>　<speed4>このおしろが<n>　いまなら<speed15>　たったの<speed4><n>　100000000G！」<n>",
+  "en": "<tv><n>\"<speed1>And get this:<speed4><speed15> <speed4>this very castle<n> can now be yours for<speed15> a mere<speed4><n> 100,000,000G!\""
  },
  {
   "id": "story02_09",
@@ -50,14 +50,14 @@
  {
   "id": "story02_10",
   "box": "story",
-  "jp": "<さめで><n>「では　　<n>　ここでコマーシャルです　　<n>　チャンネルは<speed15>そ・の・ま・ま<speed4>」<n>",
-  "en": "<samede><n>\"And now,<n> a word from our sponsors.<n> Don't<speed15> touch that dial!<speed4>\""
+  "jp": "<テレビ><n>「では　　<n>　ここでコマーシャルです　　<n>　チャンネルは<speed15>そ・の・ま・ま<speed4>」<n>",
+  "en": "<tv><n>\"And now,<n> a word from our sponsors.<n> Don't<speed15> touch that dial!<speed4>\""
  },
  {
   "id": "story02_11",
   "box": "story",
-  "jp": "<さめで><n>「<speed1>バトルクロス<n>　かいさい！　　　　<n>　さんかしゃぼしゅう！<speed4>」<n>",
-  "en": "<samede><n>\"<speed1>The Battle Cross<n> is on!<n> Racers wanted!<speed4>\""
+  "jp": "<テレビ><n>「<speed1>バトルクロス<n>　かいさい！　　　　<n>　さんかしゃぼしゅう！<speed4>」<n>",
+  "en": "<tv><n>\"<speed1>The Battle Cross<n> is on!<n> Racers wanted!<speed4>\""
  },
  {
   "id": "story02_12",
@@ -68,8 +68,8 @@
  {
   "id": "story02_13",
   "box": "story",
-  "jp": "<さめで><n>「<speed1>じょせいも　　　　<n>　かんげい！<speed4>」<n><n>",
-  "en": "<samede><n>\"<speed1>Women are<n> welcome, too!<speed4>\""
+  "jp": "<テレビ><n>「<speed1>じょせいも　　　　<n>　かんげい！<speed4>」<n><n>",
+  "en": "<tv><n>\"<speed1>Women are<n> welcome, too!<speed4>\""
  },
  {
   "id": "story02_14",
@@ -80,8 +80,8 @@
  {
   "id": "story02_15",
   "box": "story",
-  "jp": "<さめで><n>「<speed1>ゆうしょうしょうきん　　　　<n>　100000000G<speed4>！！」<n><n>",
-  "en": "<samede><n>\"<speed1>Grand prize:<n> 100,000,000G<speed4>!!\""
+  "jp": "<テレビ><n>「<speed1>ゆうしょうしょうきん　　　　<n>　100000000G<speed4>！！」<n><n>",
+  "en": "<tv><n>\"<speed1>Grand prize:<n> 100,000,000G<speed4>!!\""
  },
  {
   "id": "story02_16",

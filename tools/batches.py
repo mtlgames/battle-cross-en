@@ -53,7 +53,7 @@ TOKEN = re.compile(r"\[[^\]\n]*\]|<[^>\n]*>")  # control codes and placeholders;
 # timing, layout and half-width codes, and the raw tiles the Japanese draws a small letter with
 FREE = {"<n>", "<center>", "<speed1>", "<speed4>", "<speed15>", "<instant>", "<typed>", "<thin>", "[000:", "<heart>"}
 SPEAKERS = {"<はやと>": "<hayato>", "<おやぢ>": "<oyaji>", "<えりか>": "<erika>", "<つよし>": "<tsuyoshi>",
-            "<あなうんさぁ>": "<announcer>", "<うさぎまん>": "<usagiman>", "<さめで>": "<samede>", "<ちらし>": "<flyer>"}
+            "<あなうんさぁ>": "<announcer>", "<うさぎまん>": "<usagiman>", "<テレビ>": "<tv>", "<ちらし>": "<flyer>"}
 VARIABLE = r"\[var[^\]]*\]"  # a number the game draws: "1st" comes out as "1th"
 PRINTF = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[cdiouxXeEfgGs]")  # sprintf'd text: EN keeps JP's conversions in order
 HONORIFICS = {"さん": "-san"}  # per the glossary ruling, e.g. {"先生": "-sensei", "さん": "-san"}; empty if honorifics are dropped

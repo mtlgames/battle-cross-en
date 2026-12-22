@@ -20,7 +20,7 @@ CODES |= {0xC6: "<sweat>", 0xC7: "「", 0xC8: "」", 0xC9: "～", 0xCA: "<grin>"
           0xCE: "<thin>", 0xCF: "＆", 0xD0: "　", 0xD1: "、", 0xD2: "。", 0xD3: "ー", 0xD4: "・", 0xD5: "（", 0xD6: "）"}
 # speaker names: one code draws the whole coloured name
 CODES |= {0xD7: "<はやと>", 0xD8: "<おやぢ>", 0xD9: "<えりか>", 0xDA: "<つよし>", 0xDB: "<あなうんさぁ>",
-          0xDC: "<うさぎまん>", 0xDD: "<さめで>", 0xDE: "<ちらし>"}
+          0xDC: "<うさぎまん>", 0xDD: "<テレビ>", 0xDE: "<ちらし>"}
 # FB/FA: draw at once / letter by letter; FC/FE/FD: 1, 4 or 15 frames per letter
 CODES |= {0xFA: "<typed>", 0xFB: "<instant>", 0xFC: "<speed1>", 0xFD: "<speed15>", 0xFE: "<speed4>", 0xFF: "\n"}
 

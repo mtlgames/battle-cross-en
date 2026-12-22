@@ -16,14 +16,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import lz
+import vwf
 
 FONTS = Path(__file__).resolve().parents[1] / "fonts"
 # name: (file, size[, stretched so many times in height])
 FACES = {"tiny": ("Tiny5.ttf", 8), "small": ("Silkscreen-Regular.ttf", 8), "bold": ("Silkscreen-Bold.ttf", 8),
          "text": ("Jersey10-Regular.ttf", 16), "label": ("Jersey20-Regular.ttf", 17), "title": ("Jersey20-Regular.ttf", 34),
-         "button": ("Jersey20-Regular.ttf", 17, 1.5), "slogan14": ("Bangers-Regular.ttf", 14), "slogan": ("Bangers-Regular.ttf", 18),
-         "slogan20": ("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan26": ("Bangers-Regular.ttf", 26),
-         "slogan34": ("Bangers-Regular.ttf", 34)}
+         "button": ("Jersey20-Regular.ttf", 17, 1.5), "card": ("Jersey20-Regular.ttf", 68), "slogan": ("Bangers-Regular.ttf", 18),
+         "roar": ("Jersey20-Regular.ttf", 28, .8), "roaring": ("Jersey20-Regular.ttf", 34, .67),
+         "slogan20":("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan34": ("Bangers-Regular.ttf", 34)}
 AROUND = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 RING = AROUND + [(-1, -1), (-1, 1), (1, -1), (1, 1)]
 SHADOW = [(1, 0), (0, 1), (1, 1)]
@@ -39,13 +40,16 @@ def mask(text, font="text", gap=0, slope=0):
     """Set of (x, y) of the ink, its box starting at 0,0; gap: extra pixels between letters; slope: each letter stands that
     many pixels lower for a pixel to the right (letters stay upright: sheared ones can't be read at this size)."""
     f = face(font)
-    im = Image.new("1", (int(f.getlength(text)) + (abs(gap) + 2) * len(text) + 40, 200))
+    im = Image.new("1", (int(f.getlength(text)) + (abs(gap) + 2) * len(text) + 40, 260))
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
     x = 8
     for c in text:
-        d.text((x, 80 + round((x - 8) * slope)), c, font=f, fill=1)
-        x += round(f.getlength(c)) + gap
+        y = 80 + round((x - 8) * slope)
+        d.text((x, y), c, font=f, fill=1)
+        if font == "text":
+            d.point([(x + i, y + j) for i, j in vwf.HOLES.get(c, ())], fill=0)
+        x += (vwf.glyph(c)[1] if font == "text" else round(f.getlength(c))) + gap
     x0, y0, x1, y1 = im.getbbox()
     tall = (*FACES[font], 1)[2]
     return {(x - x0, y) for x in range(x0, x1) for y in range(round((y1 - y0) * tall)) if im.getpixel((x, y0 + int(y / tall)))}
