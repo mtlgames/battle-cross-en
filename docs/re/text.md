@@ -2,6 +2,19 @@
 
 Addresses are CPU (LoROM, `$80+` mirror). `tools/jptext.py` decodes everything below; `tests/test_recon.py` guards it.
 `tools/bank93.py` reads and writes all strings, labels and their pointer tables; `tests/test_identity.py` guards that.
+`tools/extract.py` moves the text between the dump and `script/`; `tests/test_extract.py` guards it and its coverage.
+
+## script/ (283 entries: 250 strings, 14 labels, 19 map lines)
+
+One JSON list per group: `id` (`<group>_<index>`), `box` (which kind of window), `jp`, `en` (empty = the build uses `jp`), `also`
+(other table entries that point at the same string). `<n>` is a line end (`FF`), `　` a blank cell, `<..>` the codes below,
+`[top:bottom]` two tile numbers no letter explains. Spaces at both ends count: label and map lines have a fixed cell count.
+
+- `story00`-`story17` are numbered by string table, not by chapter. Chapters `00-07` use the same number, `08-0D` tables
+  09-14, `0E-11` tables 15 and 16 (`story16_00` is string 8 of those chapters, see `$C208` below), `12-15` table 08,
+  `16-19` table 17.
+- Label groups `course`, `yesno`, `trial_menu`; map groups `course_card`, `party`, `party_prompt`, `no_pad`.
+- Text drawn with other art than the font (faces, praise, betting tips, passcode board, credits) is not here: `graphics.md`.
 
 ## Encoding (verified: the greeting and the passcode, story and menu pages read the same on screen)
 
@@ -69,6 +82,8 @@ many `FF`s**. The string index `$1C7B` is 8-bit: at most 256 bytes a string.
 | `0x3CE47` | "RACE / ねこさん コ〜ス / LAP" (course card; the name is overwritten from `$93:B8AA`) |
 | `0x3D647` | DRIVER 1-6, RACE MATCH, COM LEVEL (English) |
 | `0xE4057` | ぱぁてぃもぉど: 人 であそぶ / レース あそぶ / レース スタート / マルチプレイヤー5 ないよ / コントローラー  こ |
+| `0xE8963` | party-mode prompts in the box under the menu (`party_setup`): あそぶにんずう を / きめてちょうだい, レースかいすう を / きめちゃってください, レースが スタートするよ！ |
+| LZ block `$42` (0xEF9ED) | "no pad" page, 7 lines, BG3 map at VRAM `$0C00`; `$92:EC02` shows it when no pad answers (`$0155` = 0) in the intro or on the winner stage (scene `intro_no_pad`). Other screens show an English PAD ERROR instead |
 | LZ block `$41` | staff credits, 3 pages (`docs/re/graphics.md`) |
 
 Not ruled out: tile numbers built in code as `LDA #tile` chains. The marker build (phase 5) shows any that are left.

@@ -15,7 +15,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 
 ## Paths
 - Original ROM: `rom/battle-cross.sfc` (the No-Intro-named dump, renamed; LoROM, 1 MB, no SRAM; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (gitignored; version and URL in its `SOURCE.txt`; settings in `tools/emu-config/`). Savestates: `work/states/`. Proof shots: `work/qa/shots/`; `docs/screenshots/` holds only the 4 project-page images.
-- Text: `script/`. Tables: `tbl/`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Tool quirks: `docs/skill-gotchas.md`.
+- Text: `script/` (JSON; `tools/extract.py` made it, layout in `docs/re/text.md`). Letter codes: `tools/jptext.py`. Glossary: `glossary.md`. RE notes index: `docs/re/README.md`. Fonts and their licences: `docs/fonts.md`. Tool quirks: `docs/skill-gotchas.md`.
 
 ## Rulings
 - Edit source files (.py .lua .asm .tbl .json) only with the file-edit tool; scripts here read and analyse, never `.replace()` and write back.

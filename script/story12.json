@@ -1,0 +1,56 @@
+[
+ {
+  "id": "story12_00",
+  "box": "story",
+  "jp": "<つよし><n>「<speed1>やった～<speed4>！　　　　<n>　ごうかなしょくじ！　　　　<n>　<speed1>はやく！はやく！<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story12_01",
+  "box": "story",
+  "jp": "<instant>しゅさいしゃ<typed><n>「では　　<n>　さきにひょうしょうしきを<n>　しますので・・・」<n>",
+  "en": ""
+ },
+ {
+  "id": "story12_02",
+  "box": "story",
+  "jp": "<つよし><n>「<speed1>そんなのいいから<speed4>　　　　<n>　<speed1>はやくごはん！<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story12_03",
+  "box": "story",
+  "jp": "<instant>しゅさいしゃ<typed><n>「でも　　　<n>　しょうきんを<sweat>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story12_04",
+  "box": "story",
+  "jp": "<つよし><n>「<speed1>そんなのいらないから<speed4>　　　　<n>　<speed15>はやくごはん<speed4>！」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story12_05",
+  "box": "story",
+  "jp": "<instant>しゅさいしゃ<typed><n>「<speed15>え？<speed4>　　　　<n>　<speed1>そ<speed15>　<speed4>そうですか！　　　　<n>　では　さっそく！<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story12_06",
+  "box": "story",
+  "jp": "<speed15>と<speed4>　いうわけで<n><n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story12_07",
+  "box": "story",
+  "jp": "かれは　　<n>おなかいっぱい　　<n>（じか300000Gぶん）<n>たべました<n>",
+  "en": ""
+ },
+ {
+  "id": "story12_08",
+  "box": "story",
+  "jp": "<つよし><n>「<speed1>あ～<speed4>　　　　<n>　おなかいっぱい！　　　　<n>　<speed15>し・あ・わ・せ！！<speed4>」<n>",
+  "en": ""
+ }
+]

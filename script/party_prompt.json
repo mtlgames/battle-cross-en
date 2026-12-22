@@ -1,0 +1,32 @@
+[
+ {
+  "id": "party_prompt_00",
+  "box": "party_prompt",
+  "jp": "　あそぶにんずう　を　　　　　　　　　　　　",
+  "en": ""
+ },
+ {
+  "id": "party_prompt_01",
+  "box": "party_prompt",
+  "jp": "きめてちょうだい<grin>　　　　　　　　　　　　　",
+  "en": ""
+ },
+ {
+  "id": "party_prompt_02",
+  "box": "party_prompt",
+  "jp": "　レ～スかいすう　を　　　　　　　　　　　　　　",
+  "en": ""
+ },
+ {
+  "id": "party_prompt_03",
+  "box": "party_prompt",
+  "jp": "きめちゃってください<grin>　　　　　　　　　",
+  "en": ""
+ },
+ {
+  "id": "party_prompt_04",
+  "box": "party_prompt",
+  "jp": "レ～スが　スタ～トするよ！　　　　　　",
+  "en": ""
+ }
+]

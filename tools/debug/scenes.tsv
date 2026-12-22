@@ -13,6 +13,7 @@ menu_gp	7E1C29=01	850
 menu_trial	7E1C29=01	850
 menu_option	7E1C29=01	850
 no_pad	7E1C29=01	850
+intro_no_pad	7E1C29=0C	700
 option	7E1C29=02	850
 battle_setup	7E1C29=02	900
 courses	7E1C29=02	1800

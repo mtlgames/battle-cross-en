@@ -1,0 +1,74 @@
+[
+ {
+  "id": "story17_00",
+  "box": "story",
+  "jp": "<はやと><n>「な～んだ　　　　　<n>　ぜんぜん<n>　おそいじゃないか」<n>",
+  "en": ""
+ },
+ {
+  "id": "story17_01",
+  "box": "story",
+  "jp": "<おやぢ><n>「<speed1>ほんま<speed4>　　　<n>　はなしにならんで！！」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_02",
+  "box": "story",
+  "jp": "<えりか><n>「<speed1>だらしないわね<speed4>　　　　<n>　せっかんよ！　　<n>　せっかん」<n>",
+  "en": ""
+ },
+ {
+  "id": "story17_03",
+  "box": "story",
+  "jp": "<つよし><n>「ごはんまだ？」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_04",
+  "box": "story",
+  "jp": "<instant>ぶらっく1ごう<typed><n>「しくしくしく　　　<n>　ごめんよぉ」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_05",
+  "box": "story",
+  "jp": "<instant>ぶらっく2ごう<typed><n>「おれたちも　　<n>　みんなと　きょうそう<n>　してみたかったんだよぅ」<n>",
+  "en": ""
+ },
+ {
+  "id": "story17_06",
+  "box": "story",
+  "jp": "<はやと><n>「な～んだ　　　<n>　はやくいえば<n>　いいのに<speed15>・・・<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story17_07",
+  "box": "story",
+  "jp": "<instant>1ごう　2ごう<typed><n>「<speed1>えっ！<speed4>　　　　<n>　じゃあ<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_08",
+  "box": "story",
+  "jp": "<はやと><n>「もちろん！」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_09",
+  "box": "story",
+  "jp": "「<speed1>さあ<speed4>　　　　<n>　いっしょに<n>　あのゆうひにむかって<n>　はしろう」<n>",
+  "en": ""
+ },
+ {
+  "id": "story17_10",
+  "box": "story",
+  "jp": "<speed15>と<speed4>　いうわけで　　　　<n>6にんは　なかよく<n>はしっていきました<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story17_11",
+  "box": "story",
+  "jp": "<speed1>あ～<speed4>　　　　　<n>よかった<speed15>　<speed4>よかった<n><n><n>",
+  "en": ""
+ }
+]

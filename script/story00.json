@@ -1,0 +1,168 @@
+[
+ {
+  "id": "story00_00",
+  "box": "story",
+  "jp": "いまから　　　　<n>なんびゃくねんも<n>みらいのこと<n><n>",
+  "en": "",
+  "also": [
+   "story01_00",
+   "story02_00",
+   "story03_00"
+  ]
+ },
+ {
+  "id": "story00_01",
+  "box": "story",
+  "jp": "じんるいのぶんめいは　　<n><speed1>すっごく<speed4><speed15>　<speed4><n>しんぽしていました<speed15>　　　<speed4><n>（おやくそくですね）<n>",
+  "en": "",
+  "also": [
+   "story01_01",
+   "story02_01",
+   "story03_01"
+  ]
+ },
+ {
+  "id": "story00_02",
+  "box": "story",
+  "jp": "そこに<speed15>　<speed4><n>レースのすきな<n>わかものがいました<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_03",
+  "box": "story",
+  "jp": "かれのゆめは　　<n>「じぶんのための<n>　レースじょうをつくる」　　<n><speed15>と<speed4>　いうことでした<n>",
+  "en": ""
+ },
+ {
+  "id": "story00_04",
+  "box": "story",
+  "jp": "じぶんの　　<n>レースじょうをつくれば　　　　<n>いつでもレースができる！<n><speed15>と<speed4>　いつもおもっていました<n>",
+  "en": ""
+ },
+ {
+  "id": "story00_05",
+  "box": "story",
+  "jp": "しかし　　<n>かれにはレースじょうを<n>つくるおかねはありません<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_06",
+  "box": "story",
+  "jp": "<speed1>でも<speed4><speed15>　<speed4><n>かれは<speed15>　<speed4>くじけません<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_07",
+  "box": "story",
+  "jp": "いつか　　<n>そのゆめがかなうまで　　<n>かれはがんばるのです<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_08",
+  "box": "story",
+  "jp": "　　　　　　　　<n>　　　　　ーーー<speed15>おわり<speed4>ーーー<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_09",
+  "box": "story",
+  "jp": "　　　　　　　　　　　　<n>　　　　　　　　　<speed15>・・・うそ・・・<speed4><n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_10",
+  "box": "story",
+  "jp": "そんな　かれが　　<n>いつものように　　<n>まちをぶらついていた<n>あるひ<speed15>・・・<speed4><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_11",
+  "box": "story",
+  "jp": "<はやと><n>「なんか　いいこと<n>　ないかなぁ～」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_12",
+  "box": "story",
+  "jp": "「さいきん　　<n>　どうも<speed15>　<speed4>ついてないよなぁ」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_13",
+  "box": "story",
+  "jp": "「サイフはおとすし　　<n>　かのじょには　　　　<n>　<speed15>ふられたし・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_14",
+  "box": "story",
+  "jp": "　　　　　　　　　　<n>　　　　　　　　　　　「はぁ」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_15",
+  "box": "story",
+  "jp": "「<speed1>あれ？<speed4>　　　　<n>　でんちゅうに<n>　なにかはってある<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_16",
+  "box": "story",
+  "jp": "<ちらし><n>「<speed15>バトルクロスかいさい！　　<n>　きたれ！わこうど！<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_17",
+  "box": "story",
+  "jp": "「<speed15>せかいが<n>　きみを　まっている　　<n>　ゆうしょうしょうきん<n>　100000000G！！<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story00_18",
+  "box": "story",
+  "jp": "<はやと><n>「げげ！　　　　　　　　<n>　<speed1>100000000G<speed4><speed15>！？<speed4><n>　<speed15>こ<speed4>　これだけあれば<speed15>・・・<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story00_19",
+  "box": "story",
+  "jp": "「え～と　　　　<n>　ストレートは　　<n>　ながくして<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_20",
+  "box": "story",
+  "jp": "「コーナーは　　　　<n>　ふくざつにして<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_21",
+  "box": "story",
+  "jp": "　　　　　　　　　　<n>　　　　　　　　「うっとり<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_22",
+  "box": "story",
+  "jp": "「これで！　　　　<n>　<speed1>これでゆめがかなう！！<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_23",
+  "box": "story",
+  "jp": "　　　　　　　　　　<n>　　　　　　　「えへへへへ<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story00_24",
+  "box": "story",
+  "jp": "<はやと><n>「や<speed15>　<speed4><speed1>やった～！<speed4>　　　　<n>　これでいっぽ　　<n>　やぼうにちかづいた！」<n>",
+  "en": ""
+ },
+ {
+  "id": "story00_25",
+  "box": "story",
+  "jp": "「このちょうしで　　　　<n>　けっしょうも　　<n>　いただきだ！」<n><n>",
+  "en": ""
+ }
+]

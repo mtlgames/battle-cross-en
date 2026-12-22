@@ -1,0 +1,44 @@
+[
+ {
+  "id": "story10_00",
+  "box": "story",
+  "jp": "<おやぢ><n>「<speed1>やった～！<speed4>　　　　<n>　やっぱり　　　　<n>　わいが　<speed1>せかいいちや！<speed4>」<n>",
+  "en": ""
+ },
+ {
+  "id": "story10_01",
+  "box": "story",
+  "jp": "「<speed1>でも<speed4>　　　　　<n>　わいよりはやい<n>　やつは　ほんとうに　　　　<n>　もうおらんのか？？」<n>",
+  "en": ""
+ },
+ {
+  "id": "story10_02",
+  "box": "story",
+  "jp": "「なんか<speed15>　<speed4>たしかめる<n>　ええほうほうは<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story10_03",
+  "box": "story",
+  "jp": "<speed15>と<speed4>　いうわけで<n><n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story10_04",
+  "box": "story",
+  "jp": "おやぢは　　<n>てにいれたゆうしょう<n>しょうきんをかけて<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story10_05",
+  "box": "story",
+  "jp": "バトルクロスを　　<n>かいさいしたのでした<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story10_06",
+  "box": "story",
+  "jp": "<おやぢ><n>「このわいが　　　　<n>　<speed1>おまえらに<n>　まけるわけないやろ～！！<speed4>」<n>",
+  "en": ""
+ }
+]

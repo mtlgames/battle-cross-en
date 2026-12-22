@@ -364,6 +364,10 @@ local SCENES = {
   trial_result2 = function() trial(250) end,
   trial_result3 = function() trial(300) end,
   no_pad = function() menu() L.on_read(0x7E0155, 0x7E0155, function() return 0 end) end,
+  intro_no_pad = function() -- LZ block $42; the winner stage shows it too
+    screen(0x0C)
+    L.on_read(0x7E0155, 0x7E0155, function() return 0 end)
+  end,
   battle_tally = function() battle_end(FIRST, 1) end,
   battle_share = function() -- how the win is shared out: only with two or more players
     L.on_exec(0x929A39, 0x929A39, function() poke(PLAYER_KIND + 1, 0) poke(0x1C2F, 4) end)

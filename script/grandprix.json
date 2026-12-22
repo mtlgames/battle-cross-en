@@ -1,0 +1,56 @@
+[
+ {
+  "id": "grandprix_00",
+  "box": "grandprix",
+  "jp": "パスコードを　　<n>いれてください　　　　<n>はじめてのばあいは　　<n>「いいいいい」をいれてください<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_01",
+  "box": "grandprix",
+  "jp": "しようキャラクターを　　<n>えらんでください　　　　<n>けっていは<speed15>　<speed4>Bボタンです<n><n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_02",
+  "box": "grandprix",
+  "jp": "<はやと><n>すべてにおいてへいきんてん<speed15>　<speed4><n>バランスがいいので　　<n>しょしんしゃにおすすめ<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_03",
+  "box": "grandprix",
+  "jp": "<おやぢ><n>グリップりょくはさいだい<speed15>　<speed4><n>するどいコーナリングが<n>できる！<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_04",
+  "box": "grandprix",
+  "jp": "<えりか><n>かそくりょくなら　　<n>ちょういちりゅう！　　　　<n>にげきれ～！！<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_05",
+  "box": "grandprix",
+  "jp": "<つよし><n>かそくはちょっと　　<n>とろいけど<speed15>　<speed4>さいこうそくは<n>てんかいっぴん<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_06",
+  "box": "grandprix",
+  "jp": "パスコードが<n>ちがいます！！！　　<n>はじめてのばあいは<n>「いいいいい」をいれてください<n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_07",
+  "box": "grandprix",
+  "jp": "PAD　ERROR！　　<n>パッドのせつぞくを<n>かくにんしてください<n><n>",
+  "en": ""
+ },
+ {
+  "id": "grandprix_08",
+  "box": "grandprix",
+  "jp": "　　　このひとのものがたりは<n>　　　もうクリアしてるっす<speed15>　　<n>　　　<speed4>もぉいっちょ<speed15>　<speed4>いく～？<speed15><n>　　　<speed4><speed1>うぃっす！<speed4><n>",
+  "en": ""
+ }
+]

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "story16_00",
+  "box": "story",
+  "jp": "　　　　　　　　<n>　　　　　そして　みっかご<speed15>・・・<speed4><n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_01",
+  "box": "story",
+  "jp": "<はやと><n>「<speed1>やあ<speed4>　　　<n>　みなさん　　<n>　よくきてくれましたね」<n>",
+  "en": ""
+ },
+ {
+  "id": "story16_02",
+  "box": "story",
+  "jp": "<はやと><n>「じゃあ<speed15>　<speed4>さっそく<n>　レースを<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_03",
+  "box": "story",
+  "jp": "「<speed1>ちょっと　まった！<speed4>」　　　　　<n><n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_04",
+  "box": "story",
+  "jp": "<instant>なぞの2にんぐみ<typed><n>「そのレース　　　<n>　おれたちも<n>　さんかさせてもらおうか」<n>",
+  "en": ""
+ },
+ {
+  "id": "story16_05",
+  "box": "story",
+  "jp": "<はやと><n>「なんだ！<n>　おまえたちは！？」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_06",
+  "box": "story",
+  "jp": "<instant>ひだりのひと<typed><n>「<speed1>ぶらっく1ごう！<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_07",
+  "box": "story",
+  "jp": "<instant>みぎのひと<typed><n>「<speed1>ぶらっく2ごう！<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_08",
+  "box": "story",
+  "jp": "<instant>1ごう　2ごう<typed><n>「ふたりあわせて　　　　<n>　<speed1>ぶらっくきょうだい！<speed4>」　　　　　　　　<n>（<speed15>き<speed4>　<speed1>きまった！！<speed4>）<n>",
+  "en": ""
+ },
+ {
+  "id": "story16_09",
+  "box": "story",
+  "jp": "<えりか><n>「なによ？　　　　<n>　あれ<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_10",
+  "box": "story",
+  "jp": "<おやぢ><n>「しらん<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_11",
+  "box": "story",
+  "jp": "<つよし><n>「おなかすいた」<n><n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_12",
+  "box": "story",
+  "jp": "<instant>ぶらっく1ごう<typed><n>「おれたちがかったら　　　　<n>　<speed1>このコースはいただく！<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_13",
+  "box": "story",
+  "jp": "<はやと><n>「え？　　　　<n>　ちょ　ちょっとま<speed15>・・・<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_14",
+  "box": "story",
+  "jp": "<instant>ぶらっく2ごう<typed><n>「<speed1>もんどうむよう！<speed4>　　　　　<n>　<speed1>いくぜ！！<speed4>」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story16_15",
+  "box": "story",
+  "jp": "<えりか><n>「バッカみたい<speed15>・・・<speed4>」<n><n><n>",
+  "en": ""
+ }
+]

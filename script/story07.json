@@ -1,0 +1,20 @@
+[
+ {
+  "id": "story07_00",
+  "box": "story",
+  "jp": "<instant>かかりいん<typed><n>「<speed1>はい<speed4>　　<n>　おつかれさま<n>　おかえりはこちら」<n>",
+  "en": ""
+ },
+ {
+  "id": "story07_01",
+  "box": "story",
+  "jp": "<つよし><n>「<speed15>え<speed4>？でも<n>　まだごはんたべてないよ」<n><n>",
+  "en": ""
+ },
+ {
+  "id": "story07_02",
+  "box": "story",
+  "jp": "「<speed1>え～っ！<speed4>　　　　<n>　ゆうしょうしないと<n>　たべられないのぉ？」<n><n>",
+  "en": ""
+ }
+]

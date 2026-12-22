@@ -9,6 +9,7 @@ sys.path.append(str(ROOT / "tools"))
 
 import bank93  # noqa: E402
 import build  # noqa: E402
+import extract  # noqa: E402
 import jptext  # noqa: E402
 import lz  # noqa: E402
 
@@ -34,7 +35,7 @@ def test_build_is_identical(rom, monkeypatch):
     for o, data in packed:
         wiped[o:o + len(data)] = data
     assert wiped == rom
-    assert build.build(rom) == rom
+    assert build.build(rom, extract.load(english=False)) == rom
 
 
 @needs_rom
