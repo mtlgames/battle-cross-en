@@ -1,0 +1,283 @@
+"""gfx_story.py: the story pictures (96x64, rows G30-G52 of docs/re/graphics.md). One function a picture, on a gfx.Canvas."""
+from gfx import RING, SHADOW
+
+A, B, C, D, OVER = 0x0B51F5, 0x0BA525, 0x0BDAB0, 0x0C07BB, 0x0B0D6F
+
+
+def walking(c):  # てくてく
+    c.heal((60, 0, 96, 12), {12, 13, 14}, "h")
+    c.heal((77, 12, 96, 26), {12, 13, 14}, "h")
+    c.text(66, 1, "tap", 12)
+    c.text(95, 13, "tap", 12, align="r")
+
+
+def poster(c):  # バトルクロス 開催! 世界がキミを
+    for rect in ((5, 0, 90, 17), (5, 17, 16, 22), (80, 17, 90, 22)):
+        c.heal(rect, {1, 2, 3, 4, 5, 9, 10, 11, 12})
+    c.text(47, 4, "BATTLE CROSS", 5, edge=10, around=SHADOW, align="c")
+    c.fill((18, 17, 77, 37), 11)
+    c.text(48, 19, "IS ON!", 12, "slogan22", align="c")
+    c.heal((14, 53, 80, 64), {12, 13, 14, 1, 10})
+    c.text(47, 55, "THE WORLD", 12, align="c")
+
+
+def dreaming_track(c):  # うっとり, ステキ…
+    c.heal((54, 1, 96, 21), {12, 13})
+    c.text(54, 4, "Swoon", 12)
+    c.fill((4, 44, 34, 51), 15)
+    c.text(5, 44, "Cool", 1)
+    for i in range(3):  # the font's own dots are too wide here
+        c.fill((88 + i * 3, 11, 90 + i * 3, 13), 12)
+        c.fill((29 + i * 2, 51, 30 + i * 2, 53), 1)
+
+
+def hooray(c):  # やったネ, either side of him
+    c.heal((0, 16, 30, 44), {1, 5, 12, 13})
+    c.fill((29, 32, 35, 44), 15, on={1, 5, 12, 13, 14})
+    c.shape([(35, 38), (24, 42), (24, 46), (35, 39)], 4, on={15})
+    c.heal((66, 16, 96, 48), {1, 5, 12, 13})
+    c.heal((61, 32, 66, 40), {5, 12, 13})
+    c.shape([(60, 37), (95, 55), (95, 63), (60, 39)], 5, on={4, 15})
+    c.text(1, 21, "HOO", 5, "slogan20", edge=12, around=SHADOW)
+    c.text(64, 21, "RAY!", 5, "slogan20", edge=12, around=SHADOW)
+
+
+def card(c):  # お店 きてね
+    c.heal((12, 0, 46, 15), {12, 13}, rim={11})
+    c.heal((24, 5, 68, 36), {12, 13}, rim={11})
+    c.text(13, 4, "COME", 12, slope=-.35)
+    c.text(27, 13, "SEE ME!", 12, slope=-.35)
+
+
+def arrival(c):  # 参上
+    c.heal((0, 0, 26, 19), {1, 2, 5}, "h")
+    c.heal((0, 19, 16, 26), {1, 2, 5}, "h")
+    c.fill((11, 19, 19, 25), 8, on={1, 2, 5})
+    c.heal((28, 0, 52, 15), {1, 5, 2}, "h")
+    c.text(3, 1, "WE'RE", 5, edge=15)
+    c.text(3, 12, "HERE!", 5, edge=15, on={8, 15, 5})
+
+
+def nailed_it(c):  # き、決まった…
+    c.heal((69, 0, 96, 12), {12, 13, 14})
+    c.heal((71, 12, 96, 48), {12, 13, 14})
+    c.text(95, 3, "N-", 12, align="r", edge=15)
+    c.text(95, 24, "NAILED", 12, align="r", edge=15)
+    c.text(84, 35, "IT...", 12, align="r", edge=15)
+
+
+def win(c):  # かち
+    c.heal((2, 0, 27, 17), {1, 2})
+    c.heal((74, 0, 96, 13), {1, 2})
+    c.heal((82, 10, 94, 19), {1, 2})
+    c.text(4, 4, "WE", 1)
+    c.text(95, 2, "WIN!", 1, align="r")
+
+
+def sunset(c):  # きゅ〜 ぐるるる
+    c.heal((4, 0, 15, 22), {12, 13}, "h")
+    c.heal((12, 20, 17, 28), {12})
+    c.heal((15, 8, 24, 48), {12, 13}, "h")
+    for x, y, word in ((6, 1, "GRR"), (19, 8, "RUMBLE")):
+        for k, letter in enumerate(word):
+            c.text(x, y + k * 6 + (k if x > 9 else 0), letter, 12, "bold", align="c")
+
+
+def fastest(c):  # 世界最速! うわはは うわはは
+    c.heal((0, 0, 60, 20), {5, 8, 1})
+    c.fill((60, 0, 66, 14), 15, on={1, 2, 5, 8})
+    c.heal((2, 18, 34, 64), {12, 13}, "h")
+    c.heal((32, 18, 56, 58), {12, 13}, "h")
+    c.text(2, 0, "WORLD'S", 5, edge=8, around=SHADOW)
+    c.text(6, 11, "FASTEST!", 5, edge=8, around=SHADOW)
+    for x, y, word in ((4, 26, "BWA"), (12, 38, "HA HA"), (18, 50, "HA"), (36, 28, "HA"), (40, 50, "HA")):
+        c.text(x, y, word, 12, edge=15)
+
+
+def shirt(c):  # 速
+    c.heal((62, 34, 81, 49), {6, 7})
+    c.text(72, 36, "GO!", 7, align="c")
+
+
+def dreaming_girls(c):  # うっとり
+    c.heal((0, 0, 28, 14), {1, 4, 5, 15})
+    c.text(1, 3, "SWOON", 5, "tiny", edge=15)
+
+
+def easy(c):  # よゆう よゆう かかって こんかい
+    c.fill((0, 0, 35, 22), 15)
+    c.fill((61, 0, 96, 22), 15)
+    c.heal((0, 42, 37, 60), {2, 3, 15, 4})
+    c.heal((58, 42, 96, 58), {2, 3, 15, 4})
+    c.heal((66, 58, 96, 63), {2, 3, 15, 4})
+    c.text(17, 3, "TOO", 7, "slogan22", edge=6, around=SHADOW, align="c")
+    c.text(95, 5, "EASY!", 7, "slogan", edge=6, around=SHADOW, align="r")
+    c.text(3, 47, "BRING", 15, edge=3)
+    c.text(93, 47, "IT ON!", 15, edge=3, align="r")
+
+
+def manga(c):  # 人生。すなわち 走ること。 ははははは ちくしょ〜
+    c.heal((45, 0, 96, 32), {5, 10}, "h")
+    c.heal((45, 32, 66, 37), {5, 10}, "h")
+    c.fill((88, 31, 96, 34), 15, on={5, 10})
+    c.heal((1, 23, 16, 50), {12, 13, 14, 1, 2}, "h")
+    c.heal((1, 50, 16, 64), {12, 13}, "h")
+    c.heal((53, 26, 66, 58), {12, 13, 14}, "h")
+    c.text(49, 2, "LIFE IS", 5, edge=10, around=SHADOW)
+    c.text(53, 14, "A RACE.", 5, edge=10, around=SHADOW)
+    for i in range(5):
+        c.text(9 + i % 2, 23 + i * 6, "HA", 12, "small", align="c")
+    c.text(45, 36, "DARN!", 12, "tiny")
+
+
+def tv(c):  # バトルクロス 開催!
+    c.heal((11, 5, 81, 16), {5}, "v")
+    c.heal((14, 42, 64, 57), {5}, "h")
+    c.fill((46, 48, 50, 57), 15)
+    c.text(48, 6, "BATTLE CROSS", 5, align="c")
+    c.text(16, 45, "IS ON!", 5, edge=15)
+
+
+def queen(c):  # ホホホ
+    c.heal((2, 0, 15, 11), {1, 15, 2})
+    c.fill((2, 12, 14, 23), 15)
+    c.fill((2, 23, 11, 34), 15)
+    for x, y in ((3, 2), (3, 14), (2, 25)):
+        c.text(x, y, "HO", 1, edge=15)
+
+
+def laugh(c):  # お〜ほほほ
+    c.fill((0, 0, 55, 14), 15)
+    c.text(1, 1, "OHH HO", 12)
+    c.text(12, 12, "HO HO!", 12, edge=15)
+
+
+def feast(c):  # バトルクロス 開催! 優勝賞金 豪華食事付
+    c.heal((11, 0, 82, 11), {5, 8}, "h")
+    c.heal((1, 30, 49, 44), {5}, "h")
+    c.fill((5, 43, 49, 47), 15, on={7})
+    c.fill((0, 47, 50, 56), 6)
+    c.fill((50, 11, 90, 14), 15)
+    c.text(49, 1, "BATTLE CROSS", 5, edge=15, align="c")
+    c.text(4, 33, "IS ON!", 5, edge=15)
+    c.text(1, 49, "GRAND PRIZE", 7, "tiny")
+    c.fill((50, 14, 90, 62), 8)
+    c.fill((51, 15, 89, 61), 15)
+    c.text(70, 18, "WITH A", 12, "small", align="c")
+    c.text(70, 26, "FANCY", 5, align="c")
+    c.text(70, 38, "FEAST", 5, align="c")
+    c.text(70, 50, "TOO!", 12, "small", align="c")
+
+
+def food_dream(c):  # うっとり…; じゅる
+    c.heal((62, 0, 96, 9), {12, 13})
+    c.heal((48, 36, 62, 64), {12, 13}, "h")
+    c.text(95, 1, "SWOON...", 12, "tiny", align="r")
+    for k, x in enumerate((60, 59, 57, 54, 51)):
+        c.text(x, 35 + k * 6, "SLURP"[k], 12, "small", align="c")
+
+
+def wallpaper(c, ink, paper, off_limits=(0, 0, 0, 0)):
+    """食 all over the wall: EAT instead. The wall is what its colours reach from the picture's edge, but for off_limits."""
+    wall, new = set(), {(x, y) for x, y in c.spots(None) if x in (0, c.w - 1) or y in (0, c.h - 1)}
+    while new := {(x, y) for x, y in new - wall if 0 <= x < c.w and 0 <= y < c.h and c.px[y][x] in ink | paper}:
+        wall |= new
+        new = {(x + i, y + j) for x, y in new for i, j in RING}
+    wall -= set(c.spots(off_limits))
+    keep = [row[:] for row in c.px]
+    c.heal(None, ink)
+    for row in range(-1, 9):
+        for col in range(-1, 6):
+            c.text(col * 22 + row % 2 * 11, row * 8 + 1, "EAT", min(ink), "small", on=paper)
+    for x, y in c.spots(None):
+        if (x, y) not in wall:
+            c.px[y][x] = keep[y][x]
+
+
+def growls(c, colour, edge):
+    for x, y, word in ((2, 18, "GRRR"), (6, 34, "GROWL"), (1, 50, "RUMBLE"), (67, 20, "GROWL"), (70, 36, "GRRR"), (66, 50, "RUMBLE")):
+        c.text(x, y, word, colour, "tiny", edge=edge)
+
+
+def hungry(c):  # おなかすいた… きゅ〜 ぐるるる
+    c.heal((0, 0, 96, 12), {12, 13})
+    c.heal((0, 12, 34, 14), {12, 13})
+    c.heal((62, 12, 96, 14), {12, 13})
+    c.heal((0, 14, 34, 64), {7})
+    c.heal((62, 14, 96, 64), {7})
+    wallpaper(c, {4}, {8})
+    c.text(48, 1, "I'M HUNGRY...", 12, edge=8, align="c")
+    growls(c, 7, 8)
+
+
+def podium(c):  # たべもの… アノ〜…
+    c.fill((0, 1, 19, 22), 15, on={12, 13, 14})
+    c.fill((69, 0, 90, 24), 15, on={12, 13, 14})
+    c.text(2, 4, "UM", 12)
+    c.text(3, 16, "...", 12)
+    c.text(79, 7, "FOOD", 12, align="c")
+    c.text(79, 19, "...", 12, align="c")
+
+
+def frantic(c):  # 必死…
+    c.heal((22, 0, 76, 10), {11})
+    c.text(49, 0, "FRANTIC...", 11, "small", align="c")
+
+
+def spotlight(c):
+    """Clears the title over the two spotlight pictures: the beam's edges run straight."""
+    c.fill((0, 0, 96, 17), 12)
+    c.shape([(39, 0), (55, 0), (62, 16), (33, 16)], 15)
+
+
+def title(c, y=1):
+    c.text(48, y, "GAME OVER", 5, "slogan22", edge=8, align="c")
+
+
+def over_hayato(c):  # げーむ おーばー
+    spotlight(c)
+    title(c)
+
+
+def over_oyaji(c):  # げーむ おーばー; あほ〜
+    spotlight(c)
+    title(c)
+    c.fill((1, 27, 13, 64), 12, on={6})
+    for k, letter in enumerate("FOOL!"):
+        c.text(7, 30 + k * 7, letter, 6, "bold", align="c")
+
+
+def over_erika(c):  # げーむ おーばー
+    c.heal((0, 3, 34, 20), {5, 8})
+    c.heal((34, 3, 66, 20), {5, 8})
+    c.heal((66, 3, 96, 20), {5, 8})
+    title(c, 3)
+
+
+def over_tsuyoshi(c):  # げーむ おーばー; くるくる
+    c.heal((0, 0, 96, 14), {5, 8})
+    c.heal((0, 14, 34, 64), {15})
+    c.heal((63, 14, 96, 64), {15})
+    wallpaper(c, {13}, {12, 14}, (34, 35, 61, 45))  # the sleeves are outlined in the wall's grey
+    c.text(48, 1, "GAME OVER", 5, "slogan", edge=8, align="c")
+    growls(c, 15, 14)
+
+
+def over_final(c):  # ゲームオーバー; ほほほ ははは
+    c.heal((22, 0, 72, 14), {12})
+    c.heal((0, 41, 96, 64), {8})
+    c.fill((0, 52, 96, 64), 12)
+    c.fill((0, 41, 18, 64), 12)
+    c.fill((72, 46, 96, 64), 12)
+    for x, y, word in ((25, 1, "HA"), (40, 3, "HA"), (55, 1, "HO")):
+        c.text(x, y, word, 12)
+    c.text(48, 46, "GAME OVER", 1, "slogan22", edge=8, align="c")
+
+
+PICTURES = {
+    (A, 1): walking, (A, 2): poster, (B, 3): poster, (A, 3): dreaming_track, (A, 4): hooray, (A, 7): card, (A, 9): arrival,
+    (A, 10): nailed_it, (A, 11): win, (A, 12): sunset, (B, 1): fastest, (B, 2): shirt, (B, 4): dreaming_girls, (B, 5): easy,
+    (B, 7): manga, (C, 2): tv, (C, 3): queen, (C, 4): laugh, (D, 2): feast, (D, 3): food_dream, (D, 4): hungry, (D, 5): podium,
+    (D, 6): frantic, (OVER, 0): over_hayato, (OVER, 1): over_oyaji, (OVER, 2): over_erika, (OVER, 3): over_tsuyoshi,
+    (OVER, 4): over_final,
+}

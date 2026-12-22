@@ -1,0 +1,158 @@
+"""gfx.py: text drawn as graphics, redrawn in English (survey and row numbers: docs/re/graphics.md).
+
+redraw(rom) unpacks the game's blocks, takes the Japanese strokes out, letters the English over them in the same palette
+colours and returns {file offset: block}. Nothing of the original art is stored here: every picture is an edit of the dump.
+The rows live in tools/gfx_*.py, one module per screen group.
+
+    python -X utf8 tools/gfx.py OUT.png [BLOCK_HEX#PICTURE ..]     # story pictures before | after, grey
+
+A Canvas is a picture of palette indices put together from tiles. Coordinates are its pixels, rects are x0,y0,x1,y1 with
+the end outside.
+"""
+import functools
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+import lz
+
+FONTS = Path(__file__).resolve().parents[1] / "fonts"
+# name: (file, size, drawn at a pixel font's native size)
+FACES = {"tiny": ("Tiny5.ttf", 8), "small": ("Silkscreen-Regular.ttf", 8), "bold": ("Silkscreen-Bold.ttf", 8),
+         "text": ("Jersey10-Regular.ttf", 16), "slogan14": ("Bangers-Regular.ttf", 14), "slogan": ("Bangers-Regular.ttf", 18),
+         "slogan20": ("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan26": ("Bangers-Regular.ttf", 26)}
+AROUND = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+RING = AROUND + [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+SHADOW = [(1, 0), (0, 1), (1, 1)]
+
+
+@functools.cache
+def face(name):
+    file, size = FACES[name]
+    return ImageFont.truetype(str(FONTS / file), size, layout_engine=ImageFont.Layout.BASIC)
+
+
+def mask(text, font="text", gap=0, slope=0):
+    """Set of (x, y) of the ink, its box starting at 0,0; gap: extra pixels between letters; slope: each letter stands that
+    many pixels lower for a pixel to the right (letters stay upright: sheared ones can't be read at this size)."""
+    f = face(font)
+    im = Image.new("1", (int(f.getlength(text)) + (abs(gap) + 2) * len(text) + 40, 200))
+    d = ImageDraw.Draw(im)
+    d.fontmode = "1"
+    x = 8
+    for c in text:
+        d.text((x, 80 + round((x - 8) * slope)), c, font=f, fill=1)
+        x += round(f.getlength(c)) + gap
+    x0, y0, x1, y1 = im.getbbox()
+    return {(x - x0, y - y0) for x in range(x0, x1) for y in range(y0, y1) if im.getpixel((x, y))}
+
+
+class Canvas:
+    def __init__(self, data, tiles, cols, bpp=4):
+        """data: a block (bytearray) the tiles are numbers in; tiles: row by row, None = no tile there."""
+        self.data, self.tiles, self.cols, self.bpp = data, list(tiles), cols, bpp
+        self.w, self.h = cols * 8, -(-len(self.tiles) // cols) * 8
+        self.px = [[0] * self.w for _ in range(self.h)]
+        for i, t in enumerate(self.tiles):
+            for y in range(8 if t is not None else 0):
+                planes = [data[t * 8 * bpp + p // 2 * 16 + y * 2 + p % 2] for p in range(bpp)]
+                for x in range(8):
+                    self.px[i // cols * 8 + y][i % cols * 8 + x] = sum((b >> 7 - x & 1) << p for p, b in enumerate(planes))
+
+    def save(self):
+        for i, t in enumerate(self.tiles):
+            for y in range(8 if t is not None else 0):
+                row = self.px[i // self.cols * 8 + y][i % self.cols * 8:][:8]
+                for p in range(self.bpp):
+                    self.data[t * 8 * self.bpp + p // 2 * 16 + y * 2 + p % 2] = sum((v >> p & 1) << 7 - x for x, v in enumerate(row))
+
+    def spots(self, rect):
+        x0, y0, x1, y1 = rect or (0, 0, self.w, self.h)
+        return [(x, y) for y in range(max(0, y0), min(self.h, y1)) for x in range(max(0, x0), min(self.w, x1))]
+
+    def fill(self, rect, colour, on=None):
+        """Paint a rect; on: only over these colours."""
+        for x, y in self.spots(rect):
+            if on is None or self.px[y][x] in on:
+                self.px[y][x] = colour
+
+    def shape(self, corners, colour, on=None):
+        """Paint a polygon."""
+        im = Image.new("1", (self.w, self.h))
+        ImageDraw.Draw(im).polygon(corners, fill=1)
+        for x, y in self.spots(None):
+            if im.getpixel((x, y)) and (on is None or self.px[y][x] in on):
+                self.px[y][x] = colour
+
+    def heal(self, rect, ink, way="any", rim=()):
+        """Take the ink colours out of a rect: each such pixel gets the nearest other colour, looking along rows ("h"),
+        columns ("v") or both. rim: colours that go too where they touch the ink (soft edges)."""
+        dirs = {"h": AROUND[:2], "v": AROUND[2:], "any": AROUND}[way]
+        holes = {(x, y) for x, y in self.spots(rect) if self.px[y][x] in ink}
+        holes |= {(x, y) for x, y in self.spots(rect) if self.px[y][x] in rim and any((x + i, y + j) in holes for i, j in RING)}
+        while holes:
+            new = {}
+            for x, y in holes:
+                for i, j in dirs:
+                    a, b = x + i, y + j
+                    if (a, b) not in holes and 0 <= a < self.w and 0 <= b < self.h and self.px[b][a] not in ink:
+                        new[x, y] = self.px[b][a]
+                        break
+            if not new:  # a row of ink from edge to edge: look up and down too
+                if len(dirs) == 4:
+                    raise ValueError(f"nothing but ink in {rect}")
+                dirs = AROUND
+                continue
+            for (x, y), c in new.items():
+                self.px[y][x] = c
+            holes -= new.keys()
+
+    def text(self, x, y, text, colour, font="text", edge=None, around=RING, on=None, slope=0, align="l", gap=0):
+        """Letters with the ink box's top left at x,y (align c / r: x is its middle / right end). edge: outline colour,
+        around: where it goes; on: draw over these colours only; slope, gap: see mask()."""
+        m = mask(text, font, gap, slope)
+        w = max(a for a, _ in m) + 1
+        x -= {"l": 0, "c": w // 2, "r": w}[align]
+        ink = {(x + a, y + b) for a, b in m}
+        rim = {(a + i, b + j) for a, b in ink for i, j in around} - ink if edge is not None else set()
+        for spots, c in ((rim, edge), (ink, colour)):
+            for a, b in spots:
+                if 0 <= a < self.w and 0 <= b < self.h and (on is None or self.px[b][a] in on):
+                    self.px[b][a] = c
+        return w
+
+
+def story_picture(data, n):
+    return Canvas(data, range(n * 96, n * 96 + 96), 12)
+
+
+def redraw(rom, blocks=None):
+    """{file offset: unpacked block} of every block with English art; blocks: those the build has edited already."""
+    import gfx_story
+    blocks = {} if blocks is None else blocks
+
+    def block(o):
+        if o not in blocks:
+            blocks[o] = bytearray(lz.unpack(rom, o)[0])
+        return blocks[o]
+
+    for (o, n), draw in gfx_story.PICTURES.items():
+        c = story_picture(block(o), n)
+        draw(c)
+        c.save()
+    return blocks
+
+
+if __name__ == "__main__":
+    import jptext
+    import pics
+    rom = jptext.ROM.read_bytes()
+    new, names = redraw(rom), sys.argv[2:]
+    import gfx_story
+    names = [(int(n.split("#")[0], 16), int(n.split("#")[1])) for n in names] or list(gfx_story.PICTURES)
+    sheet = Image.new("L", (4 * 200, -(-len(names) // 4) * 72))
+    for i, (o, n) in enumerate(names):
+        for k, d in enumerate((lz.unpack(rom, o)[0], new[o])):
+            sheet.paste(pics.picture(d, n * pics.SIZE), (i % 4 * 200 + k * 98, i // 4 * 72))
+    sheet.resize((sheet.width * 2, sheet.height * 2), 0).save(sys.argv[1])

@@ -15,6 +15,7 @@ from pathlib import Path
 import bank93
 import check_rom
 import extract
+import gfx
 import jptext
 import lz
 import vwf
@@ -25,7 +26,8 @@ ROM = ROOT / "rom/battle-cross.sfc"
 OUT = ROOT / "build/battle-cross_en.sfc"
 FONT = 0x2D  # LZ block: 768 tiles, kana in 000-1BF
 KANA_TILES, PAGE_TILE = 0x1C0, 0xCE  # asm/text.asm: the page buffer is CE-1BF, label letters go below it
-CODES, TILES = 0xA18000, 0xA28000  # string codes (one bank, asm/text.asm: !CODE_BANK), page tiles
+ART = 0x1C0000  # file offset where graphics blocks that outgrew their place go
+CODES, TILES = 0xA18000, 0xA28000 # string codes (one bank, asm/text.asm: !CODE_BANK), page tiles
 POINTERS = {0x92E8D9: "pad_00", 0x9290D9: "menu_04"}  # strings the code names itself (LDA #address)
 FOX = "The quick brown fox jumps over the lazy dog, 0123456789 times! " * 3
 
@@ -153,9 +155,28 @@ def english(rom: bytes, script: dict) -> bytes:
     font[:KANA_TILES * 16] = bytes(KANA_TILES * 16)
     blocks = put_labels(rom, out, font, script) | {at: font}
     put_pages(rom, out, game, script)
-    for o, data in blocks.items():
-        put_block(out, o, lz.pack(bytes(data)), lz.unpack(rom, o)[1] - o)
+    put_blocks(rom, out, gfx.redraw(rom, blocks))
     return assemble(bytes(out))
+
+
+def put_blocks(rom, out, blocks):
+    """Pack the edited blocks. One that got longer than its place goes to the added megabyte, and the loader follows."""
+    slots, free = {}, ART
+    for i, _, src in lz.blocks(rom):
+        slots.setdefault(off(src & 0x7FFFFF), []).append(off(lz.TABLE) + i * 5 + 2)
+    for o, data in sorted(blocks.items()):
+        packed, room = lz.pack(bytes(data)), lz.unpack(rom, o)[1] - o
+        if len(packed) <= room:
+            out[o:o + len(packed)] = packed
+            continue
+        if o not in slots:
+            raise ValueError(f"block {o:05X} is {len(packed) - room} bytes too long and has no loader entry to move it")
+        if set(out[free:free + len(packed)]) != {0xFF}:  # the pages of text end before it
+            raise ValueError("no room left for art")
+        out[free:free + len(packed)] = packed
+        for slot in slots[o]:
+            out[slot:slot + 3] = (0x800000 | free // 0x8000 << 16 | 0x8000 | free % 0x8000).to_bytes(3, "little")
+        free += len(packed)
 
 
 def assemble(rom: bytes) -> bytes:
