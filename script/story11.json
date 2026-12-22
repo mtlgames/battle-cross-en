@@ -3,48 +3,48 @@
   "id": "story11_00",
   "box": "story",
   "jp": "<えりか><n>「<speed1>きゃ～<speed4>　　　　<n>　ゆうしょうよ！　　<n>　ゆうしょう！！」<n>",
-  "en": ""
+  "en": "<erika><n>\"<speed1>Eeeek!<speed4><n> I won!<n> I won!!\""
  },
  {
   "id": "story11_01",
   "box": "story",
   "jp": "「これで　<n>　あのおしろは<n>　わたしのものよ！！」<n><n>",
-  "en": ""
+  "en": "\"Now<n> that castle<n> is all mine!!\""
  },
  {
   "id": "story11_02",
   "box": "story",
   "jp": "<speed15>と<speed4>　いうわけで　　　　<n>かのじょは<n>おしろを<n>かったのですが<speed15>・・・<speed4><n>",
-  "en": ""
+  "en": "<speed15>And<speed4> so<n>she bought<n>the castle,<n>but<speed15>...<speed4>"
  },
  {
   "id": "story11_03",
   "box": "story",
   "jp": "<えりか><n>「な<speed15>　<speed4>なんなの！　　　　<n>　<speed1>このきたなさは！<speed4>」<n><n>",
-  "en": ""
+  "en": "<erika><n>\"W<speed15>-<speed4>What is this!?<n> <speed1>This place is filthy!<speed4>\""
  },
  {
   "id": "story11_04",
   "box": "story",
   "jp": "「<speed1>ちょっと<speed4>！　　　　<n>　おてつだいさんは<n>　いないの？」<n><n>",
-  "en": ""
+  "en": "\"<speed1>Excuse me<speed4>!<n> Aren't there<n> any servants here?\""
  },
  {
   "id": "story11_05",
   "box": "story",
   "jp": "「え～ん　　　　　<n>　へやがおおくて<n>　そうじがおわらないよ～」<n><n>",
-  "en": ""
+  "en": "\"Waaah!<n> There are so many rooms,<n> I'll never finish cleaning!\""
  },
  {
   "id": "story11_06",
   "box": "story",
   "jp": "あこがれの<n>じょおうさまへのみち　　　　<n>しかし<speed15>　<speed4>そのみちは　　　　<n>けわしかった<speed15>・・・<speed4><n>",
-  "en": ""
+  "en": "The road to becoming<n>the queen of her dreams...<n>But<speed15> <speed4>that road<n>was a rocky one<speed15>...<speed4>"
  },
  {
   "id": "story11_07",
   "box": "story",
   "jp": "<えりか><n>「だれか<n>　<speed1>てつだいなさいよ！！<speed4>」　　<n><n>",
-  "en": ""
+  "en": "<erika><n>\"Somebody<n> <speed1>get over here and help me!!<speed4>\""
  }
 ]

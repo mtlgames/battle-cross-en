@@ -3,12 +3,12 @@
   "id": "story04_00",
   "box": "story",
   "jp": "<はやと><n>「が～ん　　　　<n>　まけてしまった　　　　<n>　ゆ<speed15>　<speed4>ゆめが<speed15>・・・<speed4>」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Nooo!<n> I lost!<n> M<speed15>-<speed4>My dream<speed15>...<speed4>\""
  },
  {
   "id": "story04_01",
   "box": "story",
   "jp": "「<speed15>も　もういちど<n>　チャンスを・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "\"<speed15>P-Please, give me<n> one more chance...<speed4>\""
  }
 ]

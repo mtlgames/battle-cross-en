@@ -3,12 +3,12 @@
   "id": "yesno_00",
   "box": "yesno",
   "jp": "ないよ",
-  "en": ""
+  "en": "Nope"
  },
  {
   "id": "yesno_01",
   "box": "yesno",
   "jp": "あるよ",
-  "en": ""
+  "en": "Yep"
  }
 ]

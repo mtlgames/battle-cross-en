@@ -3,72 +3,72 @@
   "id": "story17_00",
   "box": "story",
   "jp": "<はやと><n>「な～んだ　　　　　<n>　ぜんぜん<n>　おそいじゃないか」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Huh?<n> You guys<n> aren't fast at all.\""
  },
  {
   "id": "story17_01",
   "box": "story",
   "jp": "<おやぢ><n>「<speed1>ほんま<speed4>　　　<n>　はなしにならんで！！」<n><n>",
-  "en": ""
+  "en": "<oyaji><n>\"<speed1>No kiddin'!<speed4><n> They ain't even worth talkin' about!!\""
  },
  {
   "id": "story17_02",
   "box": "story",
   "jp": "<えりか><n>「<speed1>だらしないわね<speed4>　　　　<n>　せっかんよ！　　<n>　せっかん」<n>",
-  "en": ""
+  "en": "<erika><n>\"<speed1>How pathetic!<speed4><n> You need a spanking!<n> A spanking!\""
  },
  {
   "id": "story17_03",
   "box": "story",
   "jp": "<つよし><n>「ごはんまだ？」<n><n><n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"Is it time to eat yet?\""
  },
  {
   "id": "story17_04",
   "box": "story",
   "jp": "<instant>ぶらっく1ごう<typed><n>「しくしくしく　　　<n>　ごめんよぉ」<n><n>",
-  "en": ""
+  "en": "<instant>Black No. 1<typed><n>\"Sob, sob, sob...<n> We're sorry.\""
  },
  {
   "id": "story17_05",
   "box": "story",
   "jp": "<instant>ぶらっく2ごう<typed><n>「おれたちも　　<n>　みんなと　きょうそう<n>　してみたかったんだよぅ」<n>",
-  "en": ""
+  "en": "<instant>Black No. 2<typed><n>\"We just<n> wanted to race<n> with everybody, too.\""
  },
  {
   "id": "story17_06",
   "box": "story",
   "jp": "<はやと><n>「な～んだ　　　<n>　はやくいえば<n>　いいのに<speed15>・・・<speed4>」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Is that all?<n> You should have<n> said so sooner<speed15>...<speed4>\""
  },
  {
   "id": "story17_07",
   "box": "story",
   "jp": "<instant>1ごう　2ごう<typed><n>「<speed1>えっ！<speed4>　　　　<n>　じゃあ<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "<instant>No. 1 & No. 2<typed><n>\"<speed1>Huh!?<speed4><n> Then<speed15>...<speed4>\""
  },
  {
   "id": "story17_08",
   "box": "story",
   "jp": "<はやと><n>「もちろん！」<n><n><n>",
-  "en": ""
+  "en": "<hayato><n>\"Of course!\""
  },
  {
   "id": "story17_09",
   "box": "story",
   "jp": "「<speed1>さあ<speed4>　　　　<n>　いっしょに<n>　あのゆうひにむかって<n>　はしろう」<n>",
-  "en": ""
+  "en": "\"<speed1>Come on!<speed4><n> Let's all ride together<n> into the sunset!\""
  },
  {
   "id": "story17_10",
   "box": "story",
   "jp": "<speed15>と<speed4>　いうわけで　　　　<n>6にんは　なかよく<n>はしっていきました<n><n>",
-  "en": ""
+  "en": "<speed15>And<speed4> so<n>the six of them rode off together,<n>the best of friends."
  },
  {
   "id": "story17_11",
   "box": "story",
   "jp": "<speed1>あ～<speed4>　　　　　<n>よかった<speed15>　<speed4>よかった<n><n><n>",
-  "en": ""
+  "en": "<speed1>Ahh,<speed4><n>all's well<speed15> <speed4>that ends well."
  }
 ]

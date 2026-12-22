@@ -3,12 +3,12 @@
   "id": "story08_00",
   "box": "story",
   "jp": "<instant>ぶらっく1ごう<typed><n>「<speed1>なんだ！<speed4>　　　　　<n>　<speed1>だらしないやつらだ！<speed4>」<n><n>",
-  "en": ""
+  "en": "<instant>Black No. 1<typed><n>\"<speed1>What's this!?<speed4><n> <speed1>What a pathetic bunch!<speed4>\""
  },
  {
   "id": "story08_01",
   "box": "story",
   "jp": "<instant>ぶらっく2ごう<typed><n>「<speed1>くやしかったら<speed4>　　　　　<n>　<speed1>いつでもかかってこい！<speed4>」<n><n>",
-  "en": ""
+  "en": "<instant>Black No. 2<typed><n>\"<speed1>If you can't take it,<speed4><n> <speed1>come and get us any time!<speed4>\""
  }
 ]

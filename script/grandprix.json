@@ -3,54 +3,54 @@
   "id": "grandprix_00",
   "box": "grandprix",
   "jp": "パスコードを　　<n>いれてください　　　　<n>はじめてのばあいは　　<n>「いいいいい」をいれてください<n>",
-  "en": ""
+  "en": "Please enter your<n>passcode.<n>If this is your first time,<n>enter \"AAAAA\"."
  },
  {
   "id": "grandprix_01",
   "box": "grandprix",
   "jp": "しようキャラクターを　　<n>えらんでください　　　　<n>けっていは<speed15>　<speed4>Bボタンです<n><n>",
-  "en": ""
+  "en": "Please choose<n>your character.<n>Confirm<speed15> <speed4>with the B Button."
  },
  {
   "id": "grandprix_02",
   "box": "grandprix",
   "jp": "<はやと><n>すべてにおいてへいきんてん<speed15>　<speed4><n>バランスがいいので　　<n>しょしんしゃにおすすめ<n>",
-  "en": ""
+  "en": "<hayato><n>Average in every way.<speed15> <speed4><n>He's nicely balanced, so he's<n>recommended for beginners."
  },
  {
   "id": "grandprix_03",
   "box": "grandprix",
   "jp": "<おやぢ><n>グリップりょくはさいだい<speed15>　<speed4><n>するどいコーナリングが<n>できる！<n>",
-  "en": ""
+  "en": "<oyaji><n>He has the most grip of all.<speed15> <speed4><n>His cornering is<n>razor-sharp!"
  },
  {
   "id": "grandprix_04",
   "box": "grandprix",
   "jp": "<えりか><n>かそくりょくなら　　<n>ちょういちりゅう！　　　　<n>にげきれ～！！<n>",
-  "en": ""
+  "en": "<erika><n>When it comes to acceleration,<n>she's in a class of her own!<n>Leave them all behind!!"
  },
  {
   "id": "grandprix_05",
   "box": "grandprix",
   "jp": "<つよし><n>かそくはちょっと　　<n>とろいけど<speed15>　<speed4>さいこうそくは<n>てんかいっぴん<n>",
-  "en": ""
+  "en": "<tsuyoshi><n>He's a bit slow<n>to get going,<speed15> <speed4>but his top speed<n>is second to none."
  },
  {
   "id": "grandprix_06",
   "box": "grandprix",
   "jp": "パスコードが<n>ちがいます！！！　　<n>はじめてのばあいは<n>「いいいいい」をいれてください<n>",
-  "en": ""
+  "en": "Wrong passcode!!!<n>If this is your first time,<n>enter \"AAAAA\"."
  },
  {
   "id": "grandprix_07",
   "box": "grandprix",
   "jp": "PAD　ERROR！　　<n>パッドのせつぞくを<n>かくにんしてください<n><n>",
-  "en": ""
+  "en": "PAD ERROR!<n>Please check that<n>the controller is connected."
  },
  {
   "id": "grandprix_08",
   "box": "grandprix",
   "jp": "　　　このひとのものがたりは<n>　　　もうクリアしてるっす<speed15>　　<n>　　　<speed4>もぉいっちょ<speed15>　<speed4>いく～？<speed15><n>　　　<speed4><speed1>うぃっす！<speed4><n>",
-  "en": ""
+  "en": "<center>You've already cleared<n><center>this one's story, dude.<speed15> <n><center><speed4>Up for<speed15> <speed4>one more?<speed15> <n><center><speed4><speed1>Aw yeah!<speed4>"
  }
 ]

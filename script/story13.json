@@ -3,91 +3,91 @@
   "id": "story13_00",
   "box": "story",
   "jp": "<あなうんさぁ><n>「<speed1>さあ<speed4>！　　　　<n>　やってまいりました！　　<n>　<speed1>バトルクロス！<speed4>」<n>",
-  "en": ""
+  "en": "<announcer><n>\"<speed1>Ladies and gentlemen<speed4>,<n> the time has come!<n> <speed1>It's the Battle Cross!<speed4>\""
  },
  {
   "id": "story13_01",
   "box": "story",
   "jp": "「せかいかくちから<n>　このひのために　　　<n>　いのちしらずのいだてんが<n>　あつまりました」<n>",
-  "en": ""
+  "en": "\"From all over the world,<n> daredevil speed demons<n> have gathered here<n> for this very day!\""
  },
  {
   "id": "story13_02",
   "box": "story",
   "jp": "「では<speed15>　<speed4>ルールを<n>　かいせつの<n>　うさぎまんさんに<n>　おねがいします」<n>",
-  "en": ""
+  "en": "\"Now,<speed15> <speed4>let's ask<n> our commentator,<n> Usagiman-san,<n> to explain the rules.\""
  },
  {
   "id": "story13_03",
   "box": "story",
   "jp": "<うさぎまん><n>「<speed1>はい<speed4>　　　<n>　よせんは　3ヒート<n>　おこなわれます」<n>",
-  "en": ""
+  "en": "<usagiman><n>\"<speed1>Right!<speed4><n> The qualifying round<n> is run in 3 heats.\""
  },
  {
   "id": "story13_04",
   "box": "story",
   "jp": "「3ヒートのそうごう<n>　ポイントで　トップの<n>　ライダーがけっしょうに<n>　しんしゅつできます」<n>",
-  "en": ""
+  "en": "\"The rider with the most<n> total points<n> after 3 heats<n> goes on to the final.\""
  },
  {
   "id": "story13_05",
   "box": "story",
   "jp": "「いじょう　　　<n>　みんなのアイドル<n>　うさぎまんでした」<n><n>",
-  "en": ""
+  "en": "\"That is all!<n> This was everybody's idol,<n> Usagiman!\""
  },
  {
   "id": "story13_06",
   "box": "story",
   "jp": "<あなうんさぁ><n>「さて<speed15>　<speed4>どうやら<n>　ヒート1<speed15>　<speed4>スタートの<n>　じかんがきたようです」<n>",
-  "en": ""
+  "en": "<announcer><n>\"Well,<speed15> <speed4>it looks like<n> it's time for<speed15> <speed4>Heat 1<n> to begin.\""
  },
  {
   "id": "story13_07",
   "box": "story",
   "jp": "「ヒート1の<n>　コースは<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "\"The course<n> for Heat 1 is<speed15>...<speed4>\""
  },
  {
   "id": "story13_08",
   "box": "story",
   "jp": "<あなうんさぁ><n>「さあ<speed15>　<speed4>ヒート1が<n>　しゅうりょうしました」<n><n>",
-  "en": ""
+  "en": "<announcer><n>\"And that's it!<speed15> <speed4>Heat 1<n> is over!\""
  },
  {
   "id": "story13_09",
   "box": "story",
   "jp": "「かなり<speed15>　<speed4>しれつな<n>　あらそいが　　<n>　くりひろげられています」<n><n>",
-  "en": ""
+  "en": "\"What a<speed15> <speed4>fierce battle<n> we're seeing<n> out there!\""
  },
  {
   "id": "story13_10",
   "box": "story",
   "jp": "「さて<speed15>　<speed4><n>　きになる<n>　ヒート2のコースは<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "\"Now<speed15> <speed4><n> for the big question:<n> the course for Heat 2 is<speed15>...<speed4>\""
  },
  {
   "id": "story13_11",
   "box": "story",
   "jp": "<あなうんさぁ><n>「さあ！　　　　　　<n>　ないてもわらっても<n>　さいしゅうヒートです！」<n>",
-  "en": ""
+  "en": "<announcer><n>\"Here we go!<n> Laugh or cry,<n> this is the last heat!\""
  },
  {
   "id": "story13_12",
   "box": "story",
   "jp": "「そうごうポイントで<n>　トップにならなくては<n>　けっしょうには<n>　のこれません！！」<n>",
-  "en": ""
+  "en": "\"Only the rider on top<n> in total points<n> will make it<n> to the final!!\""
  },
  {
   "id": "story13_13",
   "box": "story",
   "jp": "「うんめいの<n>　ヒート3！　　　<n>　さいごのコースは<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "\"Heat 3,<n> the heat of destiny!<n> And the last course is<speed15>...<speed4>\""
  },
  {
   "id": "story13_14",
   "box": "story",
   "jp": "「<speed1>おっと<speed4><speed15>　<speed4>どうやら<n>　かいがんコースのようです　　<n>　ビキニのびじょはだれに<n>　ほほえむのでしょう！」<n>",
-  "en": "",
+  "en": "\"<speed1>Oh my,<speed4><speed15> <speed4>it looks like<n> the Beach Course!<n> Which rider will the bikini<n> beauties smile upon?\"",
   "also": [
    "story14_07"
   ]
@@ -96,7 +96,7 @@
   "id": "story13_15",
   "box": "story",
   "jp": "「これは！　　　<n>　うみのあらくれおとこの<n>　むほうちたい！　　　<n>　<speed1>かいぞくコースだ～！！<speed4>」<n>",
-  "en": "",
+  "en": "\"This is it!<n> The lawless land<n> of the roughnecks of the sea!<n> <speed1>The Pirate Course!!<speed4>\"",
   "also": [
    "story14_08"
   ]
@@ -105,7 +105,7 @@
   "id": "story13_16",
   "box": "story",
   "jp": "「いにしえの<n>　ひかりのトライアングル<speed15>・・・<speed4><n>　<speed1>みちなるちからをひきだせ！<speed15>　<speed4><n>　さるさんコースだ～！！<speed4>」<n>",
-  "en": "",
+  "en": "\"The ancient<n> triangle of light<speed15>...<speed4><n> <speed1>Unleash its unknown power!<speed15> <speed4><n> The Monkey Course!!<speed4>\"",
   "also": [
    "story14_09"
   ]
@@ -114,7 +114,7 @@
   "id": "story13_17",
   "box": "story",
   "jp": "「ゆうわくのちかみちに<n>　ひそんでいるのは　てんしか<n><speed15>　<speed4>はたまた　あくまなのか？<n>　<speed1>めいぶつ<speed15>　<speed4>ねこさんコース<speed4>」<n>",
-  "en": "",
+  "en": "\"Who lurks in the tempting<n> shortcut? An angel?<n><speed15> <speed4> Or could it be a devil?<n> <speed1>The famous<speed15> <speed4>Kitty Course!<speed4>\"",
   "also": [
    "story14_10"
   ]
@@ -123,7 +123,7 @@
   "id": "story13_18",
   "box": "story",
   "jp": "「<speed1>おおかみコース！<speed4>　　<n>　どのライダーのしょうりの<n>　おたけびが<speed15>　<speed4>やまやまに<n>　こだまするのでしょうか」<n>",
-  "en": "",
+  "en": "\"<speed1>The Wolf Course!<speed4><n> Which rider's victory howl<n> will<speed15> <speed4>echo<n> through the mountains?\"",
   "also": [
    "story14_11"
   ]
@@ -132,7 +132,7 @@
   "id": "story13_19",
   "box": "story",
   "jp": "「<speed1>ゆきだるまコースだ！<speed4>　　　<n>　ながく<speed15>　<speed4>くるしいたたかいに<n>　しゅうしふをうつのは<n>　だれなのか？？」<n>",
-  "en": "",
+  "en": "\"<speed1>It's the Snowman Course!<speed4><n> Who will put an end<n> to this long,<speed15> <speed4><n> grueling battle??\"",
   "also": [
    "story14_12"
   ]
@@ -141,7 +141,7 @@
   "id": "story13_20",
   "box": "story",
   "jp": "「きまぐれポールが<n>　とおせんぼ！<speed15>　<speed4>ちゅうい<n>　いちびょう　ごっつんこ<speed15>　<speed4><n>　<speed1>おしろコースにきまった！<speed4>」<n>",
-  "en": "",
+  "en": "\"Fickle poles block the way!<speed15> <speed4><n> A second's lapse,<n> a lifetime of lumps!<speed15> <speed4><n> <speed1>The Castle Course it is!<speed4>\"",
   "also": [
    "story14_13"
   ]
@@ -150,7 +150,7 @@
   "id": "story13_21",
   "box": "story",
   "jp": "「<speed1>とけいだいコースです！<speed4>　　　<n>　やまあり　たにあり<speed15>　<speed4><n>　ほんとうのいみでの<n>　はやさがひつようです！」<n>",
-  "en": "",
+  "en": "\"<speed1>It's the Clock Tower Course!<speed4><n> Full of ups and downs!<speed15> <speed4><n> You'll need speed<n> in the truest sense!\"",
   "also": [
    "story14_14"
   ]
@@ -159,7 +159,7 @@
   "id": "story13_22",
   "box": "story",
   "jp": "「きょだいなピンボールが<n>　コースじょうにあらわれた～<n><speed15>　<speed4>ひめいがきこえてきそうな<n>　<speed1>ぴえろコースです！<speed4>」<n>",
-  "en": "",
+  "en": "\"Giant pinballs<n> have invaded the course!<n><speed15> <speed4> I can almost hear the screams!<n> <speed1>It's the Clown Course!<speed4>\"",
   "also": [
    "story14_15"
   ]
@@ -168,7 +168,7 @@
   "id": "story13_23",
   "box": "story",
   "jp": "<n><n><n><n>",
-  "en": "",
+  "en": "<n>",
   "also": [
    "story14_16"
   ]

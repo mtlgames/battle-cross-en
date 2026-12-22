@@ -3,78 +3,78 @@
   "id": "race_00",
   "box": "race",
   "jp": "きていレースがすべて<n>おわりましたので<n>けっかはっぴょうに<n>うつります<n>",
-  "en": ""
+  "en": "All of the scheduled races<n>are now over.<n>It's time<n>for the results!"
  },
  {
   "id": "race_01",
   "box": "race",
   "jp": "しょじきんが、0のかたが<n>いますので、これで<n>ゲームをしゅうりょうして<n>けっかをはっぴょうします<n>",
-  "en": ""
+  "en": "Someone is down to 0<n>in prize money, so<n>the game ends here.<n>It's time for the results!"
  },
  {
   "id": "race_02",
   "box": "race",
   "jp": "<n>　　　　　　だい1レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 1<n><center>is about to start!"
  },
  {
   "id": "race_03",
   "box": "race",
   "jp": "<n>　　　　　　だい2レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 2<n><center>is about to start!"
  },
  {
   "id": "race_04",
   "box": "race",
   "jp": "<n>　　　　　　だい3レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 3<n><center>is about to start!"
  },
  {
   "id": "race_05",
   "box": "race",
   "jp": "<n>　　　　　　だい4レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 4<n><center>is about to start!"
  },
  {
   "id": "race_06",
   "box": "race",
   "jp": "<n>　　　　　　だい5レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 5<n><center>is about to start!"
  },
  {
   "id": "race_07",
   "box": "race",
   "jp": "<n>　　　　　　だい6レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 6<n><center>is about to start!"
  },
  {
   "id": "race_08",
   "box": "race",
   "jp": "<n>　　　　　　だい7レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 7<n><center>is about to start!"
  },
  {
   "id": "race_09",
   "box": "race",
   "jp": "<n>　　　　　　だい8レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 8<n><center>is about to start!"
  },
  {
   "id": "race_10",
   "box": "race",
   "jp": "<n>　　　　　　だい9レース<n>　　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 9<n><center>is about to start!"
  },
  {
   "id": "race_11",
   "box": "race",
   "jp": "<n>　　　　　だい10レース<n>　　　　　スタートです<n><n>",
-  "en": ""
+  "en": "<n><center>Race 10<n><center>is about to start!"
  },
  {
   "id": "race_12",
   "box": "race",
   "jp": "<n>　　　　さいしゅうレース<n>　　　　スタートです！！<n><n>",
-  "en": ""
+  "en": "<n><center>The final race<n><center>is about to start!!"
  }
 ]

@@ -3,7 +3,7 @@
   "id": "story00_00",
   "box": "story",
   "jp": "いまから　　　　<n>なんびゃくねんも<n>みらいのこと<n><n>",
-  "en": "",
+  "en": "Hundreds of years<n>in the future...",
   "also": [
    "story01_00",
    "story02_00",
@@ -14,7 +14,7 @@
   "id": "story00_01",
   "box": "story",
   "jp": "じんるいのぶんめいは　　<n><speed1>すっごく<speed4><speed15>　<speed4><n>しんぽしていました<speed15>　　　<speed4><n>（おやくそくですね）<n>",
-  "en": "",
+  "en": "Human civilization had advanced<n><speed1>by leaps and bounds!<speed4><speed15> <speed4><n>(As it always does in these stories.)",
   "also": [
    "story01_01",
    "story02_01",
@@ -25,144 +25,144 @@
   "id": "story00_02",
   "box": "story",
   "jp": "そこに<speed15>　<speed4><n>レースのすきな<n>わかものがいました<n><n>",
-  "en": ""
+  "en": "In that world<speed15> <speed4><n>there lived a young man<n>who loved racing."
  },
  {
   "id": "story00_03",
   "box": "story",
   "jp": "かれのゆめは　　<n>「じぶんのための<n>　レースじょうをつくる」　　<n><speed15>と<speed4>　いうことでした<n>",
-  "en": ""
+  "en": "He had one dream:<n>\"To build a racetrack<n> of my very own.\"<n><speed15>Or so<speed4> he said."
  },
  {
   "id": "story00_04",
   "box": "story",
   "jp": "じぶんの　　<n>レースじょうをつくれば　　　　<n>いつでもレースができる！<n><speed15>と<speed4>　いつもおもっていました<n>",
-  "en": ""
+  "en": "\"If I had my own racetrack,<n> I could race whenever I want!\"<n><speed15>That<speed4> was always on his mind."
  },
  {
   "id": "story00_05",
   "box": "story",
   "jp": "しかし　　<n>かれにはレースじょうを<n>つくるおかねはありません<n><n>",
-  "en": ""
+  "en": "Sadly,<n>he didn't have the money<n>to build a racetrack."
  },
  {
   "id": "story00_06",
   "box": "story",
   "jp": "<speed1>でも<speed4><speed15>　<speed4><n>かれは<speed15>　<speed4>くじけません<n><n><n>",
-  "en": ""
+  "en": "<speed1>But<speed4><speed15> <speed4><n>he<speed15> <speed4>never lost heart."
  },
  {
   "id": "story00_07",
   "box": "story",
   "jp": "いつか　　<n>そのゆめがかなうまで　　<n>かれはがんばるのです<n><n>",
-  "en": ""
+  "en": "He would keep on trying<n>until the day<n>his dream came true."
  },
  {
   "id": "story00_08",
   "box": "story",
   "jp": "　　　　　　　　<n>　　　　　ーーー<speed15>おわり<speed4>ーーー<n><n><n>",
-  "en": ""
+  "en": "<n><center>---<speed15>The End<speed4>---"
  },
  {
   "id": "story00_09",
   "box": "story",
   "jp": "　　　　　　　　　　　　<n>　　　　　　　　　<speed15>・・・うそ・・・<speed4><n><n><n>",
-  "en": ""
+  "en": "<n><center><speed15>...Just kidding...<speed4>"
  },
  {
   "id": "story00_10",
   "box": "story",
   "jp": "そんな　かれが　　<n>いつものように　　<n>まちをぶらついていた<n>あるひ<speed15>・・・<speed4><n>",
-  "en": ""
+  "en": "Then one day,<n>as he was strolling around town<n>the way he always did<speed15>...<speed4>"
  },
  {
   "id": "story00_11",
   "box": "story",
   "jp": "<はやと><n>「なんか　いいこと<n>　ないかなぁ～」<n><n>",
-  "en": ""
+  "en": "<hayato><n>\"Man, I wish something good<n> would happen for once.\""
  },
  {
   "id": "story00_12",
   "box": "story",
   "jp": "「さいきん　　<n>　どうも<speed15>　<speed4>ついてないよなぁ」<n><n><n>",
-  "en": ""
+  "en": "\"I've had<speed15> <speed4>nothing but bad luck<n> lately.\""
  },
  {
   "id": "story00_13",
   "box": "story",
   "jp": "「サイフはおとすし　　<n>　かのじょには　　　　<n>　<speed15>ふられたし・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "\"I lost my wallet,<n> and my girlfriend<n> <speed15>dumped me...<speed4>\""
  },
  {
   "id": "story00_14",
   "box": "story",
   "jp": "　　　　　　　　　　<n>　　　　　　　　　　　「はぁ」<n><n><n>",
-  "en": ""
+  "en": "<n><center>\"Haaah...\""
  },
  {
   "id": "story00_15",
   "box": "story",
   "jp": "「<speed1>あれ？<speed4>　　　　<n>　でんちゅうに<n>　なにかはってある<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "\"<speed1>Huh?<speed4><n> There's something stuck<n> to that utility pole<speed15>...<speed4>\""
  },
  {
   "id": "story00_16",
   "box": "story",
   "jp": "<ちらし><n>「<speed15>バトルクロスかいさい！　　<n>　きたれ！わこうど！<speed4>」<n><n>",
-  "en": ""
+  "en": "<flyer><n>\"<speed15>The Battle Cross is on!<n> Come one, come all, young racers!<speed4>\""
  },
  {
   "id": "story00_17",
   "box": "story",
   "jp": "「<speed15>せかいが<n>　きみを　まっている　　<n>　ゆうしょうしょうきん<n>　100000000G！！<speed4>」<n>",
-  "en": ""
+  "en": "\"<speed15>The world<n> is waiting for you!<n> Grand prize:<n> 100,000,000G!!<speed4>\""
  },
  {
   "id": "story00_18",
   "box": "story",
   "jp": "<はやと><n>「げげ！　　　　　　　　<n>　<speed1>100000000G<speed4><speed15>！？<speed4><n>　<speed15>こ<speed4>　これだけあれば<speed15>・・・<speed4>」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Whoa!<n> <speed1>100,000,000G<speed4><speed15>!?<speed4><n> <speed15>W-<speed4>With that much money<speed15>...<speed4>\""
  },
  {
   "id": "story00_19",
   "box": "story",
   "jp": "「え～と　　　　<n>　ストレートは　　<n>　ながくして<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "\"Let's see...<n> I'd make the straights<n> nice and long<speed15>...<speed4>\""
  },
  {
   "id": "story00_20",
   "box": "story",
   "jp": "「コーナーは　　　　<n>　ふくざつにして<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "\"And the corners<n> nice and tricky<speed15>...<speed4>\""
  },
  {
   "id": "story00_21",
   "box": "story",
   "jp": "　　　　　　　　　　<n>　　　　　　　　「うっとり<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<n><center>\"Swoon<speed15>...<speed4>\""
  },
  {
   "id": "story00_22",
   "box": "story",
   "jp": "「これで！　　　　<n>　<speed1>これでゆめがかなう！！<speed4>」<n><n><n>",
-  "en": ""
+  "en": "\"This is it!<n> <speed1>Now my dream can come true!!<speed4>\""
  },
  {
   "id": "story00_23",
   "box": "story",
   "jp": "　　　　　　　　　　<n>　　　　　　　「えへへへへ<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<n><center>\"Heh heh heh heh<speed15>...<speed4>\""
  },
  {
   "id": "story00_24",
   "box": "story",
   "jp": "<はやと><n>「や<speed15>　<speed4><speed1>やった～！<speed4>　　　　<n>　これでいっぽ　　<n>　やぼうにちかづいた！」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Y<speed15>-<speed4><speed1>Yes! I did it!<speed4><n> That's one step closer<n> to my big ambition!\""
  },
  {
   "id": "story00_25",
   "box": "story",
   "jp": "「このちょうしで　　　　<n>　けっしょうも　　<n>　いただきだ！」<n><n>",
-  "en": ""
+  "en": "\"If I keep this up,<n> the final is as good as mine!\""
  }
 ]

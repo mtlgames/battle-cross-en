@@ -3,30 +3,30 @@
   "id": "menu_00",
   "box": "menu",
   "jp": "　　　　<n>みんなであそべる<n>もーどです。<n>",
-  "en": ""
+  "en": "<n>A mode you can<n>all play together."
  },
  {
   "id": "menu_01",
   "box": "menu",
   "jp": "　　　　<n>ひとりで　あそぶ<n>もーどです。<n>",
-  "en": ""
+  "en": "<n>A mode to play<n>all on your own."
  },
  {
   "id": "menu_02",
   "box": "menu",
   "jp": "　　　　<n>あなたのじつりょくは<n>ここでためしてね。<n>",
-  "en": ""
+  "en": "<n>Come and test<n>your true skills here!"
  },
  {
   "id": "menu_03",
   "box": "menu",
   "jp": "　　　　<n>おんがくをきくなら<n>このもーど！<n>",
-  "en": ""
+  "en": "<n>If it's music you want,<n>this is the mode for you!"
  },
  {
   "id": "menu_04",
   "box": "greeting",
   "jp": "いらっしゃいませ。<n>きょうもたのしんでね。<n><n>",
-  "en": ""
+  "en": "Welcome!<n>Have fun again today!"
  }
 ]

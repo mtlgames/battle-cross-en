@@ -3,54 +3,54 @@
   "id": "story12_00",
   "box": "story",
   "jp": "<つよし><n>「<speed1>やった～<speed4>！　　　　<n>　ごうかなしょくじ！　　　　<n>　<speed1>はやく！はやく！<speed4>」<n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"<speed1>I did it<speed4>!<n> My fancy feast!<n> <speed1>Hurry! Hurry!<speed4>\""
  },
  {
   "id": "story12_01",
   "box": "story",
   "jp": "<instant>しゅさいしゃ<typed><n>「では　　<n>　さきにひょうしょうしきを<n>　しますので・・・」<n>",
-  "en": ""
+  "en": "<instant>Organizer<typed><n>\"Now then,<n> first we will hold<n> the award ceremony...\""
  },
  {
   "id": "story12_02",
   "box": "story",
   "jp": "<つよし><n>「<speed1>そんなのいいから<speed4>　　　　<n>　<speed1>はやくごはん！<speed4>」<n><n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"<speed1>Never mind that!<speed4><n> <speed1>Food! Now!<speed4>\""
  },
  {
   "id": "story12_03",
   "box": "story",
   "jp": "<instant>しゅさいしゃ<typed><n>「でも　　　<n>　しょうきんを<sweat>」<n><n>",
-  "en": ""
+  "en": "<instant>Organizer<typed><n>\"But<n> your prize money...<sweat>\""
  },
  {
   "id": "story12_04",
   "box": "story",
   "jp": "<つよし><n>「<speed1>そんなのいらないから<speed4>　　　　<n>　<speed15>はやくごはん<speed4>！」<n><n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"<speed1>I don't need that!<speed4><n> <speed15>Food! Now<speed4>!\""
  },
  {
   "id": "story12_05",
   "box": "story",
   "jp": "<instant>しゅさいしゃ<typed><n>「<speed15>え？<speed4>　　　　<n>　<speed1>そ<speed15>　<speed4>そうですか！　　　　<n>　では　さっそく！<speed4>」<n>",
-  "en": ""
+  "en": "<instant>Organizer<typed><n>\"<speed15>Huh?<speed4><n> <speed1>O<speed15>-<speed4>Oh, I see!<n> Then right this way!<speed4>\""
  },
  {
   "id": "story12_06",
   "box": "story",
   "jp": "<speed15>と<speed4>　いうわけで<n><n><n><n>",
-  "en": ""
+  "en": "<speed15>And<speed4> so..."
  },
  {
   "id": "story12_07",
   "box": "story",
   "jp": "かれは　　<n>おなかいっぱい　　<n>（じか300000Gぶん）<n>たべました<n>",
-  "en": ""
+  "en": "He ate<n>until he was full.<n>(300,000G worth of food.)"
  },
  {
   "id": "story12_08",
   "box": "story",
   "jp": "<つよし><n>「<speed1>あ～<speed4>　　　　<n>　おなかいっぱい！　　　　<n>　<speed15>し・あ・わ・せ！！<speed4>」<n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"<speed1>Ahh!<speed4><n> I'm so full!<n> <speed15>So. Hap. Py!!<speed4>\""
  }
 ]

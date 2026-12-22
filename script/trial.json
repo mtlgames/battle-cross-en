@@ -3,13 +3,13 @@
   "id": "trial_00",
   "box": "trial_score",
   "jp": "<instant>さぁ。このてんすうだと<n>どんなかおになるのかな？<typed><n><n><n>",
-  "en": ""
+  "en": "<instant>Now, with a score like this,<n>what kind of face will you get?<typed>"
  },
  {
   "id": "trial_01",
   "box": "trial",
   "jp": "ようこそ<n>うでだめしモードへ。<n>",
-  "en": "",
+  "en": "Welcome<n>to the Skill Test.",
   "also": [
    "trial_02"
   ]
@@ -18,108 +18,108 @@
   "id": "trial_03",
   "box": "trial",
   "jp": "それでは、とくてんの<n>せつめいをします。<n>",
-  "en": ""
+  "en": "First, let me explain<n>how scoring works."
  },
  {
   "id": "trial_04",
   "box": "trial",
   "jp": "みちのうえにきいろの<n>てんが、あります。<n>",
-  "en": ""
+  "en": "On the track,<n>there are yellow marks."
  },
  {
   "id": "trial_05",
   "box": "trial",
   "jp": "これを「ぽいんと」と<n>よびます。<n>",
-  "en": ""
+  "en": "We call these<n>\"dots\"."
  },
  {
   "id": "trial_06",
   "box": "trial",
   "jp": "ぽいんとのうえをつうか<n>するとぽいんとはきえて<n>",
-  "en": ""
+  "en": "Ride over a dot<n>and it disappears."
  },
  {
   "id": "trial_07",
   "box": "trial",
   "jp": "そのかずにおうじた<n>てんすうがもらえます。<n>",
-  "en": ""
+  "en": "The more you collect,<n>the more points you get."
  },
  {
   "id": "trial_08",
   "box": "trial",
   "jp": "つぎにスライムの<n>せつめいをします。<n>",
-  "en": ""
+  "en": "Next, let me explain<n>the slimes."
  },
  {
   "id": "trial_09",
   "box": "trial",
   "jp": "スライムは、うえを<n>つうかすると5てん。<n>",
-  "en": ""
+  "en": "Riding over a slime<n>gets you 5 points."
  },
  {
   "id": "trial_10",
   "box": "trial",
   "jp": "レーザー（Rボタン）で<n>うつと10てんです。<n>",
-  "en": ""
+  "en": "Shooting one with your laser<n>(R Button) gets you 10."
  },
  {
   "id": "trial_11",
   "box": "trial",
   "jp": "スライムは10ぴき<n>まで、でてきます。<n>",
-  "en": ""
+  "en": "Up to 10 slimes<n>will appear."
  },
  {
   "id": "trial_12",
   "box": "trial",
   "jp": "このようにして<n>10しゅうはしります。<n>",
-  "en": ""
+  "en": "You ride 10 laps<n>like this."
  },
  {
   "id": "trial_13",
   "box": "trial",
   "jp": "はやくはしれば<n>もちろん、こうとくてん！<n>",
-  "en": ""
+  "en": "The faster you ride,<n>the higher your score!"
  },
  {
   "id": "trial_14",
   "box": "trial",
   "jp": "さあ！きみは<n>なんてんとれるか！？<n>",
-  "en": ""
+  "en": "All right! How many points<n>can you get!?"
  },
  {
   "id": "trial_15",
   "box": "trial",
   "jp": "すべてパーフェクトで<n>300てんまんてん！<n>",
-  "en": ""
+  "en": "A perfect run is worth<n>the full 300 points!"
  },
  {
   "id": "trial_16",
   "box": "trial_score",
   "jp": "そんなてんすうぢゃ<n>まだまだ<n>ケツがあおいな　　　ぷう～<n><n>",
-  "en": ""
+  "en": "With a score like that,<n>you're still<n>a baby in diapers! Pfffft!"
  },
  {
   "id": "trial_17",
   "box": "trial_score",
   "jp": "そんなてんすうぢゃ<n>ばとるくろすは　せいは<n>できないな　　　ぽよ～ん<n><n>",
-  "en": ""
+  "en": "With a score like that,<n>you'll never conquer<n>Battle Cross! Boi-oing!"
  },
  {
   "id": "trial_18",
   "box": "trial_score",
   "jp": "ひゃっほ～う！<n>そうとううまいね<n>このちょーしで　ごー！<n><n>",
-  "en": ""
+  "en": "Woo-hoo!<n>You're really good at this!<n>Keep it up and go, go, go!"
  },
  {
   "id": "trial_19",
   "box": "trial_score",
   "jp": "どっひゃ～ん<n>ここまできわめるやつが<n>いたか！　おめでとう！<n><n>",
-  "en": ""
+  "en": "Holy moly!<n>Somebody actually got<n>this far! Congratulations!"
  },
  {
   "id": "trial_20",
   "box": "trial",
   "jp": "じらい（Yボタン）でも<n>OKで10てんです。<n>",
-  "en": ""
+  "en": "A mine (Y Button) works, too,<n>and gets you 10 points."
  }
 ]

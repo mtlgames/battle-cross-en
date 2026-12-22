@@ -3,18 +3,18 @@
   "id": "story07_00",
   "box": "story",
   "jp": "<instant>かかりいん<typed><n>「<speed1>はい<speed4>　　<n>　おつかれさま<n>　おかえりはこちら」<n>",
-  "en": ""
+  "en": "<instant>Attendant<typed><n>\"<speed1>All right,<speed4><n> thank you for coming.<n> The way out is over here.\""
  },
  {
   "id": "story07_01",
   "box": "story",
   "jp": "<つよし><n>「<speed15>え<speed4>？でも<n>　まだごはんたべてないよ」<n><n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"<speed15>Huh<speed4>? But<n> I didn't get my food yet.\""
  },
  {
   "id": "story07_02",
   "box": "story",
   "jp": "「<speed1>え～っ！<speed4>　　　　<n>　ゆうしょうしないと<n>　たべられないのぉ？」<n><n>",
-  "en": ""
+  "en": "\"<speed1>Whaaat!?<speed4><n> I don't get to eat<n> unless I win?\""
  }
 ]

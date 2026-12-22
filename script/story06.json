@@ -3,12 +3,12 @@
   "id": "story06_00",
   "box": "story",
   "jp": "<えりか><n>「<speed1>き～～<speed4>！　　　　<n>　なんであたしが<n>　まけるのよ～！」<n>",
-  "en": ""
+  "en": "<erika><n>\"<speed1>Grrr<speed4>!<n> Why should I<n> have to lose!?\""
  },
  {
   "id": "story06_01",
   "box": "story",
   "jp": "「ずるいわ！　　<n>　ひきょうよ！　　　　<n>　<speed1>もういちど<n>　やりなおしなさい！<speed4>」<n>",
-  "en": ""
+  "en": "\"That's not fair!<n> You cheated!<n> <speed1>I demand<n> a do-over!<speed4>\""
  }
 ]

@@ -3,48 +3,48 @@
   "id": "story14_00",
   "box": "story",
   "jp": "<あなうんさぁ><n>「さて！　　　　　　<n>　いよいよ<n>　けっしょうです！」<n>",
-  "en": ""
+  "en": "<announcer><n>\"Well, then!<n> At long last,<n> it's time for the final!\""
  },
  {
   "id": "story14_01",
   "box": "story",
   "jp": "「では<speed15>　<speed4>けっしょうの<n>　ルールを<n>　うさぎまんさんに<n>　おねがいしましょう」<n>",
-  "en": ""
+  "en": "\"Now,<speed15> <speed4>let's ask<n> Usagiman-san<n> to explain the rules<n> of the final.\""
  },
  {
   "id": "story14_02",
   "box": "story",
   "jp": "<うさぎまん><n>「<speed1>はい<speed4><speed15>　<speed4>けっしょうは<n>　ヒートせいではなく　　　<n>　いっぱつしょうぶ！」<n>",
-  "en": ""
+  "en": "<usagiman><n>\"<speed1>Right!<speed4><speed15> <speed4>The final<n> is not run in heats.<n> One race decides it all!\""
  },
  {
   "id": "story14_03",
   "box": "story",
   "jp": "「このレースで<n>　1いのひとが　　　<n>　ゆうしょうです」<n><n>",
-  "en": ""
+  "en": "\"Whoever comes in 1st<n> in this race<n> is the champion.\""
  },
  {
   "id": "story14_04",
   "box": "story",
   "jp": "<あなうんさぁ><n>「<speed1>さあ！<speed4>　　　　<n>　さいごにわらうのは<n>　いったいだれか？」<n>",
-  "en": ""
+  "en": "<announcer><n>\"<speed1>So!<speed4><n> Just who<n> will have the last laugh?\""
  },
  {
   "id": "story14_05",
   "box": "story",
   "jp": "「うわぁ～～～～～～～～～～<n>　<speed15>・・・・・<speed4><speed1>しつれいしました<speed4>　　　　　　<n>　わたくしもだいぶ　　　<n>　こうふんしてまいりました」<n>",
-  "en": ""
+  "en": "\"Woooooooooooooow!<n> <speed15>.....<speed4><speed1>Do excuse me.<speed4><n> Even I'm getting<n> rather worked up here!\""
  },
  {
   "id": "story14_06",
   "box": "story",
   "jp": "「では　　　<n>　バトルクロス<n>　さいごの　ひのきぶたいに<n>　なるコースは<speed15>・・・<speed4>」<n>",
-  "en": ""
+  "en": "\"Now then,<n> the stage<n> for the grand finale<n> of the Battle Cross is<speed15>...<speed4>\""
  },
  {
   "id": "story14_17",
   "box": "story",
   "jp": "<n><n><n><n>",
-  "en": ""
+  "en": "<n>"
  }
 ]

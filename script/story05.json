@@ -3,12 +3,12 @@
   "id": "story05_00",
   "box": "story",
   "jp": "<おやぢ><n>「<speed15>ま　まけた？<speed4>　　<n>　せかいいちのわいが　　<n>　こんなところで？？？」<n>",
-  "en": ""
+  "en": "<oyaji><n>\"<speed15>I... I lost?<speed4><n> The best in the world,<n> beat in a place like this???\""
  },
  {
   "id": "story05_01",
   "box": "story",
   "jp": "「<speed1>もっぺん　　　　<n>　チャレンジや！<speed4>」<n><n><n>",
-  "en": ""
+  "en": "\"<speed1>One more time!<n> I'm takin' another shot at it!<speed4>\""
  }
 ]

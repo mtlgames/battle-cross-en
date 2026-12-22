@@ -3,96 +3,96 @@
   "id": "story16_00",
   "box": "story",
   "jp": "　　　　　　　　<n>　　　　　そして　みっかご<speed15>・・・<speed4><n><n><n>",
-  "en": ""
+  "en": "<n><center>And then, three days later<speed15>...<speed4>"
  },
  {
   "id": "story16_01",
   "box": "story",
   "jp": "<はやと><n>「<speed1>やあ<speed4>　　　<n>　みなさん　　<n>　よくきてくれましたね」<n>",
-  "en": ""
+  "en": "<hayato><n>\"<speed1>Hey<speed4> there,<n> everybody!<n> Thanks for coming!\""
  },
  {
   "id": "story16_02",
   "box": "story",
   "jp": "<はやと><n>「じゃあ<speed15>　<speed4>さっそく<n>　レースを<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "<hayato><n>\"All right,<speed15> <speed4>let's get<n> this race<speed15>...<speed4>\""
  },
  {
   "id": "story16_03",
   "box": "story",
   "jp": "「<speed1>ちょっと　まった！<speed4>」　　　　　<n><n><n><n>",
-  "en": ""
+  "en": "\"<speed1>Hold it right there!<speed4>\""
  },
  {
   "id": "story16_04",
   "box": "story",
   "jp": "<instant>なぞの2にんぐみ<typed><n>「そのレース　　　<n>　おれたちも<n>　さんかさせてもらおうか」<n>",
-  "en": ""
+  "en": "<instant>Mysterious Duo<typed><n>\"How about<n> you let us<n> in on this race?\""
  },
  {
   "id": "story16_05",
   "box": "story",
   "jp": "<はやと><n>「なんだ！<n>　おまえたちは！？」<n><n>",
-  "en": ""
+  "en": "<hayato><n>\"What!?<n> Who are you guys!?\""
  },
  {
   "id": "story16_06",
   "box": "story",
   "jp": "<instant>ひだりのひと<typed><n>「<speed1>ぶらっく1ごう！<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<instant>Man on the Left<typed><n>\"<speed1>Black No. 1!<speed4>\""
  },
  {
   "id": "story16_07",
   "box": "story",
   "jp": "<instant>みぎのひと<typed><n>「<speed1>ぶらっく2ごう！<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<instant>Man on the Right<typed><n>\"<speed1>Black No. 2!<speed4>\""
  },
  {
   "id": "story16_08",
   "box": "story",
   "jp": "<instant>1ごう　2ごう<typed><n>「ふたりあわせて　　　　<n>　<speed1>ぶらっくきょうだい！<speed4>」　　　　　　　　<n>（<speed15>き<speed4>　<speed1>きまった！！<speed4>）<n>",
-  "en": ""
+  "en": "<instant>No. 1 & No. 2<typed><n>\"And together we are<n> <speed1>the Black Brothers!<speed4>\"<n>(<speed15>N-<speed4><speed1>Nailed it!!<speed4>)"
  },
  {
   "id": "story16_09",
   "box": "story",
   "jp": "<えりか><n>「なによ？　　　　<n>　あれ<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "<erika><n>\"What<n> was that<speed15>...?<speed4>\""
  },
  {
   "id": "story16_10",
   "box": "story",
   "jp": "<おやぢ><n>「しらん<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<oyaji><n>\"Beats me<speed15>...<speed4>\""
  },
  {
   "id": "story16_11",
   "box": "story",
   "jp": "<つよし><n>「おなかすいた」<n><n><n>",
-  "en": ""
+  "en": "<tsuyoshi><n>\"I'm hungry.\""
  },
  {
   "id": "story16_12",
   "box": "story",
   "jp": "<instant>ぶらっく1ごう<typed><n>「おれたちがかったら　　　　<n>　<speed1>このコースはいただく！<speed4>」<n><n>",
-  "en": ""
+  "en": "<instant>Black No. 1<typed><n>\"If we win,<n> <speed1>this course is ours!<speed4>\""
  },
  {
   "id": "story16_13",
   "box": "story",
   "jp": "<はやと><n>「え？　　　　<n>　ちょ　ちょっとま<speed15>・・・<speed4>」<n><n>",
-  "en": ""
+  "en": "<hayato><n>\"Huh?<n> H-Hey, wait a<speed15>...<speed4>\""
  },
  {
   "id": "story16_14",
   "box": "story",
   "jp": "<instant>ぶらっく2ごう<typed><n>「<speed1>もんどうむよう！<speed4>　　　　　<n>　<speed1>いくぜ！！<speed4>」<n><n>",
-  "en": ""
+  "en": "<instant>Black No. 2<typed><n>\"<speed1>Enough talk!<speed4><n> <speed1>Here we go!!<speed4>\""
  },
  {
   "id": "story16_15",
   "box": "story",
   "jp": "<えりか><n>「バッカみたい<speed15>・・・<speed4>」<n><n><n>",
-  "en": ""
+  "en": "<erika><n>\"What idiots<speed15>...<speed4>\""
  }
 ]

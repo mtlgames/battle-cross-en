@@ -3,48 +3,48 @@
   "id": "story09_00",
   "box": "story",
   "jp": "<はやと><n>「や<speed15>　<speed4><speed1>やった～！<speed4>　　　　<n>　これで　じぶんの<n>　コースがつくれる！」<n>",
-  "en": ""
+  "en": "<hayato><n>\"Y<speed15>-<speed4><speed1>Yes! I did it!<speed4><n> Now I can build<n> a course of my own!\""
  },
  {
   "id": "story09_01",
   "box": "story",
   "jp": "「すっごいコースを　　<n>　つくるぞ～！」<n><n><n>",
-  "en": ""
+  "en": "\"I'm gonna build<n> one amazing course!\""
  },
  {
   "id": "story09_02",
   "box": "story",
   "jp": "そんなわけで　　　　<n>かれは　コースを<n>つくりはじめたのです<n><n>",
-  "en": ""
+  "en": "And so<n>he set to work<n>on building his course."
  },
  {
   "id": "story09_03",
   "box": "story",
   "jp": "　　　　　　　　　　<n>　　　　　　　　　ところが<speed15>・・・<speed4><n><n><n>",
-  "en": ""
+  "en": "<n><center>However<speed15>...<speed4>"
  },
  {
   "id": "story09_04",
   "box": "story",
   "jp": "<はやと><n>「あと<speed15>　<speed4>どれくらいで　　<n>　かんせいします<sweat>」<n><n>",
-  "en": ""
+  "en": "<hayato><n>\"How much longer<speed15> <speed4><n> until it's finished?<sweat>\""
  },
  {
   "id": "story09_05",
   "box": "story",
   "jp": "<instant>げんばかんとく<typed><n>「そうだね～<speed15>　<speed4>よていじゃ<n>　あと3ねんかかるから<speed15>・・・　<n>　<speed4>まだ<speed15>　<speed4>ぜんぜんだね～」<n>",
-  "en": ""
+  "en": "<instant>Site Foreman<typed><n>\"Well, let's see...<speed15> <speed4>The schedule<n> says 3 more years<speed15>...<speed4> So no,<n> we're<speed15> <speed4>not even close.\""
  },
  {
   "id": "story09_06",
   "box": "story",
   "jp": "<はやと><n>「げ！　　　　<n>　よくばりすぎて　　<n>　まだかんせいしない！？」<n>",
-  "en": ""
+  "en": "<hayato><n>\"What!?<n> I got too greedy,<n> and now it'll never be done!?\""
  },
  {
   "id": "story09_07",
   "box": "story",
   "jp": "やっと<speed15>　<speed4>てにいれた　　<n>ゆめのコース　　　　<n>でも<speed15>　<speed4>かんせいするのは<n>とうぶんさきのようです<n>",
-  "en": ""
+  "en": "At last,<speed15> <speed4>he had<n>the course of his dreams.<n>But<speed15> <speed4>it looks like finishing it<n>will take quite a while yet."
  }
 ]

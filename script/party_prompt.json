@@ -3,30 +3,30 @@
   "id": "party_prompt_00",
   "box": "party_prompt",
   "jp": "　あそぶにんずう　を　　　　　　　　　　　　",
-  "en": ""
+  "en": " How many of you"
  },
  {
   "id": "party_prompt_01",
   "box": "party_prompt",
   "jp": "きめてちょうだい<grin>　　　　　　　　　　　　　",
-  "en": ""
+  "en": "are going to play? <grin>"
  },
  {
   "id": "party_prompt_02",
   "box": "party_prompt",
   "jp": "　レ～スかいすう　を　　　　　　　　　　　　　　",
-  "en": ""
+  "en": " Now go ahead and pick"
  },
  {
   "id": "party_prompt_03",
   "box": "party_prompt",
   "jp": "きめちゃってください<grin>　　　　　　　　　",
-  "en": ""
+  "en": "how many races! <grin>"
  },
  {
   "id": "party_prompt_04",
   "box": "party_prompt",
   "jp": "レ～スが　スタ～トするよ！　　　　　　",
-  "en": ""
+  "en": "The race is starting!"
  }
 ]
