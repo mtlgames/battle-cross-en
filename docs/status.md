@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
+- **Phase:** 9. Release: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
 - **Done:** Phase 0 (setup). Phase 1 (recon): text codes, all 250 strings, label tables, LZ format, ROM map, free space and
   the graphics-text survey are in `docs/re/`; `tests/test_recon.py` guards them. No earlier patch turned up in two web
   searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 90 scenes of
@@ -25,9 +25,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Japanese one). `docs/polish.md` is all ticked, each change seen in an emulator shot; the viewer's shots are of this build.
   The findings of both phase-7 reviews are fixed and re-shot; the second added the scene `bet_faces` (all six rider conditions,
   which `bet` picks by chance).
-- **Next:** Phase 8: all scene states and shots in `work/states/` but the viewer's (`_run/view_*`) are older than the
-  phase-7 art, text and checksum changes, so start with `scene_states.py regen`, then sheets, `qa_gate.py init`, verdicts by the
-  review agent, `inkbox.py`, `textcover.py`; put the real check into `docs/status.json`.
+  Phase 8 (QA in the emulator): all 95 scenes re-shot from a cold boot, 169 sheets beside their Japanese twins read by the review
+  agent until none had an open issue; all 283 strings seen on screen; `tools/qacheck.py` is the gate. New scenes: pause panel,
+  leaving a trial, longest trial numbers, five-player betting, party-mode prompts with a multitap. Fixed: story text has a dark
+  edge (the audience's hair made "Hayato" look like "Nayato"), leftover strokes in two pictures, HOORAY, TOO EASY, WE WIN, the TV
+  heading, the passcode's O, party-mode rows ("1 Players"), a few line breaks.
+- **Next:** Phase 9 (release): `tools/release.py` from the skill's `assets/release.py`, README, agent playtest of every chapter on
+  the release candidate (`tools/debug/warp.lua` with `--var WIN=1` ends races), then the zip. Use `--passes 2` with `vqa.py`
+  there. After any code, font or art change: `scene_states.py regen`, `tools/tour.py`, verdicts for what `qa_gate.py todo` lists.
   - Emulator slots are shared with other sessions on this machine: long scenes can wait minutes for one.
   - Tags for `en` are in the docstring of `tools/vwf.py`. Fewer line ends than the box has rows are fine, more are an error.
   - Label and map lines: one letter a cell, leading spaces count; at most 205 different half letters (tiles) over all labels.
