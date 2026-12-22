@@ -35,6 +35,10 @@ def hooray(c):  # やったネ, either side of him
     c.heal((66, 16, 96, 48), {1, 5, 12, 13})
     c.heal((61, 32, 66, 40), {5, 12, 13})
     c.shape([(60, 37), (95, 55), (95, 63), (60, 39)], 5, on={4, 15})
+    c.fill((64, 31, 70, 32), 2, on={1})  # the た's dark rim by his sleeve
+    c.fill((62, 32, 70, 38), 15, on={1, 2})
+    c.fill((25, 32, 32, 36), 15, on={8})  # the yellow ray's edges
+    c.fill((8, 19, 9, 21), 8)
     c.text(5, 22, "HOO", 5, "tall", edge=12, around=SHADOW)
     c.text(92, 22, "RAY!", 5, "tall", edge=12, around=SHADOW, align="r")
 
