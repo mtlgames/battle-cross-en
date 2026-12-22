@@ -16,10 +16,11 @@ State: `todo` until redrawn in English (phase 6).
 | G04 | board praise after a race | `$93:F8F2`, tiles of G03 | にほんいち, よかったね, わりとよい, よいよい | todo |
 | G05 | story stage plaque | 0xAD42D | こんかいの ありがたい おことば | todo |
 | G06 | story stage scrolls | 0xAD42D | left scroll (small な..., illegible), right seal-script character | todo |
-| G07 | betting screen | 0xE0000 tiles, labels `$93:F270` | BET G ばい, おやじのよそう, ながしだ! はかくじつ! でゆめみろ! はだめだ! がな だな | todo |
-| G08 | betting screen | 0xE0000 | いらっしゃい ませ line, フリー/ああ/ふじるよ/さんいませ fragments (read them in place in phase 2) | todo |
+| G07 | odds screen (`bet`), grid (`bet_grid`) | 0xE0000 tiles, labels `$93:F270` | N ばい (odds, every cell), おやぢのよそう panel with a tip (ながしだ! はかくじつ! でゆめみろ! はだめだ! がな だな) | todo |
+| G08 | odds screen, grid | 0xE0000 | STARTで はじまるよ♥ panel; さんかして いません (not taking part) in each unused player box | todo |
 | G09 | rider condition faces | 0xE0000, maps `$93:F142` | ぜっこうちょ〜, こうちょう, ふ・つ・う, ふちょう…, おまあな, ぜっふちょ〜… | todo |
-| G10 | trial result panel | 0xE8C63, maps 0xEB96C and 0xEBF31 | うでだめし title; ぽいんと, すらいむ, たいむ, そうごう, てん; two vertical labels at the right (read zoomed) | todo |
+| G10 | trial tutorial (`trial_help`) and result panel (`trial_result0`) | 0xE8C63, maps 0xEB96C and 0xEBF31 | うでだめし title on both; tutorial: vertical すたあと (green), ごぉる (pink); result: ぽいんと, すらいむ, たいむ, そうごう, small ぽいんと and てん after numbers | todo |
+| G12 | backdrop of the menu, battle and trial screens | background tiles (ROM block to find) | イマジニア sign on the left building (Imagineer, the publisher) | todo |
 | G11 | race sprite, scrolling sign | 0x20000, 16x16 cells from +0xC100, 19 frames | お休み中 | todo |
 
 ## Intro (attract)
@@ -43,24 +44,24 @@ State: `todo` until redrawn in English (phase 6).
 | G32 | 0xB51F5#3 | うっとり, ステキ… | todo |
 | G33 | 0xB51F5#4 | やったネ | todo |
 | G34 | 0xB51F5#7 | お店/きてね card (first line partly cut) | todo |
-| G35 | 0xB51F5#9, #10 | 参上-style kanji behind the pair; faint たまた.. lettering (read in colour) | todo |
+| G35 | 0xB51F5#9, #10 | #9 参上 (red, `story0E_14`); #10 き、決まった… (`story0E_1A`) | todo |
 | G36 | 0xB51F5#11 | かち | todo |
-| G37 | 0xB51F5#12 | faint vertical line at the left (read in colour) | todo |
+| G37 | 0xB51F5#12 | きゅ〜 ぐるるる, vertical at the left (`story16_0D`) | todo |
 | G38 | 0xBA525#1 | 世界最速! うわはは うわはは | todo |
 | G39 | 0xBA525#2 | 速 on the shirt | todo |
 | G40 | 0xBA525#4 | うっとり | todo |
 | G41 | 0xBA525#5 | よゆう よゆう かかって こんかい | todo |
-| G42 | 0xBA525#7 | manga page: 人生 and two smaller words (read in colour) | todo |
+| G42 | 0xBA525#7 | manga page: 人生。すなわち 走ること。; ははははは; ちくしょ〜 (`story09_0A`) | todo |
 | G43 | 0xBDAB0#2 | TV: バトルクロス 開催! | todo |
 | G44 | 0xBDAB0#3 | ホホホ | todo |
 | G45 | 0xBDAB0#4 | お〜ほほほ | todo |
 | G46 | 0xC07BB#2 | バトルクロス 開催! 優勝賞金 100000000G 豪華食事付 | todo |
-| G47 | 0xC07BB#3 | faint lettering at the right (read in colour) | todo |
-| G48 | 0xC07BB#4 | おなかすいた, 食 wallpaper (also in the select portraits, 0xB332E) | todo |
-| G49 | 0xC07BB#5 | two speech bubbles: たべもの…, フンフン… (read zoomed) | todo |
+| G47 | 0xC07BB#3 | うっとり…; vertical じゅる by the mouth (drool sound) (`story03_18`) | todo |
+| G48 | 0xC07BB#4 | おなかすいた…, きゅ〜, ぐるるる (three times), 食 wallpaper (also in the select portraits, 0xB332E) (`story03_27`) | todo |
+| G49 | 0xC07BB#5 | two speech bubbles: たべもの…, アノ〜… (`gp_win3`) | todo |
 | G50 | 0xC07BB#6 | 必死 | todo |
 | G51 | 0xB0D6F#0-#3 | げーむ おーばー (one per racer); #1 also あほ, #3 also くるくる | todo |
-| G52 | 0xB0D6F#4 | ゲームオーバー; pale ほほほ / ははは laughter behind (read in colour) | todo |
+| G52 | 0xB0D6F#4 | ゲームオーバー; grey laughter behind (ほほほ, ははは) (`final_lose0`) | todo |
 
 ## Ending and credits
 
@@ -81,7 +82,10 @@ against the zoomed page before romanizing.
 
 Title logo, PUSH START, IMAGINEER, DRIVER/RACE/LAP/RESULT labels, OPTION screen, race HUD, HIT/GO/NO sprites, course signs (WELCOME).
 
-## Not seen on screen yet
+## Where to see each row
 
-The betting screen, results, party mode (`0xE4057`), game over, endings and credits were read from ROM only. The debug tool
-(phase 2) must reach each, and its shots settle the rows marked "read in ...".
+Names in `code` are scenes of `tools/debug/scenes.tsv` (proof shots in `work/states/`). Story pictures: `storyCC_OO`, one per
+picture; G01 `menu_*`, G02 `battle_tally` and `bet_table`, G03 `passcode`, G04 `battle_praise0-3`, G05 and G06 every story page,
+G09 `bet`, G11 `battle_absent` (the race screens of drivers who are nobody), G12 `menu_*`, G20-G26 `intro` (a shot per part), G51 `gp_lose0-3`, G60-G62 `credits`
+(a shot per page). Still open: G06's left scroll is illegible, and G63's place is a guess (the drawing beside つよし on the
+プログラマー page).

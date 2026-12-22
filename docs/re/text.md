@@ -43,9 +43,8 @@ many `FF`s**. The string index `$1C7B` is 8-bit: at most 256 bytes a string.
 
 - Strings `$93:C240-DDFA` are covered with no gap but one spare `FF` at `$D667`. Trial strings overlap: page N's second
   half is page N+1's first half, so relocated English needs one string per page.
-- Story scripts: `$93:BE60`, 26 pointers to byte programs that seem to list each table's string indexes in order, with
-  `FE xx xx` between them (guess: only the shape was read, not the interpreter). Read the interpreter before changing the
-  number of pages.
+- Story scripts (`$93:BE60`) name the string of each page: ops in [screens.md](screens.md). Table `$C1F8` (chapters 0E-11)
+  runs on through `$C208`: 24 entries, so the 27th word of the table list is a second name for its middle, not a chapter.
 
 ## Label tables (`$80:9930` records, not strings; verified by rendering each with `tools/blit.py`)
 

@@ -6,7 +6,9 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 - Build:    `python -X utf8 tools/build.py`        -> build/battle-cross_en.sfc (checks the dump against `rom.sha1` first)
 - Check:    `python -X utf8 tools/check.py`  (tests; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (phase 2 writes warp.lua and `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (names, frames: `tools/debug/scenes.tsv`; any story page `storyCC_OO`, any string group `view_race`; never ask the user to play to a scene)
+- States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/battle-cross_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` after code, font or graphics changes: a state and proof shot per scene; `view_*`, `intro`, `credits` leave one shot per string or page in `work/states/_run/<scene>/`
+- Code:     `python -X utf8 tools/flow.py 92B64F --m8 --x8` lists a routine along its real paths
 - Release:  `python -X utf8 tools/release.py --version X.Y` (phase 9 adds it; patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 - Fresh clone: `git config core.hooksPath tools/hooks`; `python -X utf8 tools/skill.py fetch_emu.py mesen --version qa-3`, then the same with `asar --version v1.91`; copy `tools/emu-config/mesen-settings.json` to `tools/mesen/settings.json`.
