@@ -28,7 +28,7 @@ Not started: the project setup is done, the text is still Japanese. Progress is 
 
 ## Build your own patched ROM
 
-Needs Python 3.12+ with pytest, and your own dump of the Japanese game.
+Needs Python 3.12+ with pytest and Pillow, and your own dump of the Japanese game.
 
 ```sh
 git clone https://github.com/mtlgames/battle-cross-en

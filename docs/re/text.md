@@ -1,6 +1,7 @@
 # Text engine
 
 Addresses are CPU (LoROM, `$80+` mirror). `tools/jptext.py` decodes everything below; `tests/test_recon.py` guards it.
+`tools/bank93.py` reads and writes all strings, labels and their pointer tables; `tests/test_identity.py` guards that.
 
 ## Encoding (verified: the greeting and the passcode, story and menu pages read the same on screen)
 

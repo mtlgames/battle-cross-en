@@ -14,8 +14,13 @@ Block pointers may cross banks: the reader steps `$FFFF` to the next bank's `$80
 - The intro sprite block at 0x20000 is loaded by `$81:A5B3` directly.
 - `lz.py --scan` finds blocks by structure: 65 in the ROM. No pointer to 0x3E047, 0xAADFE, 0xAE3AA (identical to the live
   0xE0000) or 0xB010C was found: unused leftovers.
-- No compressor exists yet. Phase 3 needs one, or an uncompressed path for edited blocks (an "all literals" block costs
-  1/8 extra and needs no matcher: enough if edited blocks move to expanded ROM).
+- `lz.pack` gives the original bytes for all 65 blocks (`tests/test_identity.py`), so an edited block is as small as the
+  game's own would be. The original packer: plain greedy, longest then nearest match, up to 4095 back (the format reaches
+  4096), no lazy step. A match that fills its 254-byte limit is stored as 253, except a run of one byte, which goes to
+  255. Three zero bits follow the end code, so a block can end in an empty word: with it, neighbours butt exactly.
+- Codes: length - 1 is Elias gamma up to 127, then seven 0s and 7 bits; distance - 1 is a prefix of 6 to 14 bits
+  (`lz.DIST`).
+- A packed block is at most 64 KB: the two header offsets are 16-bit.
 
 ## ROM map (file offsets)
 

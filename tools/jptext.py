@@ -2,6 +2,7 @@
 
     python -X utf8 tools/jptext.py [GROUP ..]     # group, index, CPU address, length, text; line ends as /
 """
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +53,15 @@ def decode(rom, addr, rows):
         n += b == 0xFF
         o += 1
     return "".join(out), o - off(addr)
+
+
+BYTES = {c: i for i, c in CODES.items()}
+
+
+def encode(text):
+    """Inverse of decode; KeyError on a letter the game has no code for."""
+    return bytes(int(t[1:3], 16) if t[0] == "[" else BYTES[t]
+                 for t in re.findall(r"\[[0-9A-F]{2}\]|<[^>]+>|.", text, re.S))
 
 
 def story_tables(rom):

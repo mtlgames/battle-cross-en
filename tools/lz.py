@@ -74,7 +74,56 @@ def unpack(rom, src):
     # the three streams lie back to back (tags padded to even in places): a false hit never meets both joins
     if not (0 <= lit0 - tag <= 1 and 0 <= bits - lit <= 1):
         raise Corrupt("streams do not meet")
-    return bytes(out), bits + (pos + 15 >> 4) * 2
+    # pos runs one bit behind the reader, and the original packer wrote 3 more bits after the end code
+    return bytes(out), bits + (pos + 19) // 16 * 2
+
+
+# distance - 1 below LIMIT: BITS wide, value + ADD
+DIST = (4, 6, 0), (8, 7, 4), (32, 8, 16), (128, 9, 64), (256, 10, 256), (512, 11, 768), (1024, 12, 2048), \
+    (2048, 13, 5120), (4096, 14, 12288)
+
+
+def match(data, p):
+    """The original packer's choice at p: (length, distance), length < 2 for a literal."""
+    n, d, s = 0, 0, p - 1
+    while n < 254 and p + n < len(data):  # longest, then nearest, up to 4095 back
+        s = data.rfind(data[p:p + n + 1], max(0, p - 4095), s + n + 1)  # a longer match starts no nearer
+        if s < 0:
+            break
+        n, d = n + 1, p - s
+        while n < 254 and data[s + n:s + n + 1] == data[p + n:p + n + 1] != b"":
+            n += 1
+    if n == 254:  # it clamps a full-length match to 253, except a run of one byte, which goes to 255
+        n = 253
+        if d == 1:
+            n = 254 + (data[p + 254:p + 255] == data[p:p + 1])
+    return n, d
+
+
+def pack(data):
+    """Inverse of unpack; gives the original's bytes for every block in the ROM."""
+    data, tags, lits, bits, p = bytes(data), [], bytearray(), [], 0
+    while p < len(data):
+        n, d = match(data, p)
+        tags.append("1" if n < 2 else "0")
+        if n < 2:
+            lits.append(data[p])
+            p += 1
+            continue
+        p += n
+        n -= 1
+        bits.append(f"{n:0{n.bit_length() * 2 - 1}b}" if n < 128 else f"{n - 128:014b}")
+        size, add = next((size, add) for limit, size, add in DIST if d <= limit)
+        bits.append(f"{d - 1 + add:0{size}b}")
+    tags = "".join(tags) + "0"
+    bits = "".join(bits) + f"{127:014b}" + "000"
+    tags += "0" * (-len(tags) % 8)
+    bits += "0" * (-len(bits) % 16)
+    tags = bytes(int(tags[i:i + 8], 2) for i in range(0, len(tags), 8))
+    words = b"".join(int(bits[i:i + 16], 2).to_bytes(2, "little") for i in range(0, len(bits), 16))
+    lit = 4 + len(tags)
+    head = lit.to_bytes(2, "little") + (lit + len(lits) - 2).to_bytes(2, "little")  # OverflowError: over 64 KB packed
+    return head + tags + lits + words
 
 
 def scan(rom, lo=0, hi=None):
@@ -93,6 +142,15 @@ def scan(rom, lo=0, hi=None):
                 pass
         o += 1
     return found
+
+
+INTRO = 0x20000  # file offset; loaded by $81:A5B3, not in the table
+
+
+def repack(rom):
+    """[(file offset, bytes)] of every block the game loads, unpacked and packed again."""
+    at = {off(src & 0x7FFFFF) for _, _, src in blocks(rom)} | {INTRO}
+    return [(o, pack(unpack(rom, o)[0])) for o in sorted(at)]
 
 
 def blocks(rom):
