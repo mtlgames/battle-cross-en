@@ -18,4 +18,8 @@ Drawn text (rows of `docs/re/graphics.md`), from the phase-6 graphics reviews, a
 - [x] G48 (`story03_27`), G51 (`gp_lose3`): no EAT behind or beside the growls, which now stand on the wallpaper's own lines
 - [x] G35 (`story0E_14`): the burst's edge right of "WE'RE HERE!" is a straight line again
 - [x] G53 (`story03_08`): all of CHIPS is on the bag
+- [x] G09 (`bet_faces`): ボケ〜 beside the LONG SHOT face is "DUH" (second phase-7 review, as the next three)
+- [x] G38 (`story01_09`): the outline of Oyaji's forehead and ear is whole, no scrap of the Japanese "!" left
+- [x] G50 (`story0B_0C`): "ALL OUT..." either side of the sweat drop (was "FRANTIC..." across it)
+- [x] G35 (`story0E_1A`): no cut-off swirls under "NAILED IT..."
 - [x] menu help (`menu_*`): text starts inside its purple panel (a leading space in `script/menu.json`)

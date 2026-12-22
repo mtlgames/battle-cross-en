@@ -32,6 +32,7 @@ battle_praise3	7E1C29=0D	1850
 party_setup	7E1C29=0B	1000
 bet_hello	7E1C29=0E	1150
 bet	7E1C29=06	1300
+bet_faces	7E1C29=06	1300
 bet_grid	7E1C29=06	1450
 bet_amount	7E1C29=06	1500
 bet_payout	7E1C29=06	2100

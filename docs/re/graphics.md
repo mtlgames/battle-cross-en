@@ -18,7 +18,7 @@ State: `todo` until redrawn in English, `done` (by `tools/gfx.py`, `gfx_story.py
 | G06 | story stage scrolls | 0xAD42D | left scroll (small な..., illegible), right seal-script character | done |
 | G07 | odds screen (`bet`), grid (`bet_grid`) | 0xE0000 tiles, labels `$93:F270` | N ばい (odds, every cell), おやぢのよそう panel with a tip (ながしだ! はかくじつ! でゆめみろ! はだめだ! がな だな) | done |
 | G08 | odds screen, grid | 0xE0000 | STARTで はじまるよ♥ panel; さんかして いません (not taking part) in each unused player box | done |
-| G09 | rider condition faces | 0xE0000, maps `$93:F142` | ぜっこうちょ〜, こうちょう, ふ・つ・う, ふちょう…, おまあな, ぜっふちょ〜… | done |
+| G09 | rider condition faces | 0xE0000, maps `$93:F142` | ぜっこうちょ〜, こうちょう, ふ・つ・う, ふちょう…, おまあな, ぜっふちょ〜…; ボケ〜 written beside the おまあな face (tiles 196-1B7) | done |
 | G10 | trial tutorial (`trial_help`) and result panel (`trial_result0`) | 0xE8C63, maps 0xEB96C and 0xEBF31 | うでだめし title on both; tutorial: vertical すたあと (green), ごぉる (pink); result: ぽいんと, すらいむ, たいむ, そうごう, small ぽいんと and てん after numbers | done |
 | G12 | backdrop of the menu, battle and trial screens | background tiles (ROM block to find) | イマジニア sign on the left building (Imagineer, the publisher) | done |
 | G11 | race sprite, scrolling sign | 0x20000, 16x16 cells from +0xC100, 19 frames | お休み中 | done |
@@ -87,5 +87,5 @@ Title logo, PUSH START, IMAGINEER, DRIVER/RACE/LAP/RESULT labels, OPTION screen,
 
 Names in `code` are scenes of `tools/debug/scenes.tsv` (proof shots in `work/states/`). Story pictures: `storyCC_OO`, one per
 picture; G01 `menu_*`, G02 `battle_tally` and `bet_table`, G03 `passcode`, G04 `battle_praise0-3`, G05 and G06 every story page,
-G09 `bet`, G11 `battle_absent` (the race screens of drivers who are nobody), G12 `menu_*`, G20-G26 `intro` (a shot per part), G51 `gp_lose0-3`, G60-G62 `credits`
+G09 `bet_faces` (all six; `bet` shows what chance picks), G11 `battle_absent` (the race screens of drivers who are nobody), G12 `menu_*`, G20-G26 `intro` (a shot per part), G51 `gp_lose0-3`, G60-G62 `credits`
 (a shot per page). G06's left scroll is illegible in Japanese too; it says GO now.

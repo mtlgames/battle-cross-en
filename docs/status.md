@@ -5,7 +5,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Phase:** 8. QA in the emulator: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
 - **Done:** Phase 0 (setup). Phase 1 (recon): text codes, all 250 strings, label tables, LZ format, ROM map, free space and
   the graphics-text survey are in `docs/re/`; `tests/test_recon.py` guards them. No earlier patch turned up in two web
-  searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 89 scenes of
+  searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 90 scenes of
   `scenes.tsv` from a cold boot (menus, options, battle, party mode, betting, grand prix wins and losses, every story
   picture, trial, credits, missing pad) and shows every string in the story box; how the screens work is in `docs/re/screens.md`.
   Phase 3 (identity build): `build.build()` takes text, label tables and LZ blocks apart and writes them back, byte-identical
@@ -23,7 +23,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Phase 7 (checks): `tools/check.py` runs tests, script lint and box widths side by side; `tests/test_writes.py` allows
   writes only in named ranges and compares every packed block unpacked. The build now fixes the header checksum (it was the
   Japanese one). `docs/polish.md` is all ticked, each change seen in an emulator shot; the viewer's shots are of this build.
-  The phase-7 review's findings (one Important, four Minor, all art but one test) are fixed and re-shot.
+  The findings of both phase-7 reviews are fixed and re-shot; the second added the scene `bet_faces` (all six rider conditions,
+  which `bet` picks by chance).
 - **Next:** Phase 8: all scene states and shots in `work/states/` but the viewer's (`_run/view_*`) are older than the
   phase-7 art, text and checksum changes, so start with `scene_states.py regen`, then sheets, `qa_gate.py init`, verdicts by the
   review agent, `inkbox.py`, `textcover.py`; put the real check into `docs/status.json`.

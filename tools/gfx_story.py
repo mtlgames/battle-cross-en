@@ -60,6 +60,7 @@ def arrival(c):  # 参上
 def nailed_it(c):  # き、決まった…
     c.heal((69, 0, 96, 12), {12, 13, 14})
     c.heal((71, 12, 96, 48), {12, 13, 14})
+    c.fill((66, 24, 96, 47), 15, on={4})  # the two swirls the letters would cut up
     c.text(95, 13, "N-", 12, align="r", edge=15)
     c.text(95, 24, "NAILED", 12, align="r", edge=15)
     c.text(84, 35, "IT...", 12, align="r", edge=15)
@@ -83,8 +84,10 @@ def sunset(c):  # きゅ〜 ぐるるる
 
 
 def fastest(c):  # 世界最速! うわはは うわはは
-    c.heal((0, 0, 60, 20), {5, 8, 1})
-    c.fill((60, 0, 66, 14), 15, on={1, 2, 5, 8})
+    c.fill((59, 0, 66, 10), 15, on={1, 5, 8})  # the !, up to the outline of his head
+    c.fill((57, 10, 61, 14), 15, on={2, 5, 8})
+    c.heal((0, 0, 57, 16), {5, 8, 1})
+    c.heal((0, 16, 55, 20), {5, 8, 1})
     c.heal((2, 18, 34, 64), {12, 13}, "h")
     c.heal((32, 18, 56, 58), {12, 13}, "h")
     c.text(2, 0, "WORLD'S", 5, edge=8, around=SHADOW)
@@ -235,7 +238,8 @@ def podium(c):  # たべもの… アノ〜…
 
 def frantic(c):  # 必死…
     c.heal((22, 0, 76, 10), {11})
-    c.text(49, 0, "FRANTIC...", 11, "small", align="c")
+    c.text(39, 0, "ALL", 11, "small", align="r")  # either side of the sweat drop, as the kanji were
+    c.text(49, 0, "OUT...", 11, "small")
 
 
 def spotlight(c):

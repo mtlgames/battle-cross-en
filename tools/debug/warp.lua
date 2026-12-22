@@ -362,6 +362,12 @@ local SCENES = {
   party_setup = function() party() end,
   bet_hello = function() party({}) end,
   bet = function() party({ bet = true }) end,
+  bet_faces = function() -- all six conditions at once; the game draws them by chance
+    L.on_exec(0x92D310, 0x92D310, function()
+      for i, face in ipairs({ 8, 0, 1, 4, 2, 3 }) do poke(0x1C4D + i, face) end
+    end)
+    party({ bet = true })
+  end,
   passcode = passcode_screen,
   passcode_error = function() passcode_screen() poke(0x1C44, 1) poke(0x1C3B, 5) end,
   select = function() passcode_screen() poke(0x1C3B, 5) screen(3) end,

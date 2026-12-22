@@ -75,6 +75,7 @@ def bet(block, out):  # the odds page and the grid of bets to its right
     spots.append([ABSENT + y * 7 + x if x < 7 else None for y in (0, 1) for x in range(32)])
 
     odds = screens.canvas(out, ODDS)
+    assert odds.words[15 * 32 + 26] == 0x63  # the ♥ of the START panel
     odds.fill((24, 88, 96, 104), 10)
     x = 29
     for letter, colour in zip("Oyaji's Tips", (9, 5, 7, 1, 7, 5, 13, 0, 9, 5, 7, 13)):
@@ -110,6 +111,12 @@ def bet(block, out):  # the odds page and the grid of bets to its right
         c.fill(None, 10)
         c.text(32, 2, text, 15, "bold", align="c")
         c.save()
+    c = gfx.Canvas(block(BET), [row + i for row in (0x190, 0x1A0, 0x1B0) for i in range(8)], 8)
+    c.fill((50, 3, 62, 22), 15, on={11})  # ボケ〜 beside the LONG SHOT face
+    c.fill((57, 15, 58, 16), 15)
+    for k, letter in enumerate("DUH"):
+        c.text(57, 4 + k * 6, letter, 11, "tiny", edge=15, align="c")
+    c.save()
 
 
 def results(block, out):  # せいせきはっぴょ〜, after the bets and after a battle
