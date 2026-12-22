@@ -13,6 +13,7 @@ import extract  # noqa: E402
 import jptext  # noqa: E402
 import lz  # noqa: E402
 import vwf  # noqa: E402
+from test_extract import tile_text  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not jptext.ROM.is_file(), reason="no dump")
 off = lambda a: jptext.off(a & 0x7FFFFF)  # noqa: E731
@@ -96,18 +97,22 @@ def test_menu_rows_match_the_code(rom):
     assert len(extract.boxes()["menu"]) == 4 and len(extract.boxes()["greeting"]) == 3
 
 
-def test_no_japanese_letters_left(rom, marker):
+@pytest.mark.parametrize("script", [{}, extract.english()], ids=["marker", "english"])
+def test_no_japanese_letters_left(rom, script):
+    built = build.english(rom, script)
     glyphs = extract.tiletext.shapes(rom)
-    at = next(off(s) for i, _, s in lz.blocks(marker) if i == build.FONT)
-    old, new = lz.unpack(rom, at)[0], lz.unpack(marker, at)[0]
+    for block in [None, *{off(s) for _, _, s in lz.blocks(built)}]:  # tile maps, packed or not
+        assert list(tile_text(glyphs, built if block is None else lz.unpack(built, block)[0])) == [], block
+    at = next(off(s) for i, _, s in lz.blocks(built) if i == build.FONT)
+    old, new = lz.unpack(rom, at)[0], lz.unpack(built, at)[0]
     assert new[0x1C0 * 16:] == old[0x1C0 * 16:], "digits, capitals, symbols stay"
     assert not any(new[build.PAGE_TILE * 16:0x1C0 * 16]), "the page buffer starts blank"
     kana = {old[t * 16:t * 16 + 16] for text, cells in glyphs.items() if "ぁ" <= text[0] <= "ヶ" for c in cells for t in c}
     left = [t for t in range(1, 0x1C0) if any(new[t * 16:t * 16 + 16]) and new[t * 16:t * 16 + 16] in kana]
     assert left == []
-    gone = bytearray(marker)
-    for p in blit.table(marker, 0x93FAFF, 5):  # THE END's labels live where strings were (tests/test_graphics.py)
-        w, h, tiles = blit.record(marker, 0x930000, p & 0xFFFF)
+    gone = bytearray(built)
+    for p in blit.table(built, 0x93FAFF, 5):  # THE END's labels live where strings were (tests/test_graphics.py)
+        w, h, tiles = blit.record(built, 0x930000, p & 0xFFFF)
         o = off(0x930000 | p & 0xFFFF)
         gone[o:o + 2 + w * h] = b"\xFF" * (2 + w * h)
     for _, _, a, rows in jptext.strings(rom):
