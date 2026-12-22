@@ -155,7 +155,7 @@ def english(rom: bytes, script: dict) -> bytes:
     font[:KANA_TILES * 16] = bytes(KANA_TILES * 16)
     blocks = put_labels(rom, out, font, script) | {at: font}
     put_pages(rom, out, game, script)
-    put_blocks(rom, out, gfx.redraw(rom, blocks))
+    put_blocks(rom, out, gfx.redraw(rom, blocks, out))
     return assemble(bytes(out))
 
 

@@ -3,13 +3,13 @@
   "id": "story17_00",
   "box": "story",
   "jp": "<はやと><n>「な～んだ　　　　　<n>　ぜんぜん<n>　おそいじゃないか」<n>",
-  "en": "<hayato><n>\"Huh?<n> You guys<n> aren't fast at all.\""
+  "en": "<hayato><n>\"Aw, man!<n> You guys<n> aren't fast at all.\""
  },
  {
   "id": "story17_01",
   "box": "story",
   "jp": "<おやぢ><n>「<speed1>ほんま<speed4>　　　<n>　はなしにならんで！！」<n><n>",
-  "en": "<oyaji><n>\"<speed1>No kiddin'!<speed4><n> They ain't even worth talkin' about!!\""
+  "en": "<oyaji><n>\"<speed1>No kiddin'!<speed4><n> That weren't even a contest!!\""
  },
  {
   "id": "story17_02",
@@ -27,13 +27,13 @@
   "id": "story17_04",
   "box": "story",
   "jp": "<instant>ぶらっく1ごう<typed><n>「しくしくしく　　　<n>　ごめんよぉ」<n><n>",
-  "en": "<instant>Black No. 1<typed><n>\"Sob, sob, sob...<n> We're sorry.\""
+  "en": "<instant>Black No. 1<typed><n>\"Boo-hoo-hoo...<n> We're sorryyy!\""
  },
  {
   "id": "story17_05",
   "box": "story",
   "jp": "<instant>ぶらっく2ごう<typed><n>「おれたちも　　<n>　みんなと　きょうそう<n>　してみたかったんだよぅ」<n>",
-  "en": "<instant>Black No. 2<typed><n>\"We just<n> wanted to race<n> with everybody, too.\""
+  "en": "<instant>Black No. 2<typed><n>\"We just<n> wanted to race<n> with everybody, tooooo!\""
  },
  {
   "id": "story17_06",
@@ -45,7 +45,7 @@
   "id": "story17_07",
   "box": "story",
   "jp": "<instant>1ごう　2ごう<typed><n>「<speed1>えっ！<speed4>　　　　<n>　じゃあ<speed15>・・・<speed4>」<n><n>",
-  "en": "<instant>No. 1 & No. 2<typed><n>\"<speed1>Huh!?<speed4><n> Then<speed15>...<speed4>\""
+  "en": "<instant>No. 1 & No. 2<typed><n>\"<speed1>Huh!?<speed4><n> You mean<speed15>...<speed4>\""
  },
  {
   "id": "story17_08",

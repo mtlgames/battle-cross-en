@@ -3,7 +3,7 @@
   "id": "story12_00",
   "box": "story",
   "jp": "<つよし><n>「<speed1>やった～<speed4>！　　　　<n>　ごうかなしょくじ！　　　　<n>　<speed1>はやく！はやく！<speed4>」<n>",
-  "en": "<tsuyoshi><n>\"<speed1>I did it<speed4>!<n> My fancy feast!<n> <speed1>Hurry! Hurry!<speed4>\""
+  "en": "<tsuyoshi><n>\"<speed1>I did it<speed4>!<n> My grand feast!<n> <speed1>Hurry! Hurry!<speed4>\""
  },
  {
   "id": "story12_01",
@@ -45,7 +45,7 @@
   "id": "story12_07",
   "box": "story",
   "jp": "かれは　　<n>おなかいっぱい　　<n>（じか300000Gぶん）<n>たべました<n>",
-  "en": "He ate<n>until he was full.<n>(300,000G worth of food.)"
+  "en": "He ate<n>until he was full.<n>(Market value: 300,000G.)"
  },
  {
   "id": "story12_08",

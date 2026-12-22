@@ -9,7 +9,7 @@
   "id": "race_01",
   "box": "race",
   "jp": "しょじきんが、0のかたが<n>いますので、これで<n>ゲームをしゅうりょうして<n>けっかをはっぴょうします<n>",
-  "en": "Someone is down to 0<n>in prize money, so<n>the game ends here.<n>It's time for the results!"
+  "en": "Someone has run out<n>of money, so<n>the game ends here.<n>It's time for the results!"
  },
  {
   "id": "race_02",

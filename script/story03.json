@@ -33,7 +33,7 @@
   "id": "story03_07",
   "box": "story",
   "jp": "「あ～　　<n>　おなかすいたなぁ」<n><n><n>",
-  "en": "\"Aww,<n> I'm hungry.\""
+  "en": "\"Ahh,<n> I'm hungry.\""
  },
  {
   "id": "story03_08",
@@ -57,7 +57,7 @@
   "id": "story03_11",
   "box": "story",
   "jp": "<つよし><n>「な～んだ　　　　<n>　バイクのせんでんかぁ」<n><n>",
-  "en": "<tsuyoshi><n>\"Oh.<n> It's just an ad for bikes.\""
+  "en": "<tsuyoshi><n>\"Awww.<n> It's just an ad for bikes.\""
  },
  {
   "id": "story03_12",
@@ -75,7 +75,7 @@
   "id": "story03_14",
   "box": "story",
   "jp": "「ご<speed15>　<speed4>ごうかな<n>　ごはん<speed15>・・・<speed4>」<n><n><n>",
-  "en": "\"A f<speed15>-<speed4>fancy<n> feast<speed15>...<speed4>\""
+  "en": "\"A g<speed15>-<speed4>grand<n> feast<speed15>...<speed4>\""
  },
  {
   "id": "story03_15",
@@ -87,7 +87,7 @@
   "id": "story03_16",
   "box": "story",
   "jp": "「やきにくかな？　　　<n>　カレーかな？」<n><n><n>",
-  "en": "\"Grilled meat, maybe?<n> Or curry?\""
+  "en": "\"Barbecue, maybe?<n> Or curry?\""
  },
  {
   "id": "story03_17",

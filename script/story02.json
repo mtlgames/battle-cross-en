@@ -9,7 +9,7 @@
   "id": "story02_03",
   "box": "story",
   "jp": "かのじょは　　<n>「いつか<speed15>　<speed4>リッチなせいかつが<n>できるにきまってる！！」　　<n><speed15>と<speed4>　おもっていました<n>",
-  "en": "She was sure of one thing:<n>\"Someday,<speed15> <speed4>I'm going to live<n> a life of luxury!!\"<n><speed15>Or so<speed4> she thought."
+  "en": "She always told herself:<n>\"Someday,<speed15> <speed4>I'm going to live<n> a life of luxury!!\"<n><speed15>She was<speed4> sure of it."
  },
  {
   "id": "story02_04",
@@ -27,7 +27,7 @@
   "id": "story02_06",
   "box": "story",
   "jp": "<さめで><n>「<speed1>さあ<speed4><speed15>　<speed4>きょうは<n>　せかいのおしろの<n>　とくしゅうです」<n>",
-  "en": "<samede><n>\"<speed1>And now,<speed4><speed15> <speed4>today we bring you<n> a special feature<n> on castles of the world.\""
+  "en": "<samede><n>\"<speed1>And now,<speed4><speed15> <speed4>we bring you<n> a special feature<n> on castles of the world.\""
  },
  {
   "id": "story02_07",
@@ -147,7 +147,7 @@
   "id": "story02_26",
   "box": "story",
   "jp": "<えりか><n>「よゆうよ！<n>　<speed15>よ・ゆ・う<speed4>！」<n><n>",
-  "en": "<erika><n>\"Too easy!<n> <speed15>Too. Ea. Sy<speed4>!\""
+  "en": "<erika><n>\"Too easy!<n> <speed15>Sooo ea-sy<speed4>!\""
  },
  {
   "id": "story02_27",

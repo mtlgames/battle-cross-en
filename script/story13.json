@@ -69,7 +69,7 @@
   "id": "story13_11",
   "box": "story",
   "jp": "<あなうんさぁ><n>「さあ！　　　　　　<n>　ないてもわらっても<n>　さいしゅうヒートです！」<n>",
-  "en": "<announcer><n>\"Here we go!<n> Laugh or cry,<n> this is the last heat!\""
+  "en": "<announcer><n>\"Here we go!<n> Like it or not,<n> this is the last heat!\""
  },
  {
   "id": "story13_12",
@@ -87,7 +87,7 @@
   "id": "story13_14",
   "box": "story",
   "jp": "「<speed1>おっと<speed4><speed15>　<speed4>どうやら<n>　かいがんコースのようです　　<n>　ビキニのびじょはだれに<n>　ほほえむのでしょう！」<n>",
-  "en": "\"<speed1>Oh my,<speed4><speed15> <speed4>it looks like<n> the Beach Course!<n> Which rider will the bikini<n> beauties smile upon?\"",
+  "en": "\"<speed1>Oh my,<speed4><speed15> <speed4>it looks like<n> it's the Beach Course!<n> Which rider will the bikini<n> beauties smile upon?\"",
   "also": [
    "story14_07"
   ]
@@ -96,7 +96,7 @@
   "id": "story13_15",
   "box": "story",
   "jp": "「これは！　　　<n>　うみのあらくれおとこの<n>　むほうちたい！　　　<n>　<speed1>かいぞくコースだ～！！<speed4>」<n>",
-  "en": "\"This is it!<n> The lawless land<n> of the roughnecks of the sea!<n> <speed1>The Pirate Course!!<speed4>\"",
+  "en": "\"What's this!?<n> The lawless land<n> of the roughnecks of the sea!<n> <speed1>The Pirate Course!!<speed4>\"",
   "also": [
    "story14_08"
   ]

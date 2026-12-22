@@ -9,7 +9,7 @@
   "id": "story10_01",
   "box": "story",
   "jp": "「<speed1>でも<speed4>　　　　　<n>　わいよりはやい<n>　やつは　ほんとうに　　　　<n>　もうおらんのか？？」<n>",
-  "en": "\"<speed1>But<speed4> hang on...<n> Is there really<n> nobody left out there<n> who's faster'n me??\""
+  "en": "\"<speed1>But<speed4> hang on...<n> Ain't there really nobody<n> left out there<n> who's faster'n me??\""
  },
  {
   "id": "story10_02",
@@ -39,6 +39,6 @@
   "id": "story10_06",
   "box": "story",
   "jp": "<おやぢ><n>「このわいが　　　　<n>　<speed1>おまえらに<n>　まけるわけないやろ～！！<speed4>」<n>",
-  "en": "<oyaji><n>\"<speed1>There ain't no way<n> I'm losin'<n> to you lot!!<speed4>\""
+  "en": "<oyaji><n>\"Me?<n> <speed1>There ain't no way<n> I'm losin' to you bunch!!<speed4>\""
  }
 ]

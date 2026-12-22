@@ -18,10 +18,12 @@ from PIL import Image, ImageDraw, ImageFont
 import lz
 
 FONTS = Path(__file__).resolve().parents[1] / "fonts"
-# name: (file, size, drawn at a pixel font's native size)
+# name: (file, size[, stretched so many times in height])
 FACES = {"tiny": ("Tiny5.ttf", 8), "small": ("Silkscreen-Regular.ttf", 8), "bold": ("Silkscreen-Bold.ttf", 8),
-         "text": ("Jersey10-Regular.ttf", 16), "slogan14": ("Bangers-Regular.ttf", 14), "slogan": ("Bangers-Regular.ttf", 18),
-         "slogan20": ("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan26": ("Bangers-Regular.ttf", 26)}
+         "text": ("Jersey10-Regular.ttf", 16), "label": ("Jersey20-Regular.ttf", 17), "title": ("Jersey20-Regular.ttf", 34),
+         "button": ("Jersey20-Regular.ttf", 17, 1.5), "slogan14": ("Bangers-Regular.ttf", 14), "slogan": ("Bangers-Regular.ttf", 18),
+         "slogan20": ("Bangers-Regular.ttf", 20), "slogan22": ("Bangers-Regular.ttf", 22), "slogan26": ("Bangers-Regular.ttf", 26),
+         "slogan34": ("Bangers-Regular.ttf", 34)}
 AROUND = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 RING = AROUND + [(-1, -1), (-1, 1), (1, -1), (1, 1)]
 SHADOW = [(1, 0), (0, 1), (1, 1)]
@@ -29,7 +31,7 @@ SHADOW = [(1, 0), (0, 1), (1, 1)]
 
 @functools.cache
 def face(name):
-    file, size = FACES[name]
+    file, size = FACES[name][:2]
     return ImageFont.truetype(str(FONTS / file), size, layout_engine=ImageFont.Layout.BASIC)
 
 
@@ -45,7 +47,8 @@ def mask(text, font="text", gap=0, slope=0):
         d.text((x, 80 + round((x - 8) * slope)), c, font=f, fill=1)
         x += round(f.getlength(c)) + gap
     x0, y0, x1, y1 = im.getbbox()
-    return {(x - x0, y - y0) for x in range(x0, x1) for y in range(y0, y1) if im.getpixel((x, y))}
+    tall = (*FACES[font], 1)[2]
+    return {(x - x0, y) for x in range(x0, x1) for y in range(round((y1 - y0) * tall)) if im.getpixel((x, y0 + int(y / tall)))}
 
 
 class Canvas:
@@ -66,6 +69,15 @@ class Canvas:
                 row = self.px[i // self.cols * 8 + y][i % self.cols * 8:][:8]
                 for p in range(self.bpp):
                     self.data[t * 8 * self.bpp + p // 2 * 16 + y * 2 + p % 2] = sum((v >> p & 1) << 7 - x for x, v in enumerate(row))
+
+    def tile(self, i):
+        x, y = i % self.cols * 8, i // self.cols * 8
+        return tuple(p for r in self.px[y:y + 8] for p in r[x:x + 8])
+
+    def put(self, i, look):
+        x, y = i % self.cols * 8, i // self.cols * 8
+        for r in range(8):
+            self.px[y + r][x:x + 8] = look[r * 8:r * 8 + 8]
 
     def spots(self, rect):
         x0, y0, x1, y1 = rect or (0, 0, self.w, self.h)
@@ -123,14 +135,66 @@ class Canvas:
         return w
 
 
+class Screens:
+    """Whole screens drawn by 32-wide tile maps that share one block of tiles. The canvases show the maps, flips undone, so
+    coordinates are the screen's. save() keeps every cell that wasn't touched; a touched one gets a tile that looks like
+    it, or one of the tiles that only touched cells used."""
+
+    def __init__(self, data, base=0, bpp=4, spare=()):
+        """base: the tile number the maps use for the block's first tile; spare: more tiles nothing else shows."""
+        self.data, self.base, self.bpp, self.spare, self.all = data, base, bpp, spare, []
+
+    def canvas(self, cells, off=0, rows=28, plain=False):
+        """cells: the bytes that hold the map, off: where it starts there; plain: tiles 00-FF only, never mirrored."""
+        words = [cells[off + i] | cells[off + i + 1] << 8 for i in range(0, rows * 64, 2)]
+        room = len(self.data) // (8 * self.bpp)
+        c = Canvas(self.data, [t if 0 <= (t := (w & 0x3FF) - self.base) < room else None for w in words], 32, self.bpp)
+        c.cells, c.off, c.words, c.plain = cells, off, words, plain
+        for i, w in enumerate(words):
+            c.put(i, turn(c.tile(i), w >> 14))
+        c.old = [c.tile(i) for i in range(len(words))]
+        self.all.append(c)
+        return c
+
+    def save(self):
+        touched = [(c, i) for c in self.all for i in range(len(c.words)) if c.tile(i) != c.old[i]]
+        kept = {c.tiles[i]: turn(c.old[i], c.words[i] >> 14) for c in self.all for i in range(len(c.words))
+                if c.tiles[i] is not None and c.tile(i) == c.old[i]}
+        free = sorted(({c.tiles[i] for c, i in touched} | set(self.spare)) - kept.keys())
+        have = {turn(p, f): t | f << 14 for t, p in kept.items() for f in (3, 2, 1, 0)}
+        for c, i in touched:
+            look = c.tile(i)
+            if look not in have or c.plain and have[look] > 0xFF:
+                if not free:
+                    raise ValueError(f"{len({c.tile(i) for c, i in touched} - have.keys())} tiles short")
+                t = free.pop(0)
+                assert t < 0x100 or not c.plain
+                one = Canvas(self.data, [t], 1, self.bpp)
+                one.put(0, look)
+                one.save()
+                have |= {turn(look, f): t | f << 14 for f in (3, 2, 1, 0)}
+            w = have[look] + self.base | c.words[i] & 0x3C00
+            c.cells[c.off + i * 2:c.off + i * 2 + 2] = w.to_bytes(2, "little")
+        self.left = len(free)
+
+
+def turn(tile, flips):
+    """64 pixels, mirrored left-right (1), up-down (2) or both (3)."""
+    rows = [tile[i:i + 8] for i in range(0, 64, 8)][::-1 if flips & 2 else 1]
+    return tuple(p for r in rows for p in (r[::-1] if flips & 1 else r))
+
+
 def story_picture(data, n):
     return Canvas(data, range(n * 96, n * 96 + 96), 12)
 
 
-def redraw(rom, blocks=None):
-    """{file offset: unpacked block} of every block with English art; blocks: those the build has edited already."""
+def redraw(rom, blocks=None, out=None):
+    """{file offset: unpacked block} of every block with English art; blocks: those the build has edited already; out: the
+    ROM being built, for maps and labels that aren't packed."""
+    import gfx_screens
     import gfx_story
     blocks = {} if blocks is None else blocks
+    out = bytearray(rom) + b"\xFF" * len(rom) if out is None else out
 
     def block(o):
         if o not in blocks:
@@ -141,6 +205,8 @@ def redraw(rom, blocks=None):
         c = story_picture(block(o), n)
         draw(c)
         c.save()
+    for draw in gfx_screens.SCREENS:
+        draw(block, out)
     return blocks
 
 
