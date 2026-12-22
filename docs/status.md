@@ -18,6 +18,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   chapter (`work/qa/story/`); names, voices and staff in `glossary.md`. Every row of the graphics survey
   (`docs/re/graphics.md`) is redrawn by `tools/gfx.py`, `gfx_story.py` (pictures) and `gfx_screens.py` (whole screens, on
   `gfx.Screens`), reviewed on Japanese/English pairs of emulator shots; `tests/test_graphics.py` guards the survey.
+  All 89 scenes were re-shot from the English build (`work/states/`; the passcode and praise letters changed once more after
+  that) and `tools/pagecheck.py` found all 249 pages of the viewer right. Minor findings left open: `docs/polish.md`.
 - **Next:** Phase 7: put its one-command check into `docs/status.json` (build, `batches.py lint`, `boxgate.py`, `check.py`,
   `pagecheck.py` over the string viewer's shots), then the phase-8 tour.
   - Tags for `en` are in the docstring of `tools/vwf.py`. Fewer line ends than the box has rows are fine, more are an error.

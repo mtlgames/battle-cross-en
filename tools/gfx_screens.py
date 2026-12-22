@@ -138,7 +138,7 @@ def stage(block, out):  # いろは board, the praise written with its letters, 
     for letter, t in corners.items():
         c = gfx.Canvas(block(STAGE), (t, t + 1, t + 16, t + 17), 2)
         c.fill(None, 15)
-        c.text(8, 1, letter, 11, "slogan", align="c")
+        c.text(8, 2, letter, 11, "label", align="c")  # upright and plain: players copy these codes, I and L must differ
         c.save()
     for o, word in zip(PRAISE, ("CHAMP", "GREAT", "NICE!", "GOOD")):
         assert out[o:o + 2] == bytes((2, 2 * len(word)))
