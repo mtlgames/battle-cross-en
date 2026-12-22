@@ -1,0 +1,74 @@
+# Text engine
+
+Addresses are CPU (LoROM, `$80+` mirror). `tools/jptext.py` decodes everything below; `tests/test_recon.py` guards it.
+
+## Encoding (verified: the greeting and the passcode, story and menu pages read the same on screen)
+
+One byte = one letter, in gojuon order: `00-2D` あ-ん, `2E-36` small kana, `37-4F` が-ぽ, `50-86` katakana, `87-9F` ガ-ポ,
+`A0-A9` 1-9 then 0, `AA-C3` A-Z, `C4+` symbols, `D0` space, `D7-DE` whole speaker names (はやと, おやぢ, えりか, つよし,
+あなうんさぁ, うさぎまん, さめで, ちらし) as one code each. Dakuten letters have codes of their own. Full table: `CODES`.
+
+| Code | Effect |
+|---|---|
+| `FF` | line end: pads the cursor to the next row (+`$40` tilemap words = 2 tile rows) |
+| `FC` / `FE` / `FD` | 1 / 4 / 15 frames per letter from here on (`$1C8C`); `FD D0 FE` is a pause |
+| `FB` / `FA` | draw at once / back to typed (`$1C86` = 0 / 4) |
+
+There is no end code: a string ends when it has drawn its caller's number of rows, so **every string needs exactly that
+many `FF`s**. The string index `$1C7B` is 8-bit: at most 256 bytes a string.
+
+## Drawing (verified by disassembly and exec logs)
+
+- `$92:E591` draws one letter per call. State: `$1C7A` active, `$1C7B` index, `$1C7C` cursor (VRAM word), `$1C7E` line
+  start, `$1C80` text pointer (bank `$93` hardwired), `$1C82` columns, `$1C84` rows, `$1C8A` tilemap attribute.
+- Letter shapes: `$93:E420`, 223 16-bit pointers to records `ROWS COLS tile..`. Kana are 2x2 tiles, dakuten kana 2x3
+  (24 px wide), symbols 2x1. `$92:E661 + code` is ORed into the attribute byte (tile-number high bits, name palette).
+- `$80:9930` queues one record (A = index, `$48` = table, `$45` bank, `$47` attribute, `$36` VRAM word) at `$03BA`;
+  `$80:996F` writes the queue in vblank. Nothing is rendered: the font sits in VRAM and text is a tilemap.
+- Font: LZ block `$2D` = 2bpp, 768 tiles, BG3 at VRAM `$8000`. A-Z and 0-9 exist only as 16x16 script-style letters,
+  plus a bold set at tile `$100+`. English at 16 px a letter gives 15-16 letters a line: phase 5 needs an 8 px or
+  proportional font. BG3 can address 1,024 tiles; the font uses 768 and `$B000-$BFFF` is empty on the menu (guess for
+  other screens: check each before using it).
+
+## Strings: 250, all in bank `$93`
+
+| Group (`jptext.py`) | Pointer table | Set up at | Columns x rows | What |
+|---|---|---|---|---|
+| menu | `$93:B8A0` (5) | `$92:91E2`, greeting `$92:90D8` | 15 x 3-4 | main-menu help, greeting (`$93:DFC8`) |
+| grandprix | `$93:C07A` (9) | `$92:BFE0` | 16 x 4 | passcode, character select and stats, pad error |
+| story00-17 | 27 at `$92:BF74`, by `$1C2F` | `$92:BF53` | 32 x 4 | 18 tables, 202 strings: stories, endings, announcer |
+| trial | `$93:DFDF` (21) | `$92:F63F` (2 rows), `$92:F892` (4 rows) | 32 x 2 or 4 | tutorial pages; 0 and 16-19 are score comments |
+| race | `$93:E1DA` (13) | `$92:C44D` | 32 x 4 | race announcements |
+| pad | `$93:DF59` | `$92:E8D8` | 20 x 3 | "plug the pad in" |
+
+- Strings `$93:C240-DDFA` are covered with no gap but one spare `FF` at `$D667`. Trial strings overlap: page N's second
+  half is page N+1's first half, so relocated English needs one string per page.
+- Story scripts: `$93:BE60`, 26 pointers to byte programs that seem to list each table's string indexes in order, with
+  `FE xx xx` between them (guess: only the shape was read, not the interpreter). Read the interpreter before changing the
+  number of pages.
+
+## Label tables (`$80:9930` records, not strings; verified by rendering each with `tools/blit.py`)
+
+| Table | Content | Tiles |
+|---|---|---|
+| `$93:B8AA` (10) | course names かいがん かいぞく さるさん ねこさん おおかみ ゆきだるま おしろ とけいだい ぴえろ かくし | font |
+| `$93:E400` (2) | ないよ, あるよ | font |
+| `$93:FAB1` (2) | うでだめし, せつめい | font |
+| `$93:FAFF` (5) | お し ま い ♥ (the end) | credits font, block `$37` |
+| `$93:F270` (7) | betting tips: ながしだ! はかくじつ! でゆめみろ! はだめだ! !!!!! !　がな だな | betting art, block `$02` (0xE0000) |
+| `$93:F142` (9) | the six condition faces with their labels | betting art 0xE0000 |
+| `$93:F8F2` (4) | board praise: にほんいち よかったね わりとよい よいよい | passcode art 0xAD42D |
+| `$93:DE89` (16) | passcode letters, value 0-15 = いろはにほへとちりぬるをわかよた | passcode art 0xAD42D |
+| English already | `BC42` RESULT/1st-6th/DRIVER n/TOTAL RESULT, `BA80` 1st-25th, `DDFB` STEREO/MONAURAL, `DE43` OPTION/MUSIC/S E | font |
+| Digits, frames | `B9EA B9FE DF09 E37C F23E F2B7 F976 FA02 BD5C F4BF`, `$9D:FF17` (12x8 picture frame) | |
+
+## Raw text tilemaps (2 bytes a cell, font tiles; verified by rendering with `tools/bgmap.py`)
+
+| ROM offset | Content |
+|---|---|
+| `0x3CE47` | "RACE / ねこさん コ〜ス / LAP" (course card; the name is overwritten from `$93:B8AA`) |
+| `0x3D647` | DRIVER 1-6, RACE MATCH, COM LEVEL (English) |
+| `0xE4057` | ぱぁてぃもぉど: 人 であそぶ / レース あそぶ / レース スタート / マルチプレイヤー5 ないよ / コントローラー  こ |
+| LZ block `$41` | staff credits, 3 pages (`docs/re/graphics.md`) |
+
+Not ruled out: tile numbers built in code as `LDA #tile` chains. The marker build (phase 5) shows any that are left.

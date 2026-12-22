@@ -12,4 +12,6 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [text.md](text.md) | encoding, control codes, drawing code, string and label tables, raw text maps | verified; story scripts guessed |
+| [compression.md](compression.md) | LZ format, block table, ROM map, free space | verified; free space untested |
+| [graphics.md](graphics.md) | survey of all Japanese drawn as tiles, credits text, with redraw state | verified from ROM; some rows still to read on screen |
