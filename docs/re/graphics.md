@@ -11,7 +11,7 @@ State: `todo` until redrawn in English, `done` (by `tools/gfx.py`, `gfx_story.py
 | Row | Where | Source | Japanese | State |
 |---|---|---|---|---|
 | G01 | main menu buttons | 0xA66AA sprites, two palettes (selected or not) | ばとる, ぐらんぷり, うでだめし, おぷしょん | done |
-| G02 | results banner | 0xA66AA and 0xE0000 | せいせきはっぴょ〜 (drawn せいきはっぴょ, one shared せ) | done |
+| G02 | results banner | 0xA66AA (map 0xEFE14) and 0xE0000 (map 0xEF86A) | せいせきはっぴょ〜 (drawn せいきはっぴょ, one shared せ) | done |
 | G03 | passcode board and typed code | 0xAD42D (4bpp 16x16 letters) | いろは board, 16 letters; the same tiles write the G04 praise | done |
 | G04 | board praise after a race | `$93:F8F2`, tiles of G03 | にほんいち, よかったね, わりとよい, よいよい | done |
 | G05 | story stage plaque | 0xAD42D | こんかいの ありがたい おことば | done |

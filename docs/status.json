@@ -47,8 +47,8 @@
     {
       "phase": 7,
       "name": "Insert, fit, check",
-      "check": "<one-command check>",
-      "passes": false
+      "check": "python -X utf8 tools/build.py && python -X utf8 tools/check.py && python -X utf8 tools/pagecheck.py build/battle-cross_en.sfc work/states/_run/view_rest work/states/_run/view_rest2 work/states/_run/view_racers work/states/_run/view_racers2 work/states/_run/view_other && python -X utf8 tools/skill.py qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts --polish docs/polish.md",
+      "passes": true
     },
     {
       "phase": 8,

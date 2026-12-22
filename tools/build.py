@@ -13,6 +13,7 @@ import tempfile
 from pathlib import Path
 
 import bank93
+import bps
 import check_rom
 import extract
 import gfx
@@ -156,7 +157,7 @@ def english(rom: bytes, script: dict) -> bytes:
     blocks = put_labels(rom, out, font, script) | {at: font}
     put_pages(rom, out, game, script)
     put_blocks(rom, out, gfx.redraw(rom, blocks, out))
-    return assemble(bytes(out))
+    return bps.snes_checksum(assemble(bytes(out)))[0]
 
 
 def put_blocks(rom, out, blocks):

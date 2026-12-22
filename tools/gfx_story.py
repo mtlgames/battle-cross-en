@@ -8,7 +8,7 @@ def walking(c):  # てくてく
     c.heal((60, 0, 96, 12), {12, 13, 14}, "h")
     c.heal((77, 12, 96, 26), {12, 13, 14}, "h")
     c.text(66, 1, "tap", 12)
-    c.text(95, 13, "tap", 12, align="r")
+    c.text(95, 22, "tap", 12, align="r")  # below the tuft of his hair
 
 
 def poster(c):  # バトルクロス 開催! 世界がキミを
@@ -18,7 +18,7 @@ def poster(c):  # バトルクロス 開催! 世界がキミを
     c.fill((18, 17, 77, 37), 11)
     c.text(48, 19, "IS ON!", 12, "slogan22", align="c")
     c.heal((14, 53, 80, 64), {12, 13, 14, 1, 10})
-    c.text(47, 55, "THE WORLD", 12, align="c")
+    c.text(47, 55, "THE WORLD...", 12, align="c")
 
 
 def dreaming_track(c):  # うっとり, ステキ…
@@ -51,6 +51,8 @@ def arrival(c):  # 参上
     c.heal((0, 19, 16, 26), {1, 2, 5}, "h")
     c.fill((11, 19, 19, 25), 8, on={1, 2, 5})
     c.heal((28, 0, 52, 15), {1, 5, 2}, "h")
+    c.shape([(0, 0), (46, 0), (33, 20), (0, 20)], 15, on={8})  # the burst's edge, straight again
+    c.shape([(47, 0), (50, 0), (50, 20), (34, 20)], 8, on={15})
     c.text(3, 1, "WE'RE", 5, edge=15)
     c.text(3, 12, "HERE!", 5, edge=15, on={8, 15, 5})
 
@@ -166,21 +168,25 @@ def feast(c):  # バトルクロス 開催! 優勝賞金 豪華食事付
     c.text(70, 50, "TOO!", 12, "small", align="c")
 
 
-def snack(c):  # ポテチ on the bag; it runs on past the picture's edge, as the Japanese does
+def snack(c):  # ポテチ on the bag, which runs on past the picture's edge
     c.heal((78, 32, 96, 45), {7})
-    c.text(80, 32, "CHIPS", 7, "tiny", edge=11, slope=-.4)
+    c.text(75, 33, "CHIPS", 7, "tiny", edge=11, slope=-.4)
 
 
 def food_dream(c):  # うっとり…; じゅる
     c.heal((62, 0, 96, 9), {12, 13})
     c.heal((48, 36, 62, 64), {12, 13}, "h")
     c.text(95, 1, "SWOON...", 12, "tiny", align="r")
-    for k, x in enumerate((60, 59, 57, 54, 51)):
-        c.text(x, 35 + k * 6, "SLURP"[k], 12, "small", align="c")
+    for k, x in enumerate((61, 60, 58, 56, 53)):
+        c.text(x, 34 + k * 6, "SLURP"[k], 12, "tiny", align="c")
 
 
-def wallpaper(c, ink, paper, off_limits=(0, 0, 0, 0)):
-    """食 all over the wall: EAT instead. The wall is what its colours reach from the picture's edge, but for off_limits."""
+GROWLS = (2, 17, "GRRR"), (6, 33, "GROWL"), (1, 49, "RUMBLE"), (67, 17, "GROWL"), (70, 33, "GRRR"), (66, 49, "RUMBLE")
+
+
+def wallpaper(c, ink, paper, off_limits=(0, 0, 0, 0), words=()):
+    """食 all over the wall: EAT instead. The wall is what its colours reach from the picture's edge, but for off_limits.
+    words: (x, y, word) in the tiny font that get no EAT behind them."""
     wall, new = set(), {(x, y) for x, y in c.spots(None) if x in (0, c.w - 1) or y in (0, c.h - 1)}
     while new := {(x, y) for x, y in new - wall if 0 <= x < c.w and 0 <= y < c.h and c.px[y][x] in ink | paper}:
         wall |= new
@@ -190,14 +196,16 @@ def wallpaper(c, ink, paper, off_limits=(0, 0, 0, 0)):
     c.heal(None, ink)
     for row in range(-1, 9):
         for col in range(-1, 6):
-            c.text(col * 22 + row % 2 * 11, row * 8 + 1, "EAT", min(ink), "small", on=paper)
+            x, y = col * 22 + row % 2 * 11, row * 8 + 1
+            if not any(y == b and a - 18 < x < a + 5 * len(word) + 3 for a, b, word in words):
+                c.text(x, y, "EAT", min(ink), "small", on=paper)
     for x, y in c.spots(None):
         if (x, y) not in wall:
             c.px[y][x] = keep[y][x]
 
 
 def growls(c, colour, edge):
-    for x, y, word in ((2, 18, "GRRR"), (6, 34, "GROWL"), (1, 50, "RUMBLE"), (67, 20, "GROWL"), (70, 36, "GRRR"), (66, 50, "RUMBLE")):
+    for x, y, word in GROWLS:
         c.text(x, y, word, colour, "tiny", edge=edge)
 
 
@@ -207,7 +215,7 @@ def hungry(c):  # おなかすいた… きゅ〜 ぐるるる
     c.heal((62, 12, 96, 14), {12, 13})
     c.heal((0, 14, 34, 64), {7})
     c.heal((62, 14, 96, 64), {7})
-    wallpaper(c, {4}, {8})
+    wallpaper(c, {4}, {8}, words=GROWLS)
     c.text(48, 1, "I'M HUNGRY...", 12, edge=8, align="c")
     growls(c, 7, 8)
 
@@ -260,7 +268,7 @@ def over_tsuyoshi(c):  # げーむ おーばー; くるくる
     c.heal((0, 0, 96, 14), {5, 8})
     c.heal((0, 14, 34, 64), {15})
     c.heal((63, 14, 96, 64), {15})
-    wallpaper(c, {13}, {12, 14}, (34, 35, 61, 45))  # the sleeves are outlined in the wall's grey
+    wallpaper(c, {13}, {12, 14}, (34, 35, 61, 45), GROWLS)  # the sleeves are outlined in the wall's grey
     c.text(48, 1, "GAME OVER", 5, "slogan", edge=8, align="c")
     growls(c, 15, 14)
 

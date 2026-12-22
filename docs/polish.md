@@ -2,17 +2,17 @@
 
 - [x] story00_04 - tense slip: "whenever I want" -> "whenever I wanted"
 
-Drawn text (rows of `docs/re/graphics.md`), from the phase-6 graphics reviews:
+Drawn text (rows of `docs/re/graphics.md`), from the phase-6 graphics reviews, all seen again in emulator shots:
 
-- [ ] G25 (`intro_17`): a wider gap after the first O of "FWOOOOOO" (the first O is a sprite of its own, 5 px from the row)
-- [ ] G60 (`credits_03`): the vertical "TADAAA!" is tight between ear, arm and bubble; "TA-DA!" is shorter
-- [ ] G60 (`credits_01`): "HALT," fills its bubble; drop the comma
-- [ ] G08 (`bet`): "to begin" is in a heavier, narrower font than the game's START above it
-- [ ] G01 (`menu_*`): letters of unselected buttons are dark; a lighter edge if the palette allows it
-- [ ] G30 (`story00_0E`): the second "tap" touches Hayato's hair
-- [ ] G31 (`story00_16`): "THE WORLD" is cut off as the Japanese is; "THE WORLD..." if it fits
-- [ ] G47 (`story03_18`): "SLURP" runs along the slanted panel edge
-- [ ] G48 (`story03_27`), G51 (`gp_lose3`): the growls sit tight against the EAT wallpaper
-- [ ] G35 (`story0E_14`): stair-stepped edge of the yellow burst right of "WE'RE HERE!"
-- [ ] G53 (`story03_08`): the S of CHIPS is past the picture's edge, as the Japanese word runs off it too
-- [ ] menu help (`menu_*`): text starts 1 px left of its purple panel
+- [x] G25 (`intro_17`): gap after the first O of "FWOOOOOO": its sprite moved 6 px right (`GO_SPRITE`), all gaps even now
+- [x] G60 (`credits_03`): "TADAAA!" was tight between ear, arm and bubble: "TADA!"
+- [x] G60 (`credits_01`): "HALT," filled its bubble: comma dropped
+- [x] G08 (`bet`): "TO BEGIN" in the same kind of letters as the game's START above it
+- [x] G01 (`menu_*`): letters lit from the top left with the palette's highlight, as the Japanese ones were
+- [x] G30 (`story00_0E`): the second "tap" stands clear of Hayato's hair
+- [x] G31 (`story00_16`): "THE WORLD..."
+- [x] G47 (`story03_18`): "SLURP" in the smaller font, clear of the panel edge and the face
+- [x] G48 (`story03_27`), G51 (`gp_lose3`): no EAT behind or beside the growls, which now stand on the wallpaper's own lines
+- [x] G35 (`story0E_14`): the burst's edge right of "WE'RE HERE!" is a straight line again
+- [x] G53 (`story03_08`): all of CHIPS is on the bag
+- [x] menu help (`menu_*`): text starts inside its purple panel (a leading space in `script/menu.json`)

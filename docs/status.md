@@ -2,7 +2,7 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
+- **Phase:** 8. QA in the emulator: not started. Last build: 2 MB, all text and drawn text in English (2026-12-23).
 - **Done:** Phase 0 (setup). Phase 1 (recon): text codes, all 250 strings, label tables, LZ format, ROM map, free space and
   the graphics-text survey are in `docs/re/`; `tests/test_recon.py` guards them. No earlier patch turned up in two web
   searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 89 scenes of
@@ -19,9 +19,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (`docs/re/graphics.md`) is redrawn by `tools/gfx.py`, `gfx_story.py` (pictures) and `gfx_screens.py` (whole screens, on
   `gfx.Screens`), reviewed on Japanese/English pairs of emulator shots; `tests/test_graphics.py` guards the survey.
   All 89 scenes were re-shot from the English build (`work/states/`; the passcode and praise letters changed once more after
-  that) and `tools/pagecheck.py` found all 249 pages of the viewer right. Minor findings left open: `docs/polish.md`.
-- **Next:** Phase 7: put its one-command check into `docs/status.json` (build, `batches.py lint`, `boxgate.py`, `check.py`,
-  `pagecheck.py` over the string viewer's shots), then the phase-8 tour.
+  that) and `tools/pagecheck.py` found all 249 pages of the viewer right.
+  Phase 7 (checks): `tools/check.py` runs tests, script lint and box widths side by side; `tests/test_writes.py` allows
+  writes only in named ranges and compares every packed block unpacked. The build now fixes the header checksum (it was the
+  Japanese one). `docs/polish.md` is all ticked, each change seen in an emulator shot; the viewer's shots are of this build.
+- **Next:** Phase 8: all scene states and shots in `work/states/` but the viewer's (`_run/view_*`) are older than the
+  phase-7 art, text and checksum changes, so start with `scene_states.py regen`, then sheets, `qa_gate.py init`, verdicts by the
+  review agent, `inkbox.py`, `textcover.py`; put the real check into `docs/status.json`.
+  - Emulator slots are shared with other sessions on this machine: long scenes can wait minutes for one.
   - Tags for `en` are in the docstring of `tools/vwf.py`. Fewer line ends than the box has rows are fine, more are an error.
   - Label and map lines: one letter a cell, leading spaces count; at most 205 different half letters (tiles) over all labels.
   - `gfx.Screens.save()` says "N tiles short" when a screen has more different tiles than its block has room for: shorten the

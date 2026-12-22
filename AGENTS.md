@@ -7,7 +7,7 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder, `python 
 - Markers:  `python -X utf8 tools/build.py --marker` -> build/battle-cross_marker.sfc, every string `[id] ...` filled to its box; `--text "ID=text"` tries one text
 - Boxes:    `python -X utf8 tools/boxgate.py` (all English fits `docs/boxes.tsv`, the measured width of every row of every box)
 - Scenes:   `python -X utf8 tools/scenes.py ROM OUT SCENE ..` warps to several scenes at once, one sheet; `python -X utf8 tools/pagecheck.py ROM work/states/_run/view_*` compares the string viewer's shots with the pages in the ROM
-- Check:    `python -X utf8 tools/check.py`  (tests; the pre-commit hook runs this)
+- Check:    `python -X utf8 tools/check.py`  (tests, incl. the write-range check, script lint, box widths; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/skill.py emu.py build/battle-cross_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='name'" --frames 900 --sheet` (names, frames: `tools/debug/scenes.tsv`; any story page `storyCC_OO`, any string group `view_race`; never ask the user to play to a scene)
 - States:   `python -X utf8 tools/skill.py scene_states.py regen tools/debug/scenes.tsv --rom build/battle-cross_en.sfc --warp tools/debug/warp.lua --out work/states --jobs 8` after code, font or graphics changes: a state and proof shot per scene; `view_*`, `intro`, `credits` leave one shot per string or page in `work/states/_run/<scene>/`

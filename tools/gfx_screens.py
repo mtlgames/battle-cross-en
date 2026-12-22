@@ -7,6 +7,7 @@ ODDS, GRID = 0x03BE47, 0x03C647
 MENU, TALLY = 0x0A66AA, 0x0EFE14
 PORTRAITS, RACE, SIGN = 0x0B332E, 0x020000, 0xC100 // 32
 CARDS, FACES, CRASH = 0x0A0000, 0x0C6F1A, 0x0CCCB3
+GO_SPRITE = 0x09B29C  # sprite list of ゴォ〜 (x, y, tile, attributes, size), its ォ
 MANGA, MANGA_MAP = 0x0E5057, 0x0EEB22
 STAFF, STAFF_MAP, ENDS, FREE = 0x03EE38, 0x0EF00B, 0x09FAFF, 0x09C240  # FREE: where the Japanese strings were
 STAFF_LINES = (  # map row, then a centred line or (x, align, text)s
@@ -83,9 +84,9 @@ def bet(block, out):  # the odds page and the grid of bets to its right
     heart = [row[209:216] for row in odds.px[121:128]]
     odds.fill((168, 120, 216, 128), 10)
     odds.fill((209, 104, 224, 112), 10)
-    odds.text(167, 119, "to begin", 15)
+    odds.text(166, 121, "TO BEGIN", 15, "start")
     for y, row in enumerate(heart):
-        odds.px[121 + y][214:221] = row
+        odds.px[121 + y][215:222] = row
     grid = screens.canvas(out, GRID)
     for i, t in enumerate(grid.tiles):
         if t == 0x78:  # the い of ばい; here it isn't tile 0E
@@ -128,6 +129,8 @@ def menu(block, out):  # the four buttons: 16x16 sprites, five a row; the sixth 
         for row in c.px:  # shaded top to bottom only
             row[7:] = [row[7]] * (len(row) - 7)
         c.text(43, 9, text, 9, "button", edge=11, align="c")
+        for x, y in [(x, y) for x, y in c.spots(None) if x and y and c.px[y][x] == 9 and 11 in (c.px[y - 1][x], c.px[y][x - 1])]:
+            c.px[y][x] = 8  # lit from the top left, as the Japanese letters were
         c.save()
     block(MENU)[0xE9 * 32:0xEC * 32] = block(MENU)[0xE6 * 32:0xE9 * 32]  # イマジニア on the roof: the game's own IMAGIN sign
 
@@ -198,13 +201,15 @@ def intro_cards(block, out):  # the attract mode's big words, black on grey here
 
 def intro_noises(block, out):  # ゴォ〜 over the four faces (the 〜 repeats, so it is an O); ひ〜っ and いや〜っ in the crash
     # every other 〜 is shown upside down: its O stands in the middle of the tile, FW on the same line
-    for tiles, cols, text, font, x, y in (([0x120 + r * 16 + k for r in range(4) for k in range(4)], 4, "FW", "roar", 14, 14),
-                                          ((0x124, 0x125, 0x134, 0x135), 2, "O", "roaring", 9, 1),
+    for tiles, cols, text, font, x, y in (([0x120 + r * 16 + k for r in range(4) for k in range(4)], 4, "FW", "roar", 17, 14),
+                                          ((0x124, 0x125, 0x134, 0x135), 2, "O", "roaring", 8, 1),
                                           ((0x126, 0x127, 0x136, 0x137), 2, "O", "roaring", 7, 1)):
         c = gfx.Canvas(block(FACES), tiles, cols)
         c.fill(None, 0)
         c.text(x, y, text, 15, font, edge=13, align="c")
         c.save()
+    assert out[GO_SPRITE:GO_SPRITE + 3] == b"\xDA\xCC\x24"
+    out[GO_SPRITE] = 0xE0  # the first O, as far from the row behind it as those are from each other
     for first, n, text in ((0x1A2, 6, "EEEK!"), (0x1A8, 8, "NOOOO!")):
         c = gfx.Canvas(block(CRASH), [first + r * 16 + k for r in range(2) for k in range(n)], n)
         c.fill(None, 0)
@@ -224,7 +229,7 @@ def manga(block, out):  # the five panels under the staff credits
     for rect in ((77, 0, 96, 35), (79, 35, 95, 39), (97, 0, 115, 43), (178, 0, 190, 43),  # bubbles
                  (0, 63, 23, 118), (9, 114, 14, 119), (75, 63, 96, 96), (80, 94, 92, 98), (97, 64, 122, 94)):
         c.fill(rect, paper)
-    column(85, 5, 10, "HALT,", "YOU", "LOT!")  # まてい きさまら
+    column(85, 5, 10, "HALT", "YOU", "LOT!")  # まてい きさまら
     column(106, 6, 10, "ODD", "GUY", "...")  # 変なヤツ…
     column(182, 6, 10, "WHO", "IS", "HE?")  # 何あいつ…
     # よろこぶのは… ワタシをたおしてからにしろっ!!, right to left: here the left bubble is read first
@@ -234,7 +239,7 @@ def manga(block, out):  # the five panels under the staff credits
     for rect in ((60, 64, 62, 74), (62, 64, 67, 87), (67, 64, 70, 75), (63, 82, 69, 93), (66, 93, 69, 104), (66, 104, 78, 119),  # じゃ〜ん
                  (146, 66, 158, 86), (155, 86, 162, 96), (124, 94, 143, 105), (136, 104, 154, 113)):  # あっ… ぞろぞろ
         c.heal(rect, {dark})
-    column(66, 66, 7, *"TADAAA!")
+    column(66, 67, 7, *"TADA!")
     c.text(143, 74, "AH...", dark, "tiny")
     c.text(124, 97, "TROMP", dark, "tiny")
     c.text(131, 105, "TROMP", dark, "tiny")
