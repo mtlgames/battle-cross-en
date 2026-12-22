@@ -42,6 +42,8 @@ Standing non-bugs, `ok`:
   paced by line ends, and many boxes of the real screens are narrower than the viewer's;
 - story text stands on the backs of an audience's heads: light grey dots and dark shapes beside letters are hair, not
   accents, commas or extra strokes (`Heat 1` has no apostrophe). Compare the same spot in the original before you report one;
+- race screens: the little panels at the top cycle through faces, mugs and stars; riders who sit out also get a scrolling
+  `ON BREAK`, a letter or two at a time;
 - `Clock Tower Course` starts one pixel from the ring cursor: the longest name, ending where the others do;
 - a sentence that goes on in the next string: the original splits those speeches too;
 - the slanted left scroll on story pages says GO; the seal character beside it is drawn decoration;

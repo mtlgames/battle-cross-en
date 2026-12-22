@@ -64,6 +64,9 @@ tilemap queue, waits and box set-up stay; only the "draw one code" step is repla
   lines, `$400` bytes 6, so instant text is held to 10 cells a frame. The original's own box clear ends at 261-262.
 - **Rows:** `docs/boxes.tsv` gives the width of every row the game draws. The menu help asks for 4 rows although its strings
   have 3 line ends (the original runs on into the next string's blank first line); the English has all 4.
+- **Edge:** on the story stage (`build.OUTLINED`) letters have a one-pixel edge in colour 1, which the build turns black in the
+  stage's text palettes 0-4 (ROM `0x3AE09` + 8n; only the Japanese font's smoothing used it). Without it the audience's shiny hair
+  filled the H of "Hayato" to an N. Other boxes have a plain panel, and their palettes keep the grey.
 - **Label and map lines** are one letter a cell; in maps each letter takes the colour of the nearest Japanese letter.
 
 ## Strings: 250, all in bank `$93`

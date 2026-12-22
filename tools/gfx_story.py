@@ -35,8 +35,8 @@ def hooray(c):  # やったネ, either side of him
     c.heal((66, 16, 96, 48), {1, 5, 12, 13})
     c.heal((61, 32, 66, 40), {5, 12, 13})
     c.shape([(60, 37), (95, 55), (95, 63), (60, 39)], 5, on={4, 15})
-    c.text(3, 21, "HOO", 5, "button", edge=12, around=SHADOW)
-    c.text(94, 21, "RAY!", 5, "button", edge=12, around=SHADOW, align="r")
+    c.text(5, 22, "HOO", 5, "tall", edge=12, around=SHADOW)
+    c.text(92, 22, "RAY!", 5, "tall", edge=12, around=SHADOW, align="r")
 
 
 def card(c):  # お店 きてね

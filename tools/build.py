@@ -102,6 +102,10 @@ def put_labels(rom, out, font, script):
         if size == 2:  # a letter takes the colour of the nearest Japanese one: blank cells have none
             ink = {i: buf[o + 1] & 0xFC for i, o in enumerate(top) if buf[o] or buf[o + 1] & 3}
             colour = [ink[min(ink, key=lambda i: abs(i - x))] for x in range(len(top))]
+            if name != "party_00":  # a word has one colour, its last letter's; the party title is a rainbow
+                for x in range(len(top) - 2, -1, -1):
+                    if cells[x] != (0, 0) and cells[x + 1] != (0, 0):
+                        colour[x] = colour[x + 1]
         for at, new in zip((top, bottom), zip(*cells)):
             for x, (o, t) in enumerate(zip(at, new)):
                 if size == 1 and t > 0xFF:

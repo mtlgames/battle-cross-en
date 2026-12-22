@@ -11,6 +11,6 @@ course	none	14	work/qa/shots/box_course.png	cells 1-3 blank (the cursor ring), s
 course_card	none	32	work/qa/shots/box_course.png	cells 4-17 are overwritten by the course name; Course from cell 19 on	-
 yesno	none	6	work/qa/shots/box_party.png	right column of party mode	-
 trial_menu	none	14	work/qa/shots/box_trial_menu.png	entry 00 has 16 cells, 01 has 14; cells 1-2 of 00 blank as in the original	-
-party	none	28	work/qa/shots/box_party.png	line 00: cells 9-24 (between the ornaments); 01, 02: from cell 13 (a number is drawn on 8-11); 03: cells 4-28; 04: cells 4-21, then the yesno label; 05: cells 6-19, the number is on 23-26, a counter word on 27-28	-
+party	none	28	work/qa/shots/box_party.png	line 00: cells 9-24 (between the ornaments); 01, 02: from cell 12 (a number is drawn on 8-11); 03: cells 4-28; 04: cells 4-21, then the yesno label; 05: cells 6-19, the number is on 23-26, a counter word on 27-28	-
 party_prompt	none	26	work/qa/shots/box_party.png	cell 27 touches the frame, more wraps to the left edge	-
 no_pad	none	31	work/qa/shots/box_no_pad.png	a full-screen page: cells 2-31	-
