@@ -11,7 +11,10 @@ Drawn text (rows of `docs/re/graphics.md`), from the phase-6 graphics reviews, a
 - [x] G01 (`menu_*`): letters lit from the top left with the palette's highlight, as the Japanese ones were
 - [x] G30 (`story00_0E`): the second "tap" stands clear of Hayato's hair
 - [x] G31 (`story00_16`): "THE WORLD..."
-- [x] G47 (`story03_18`): "SLURP" in the smaller font, clear of the panel edge and the face
+- [x] G47 (`story03_18`): "SLURP" in the smaller font, clear of the face and the panel's black edge, which is whole (phase-7 review)
+- [x] G40 (`story01_1E`): thin outline at the top of the thought bubble, no black smear (phase-7 review)
+- [x] G08 (`bet`): "TO BEGIN♥" starts under the S of START, clear of frame and rabbit (phase-7 review)
+- [x] credits page 10: both columns 8 px further left, "Tomo-chan's Papa" clear of the screen's edge (phase-7 review)
 - [x] G48 (`story03_27`), G51 (`gp_lose3`): no EAT behind or beside the growls, which now stand on the wallpaper's own lines
 - [x] G35 (`story0E_14`): the burst's edge right of "WE'RE HERE!" is a straight line again
 - [x] G53 (`story03_08`): all of CHIPS is on the bag

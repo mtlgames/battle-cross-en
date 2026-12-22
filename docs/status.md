@@ -23,6 +23,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Phase 7 (checks): `tools/check.py` runs tests, script lint and box widths side by side; `tests/test_writes.py` allows
   writes only in named ranges and compares every packed block unpacked. The build now fixes the header checksum (it was the
   Japanese one). `docs/polish.md` is all ticked, each change seen in an emulator shot; the viewer's shots are of this build.
+  The phase-7 review's findings (one Important, four Minor, all art but one test) are fixed and re-shot.
 - **Next:** Phase 8: all scene states and shots in `work/states/` but the viewer's (`_run/view_*`) are older than the
   phase-7 art, text and checksum changes, so start with `scene_states.py regen`, then sheets, `qa_gate.py init`, verdicts by the
   review agent, `inkbox.py`, `textcover.py`; put the real check into `docs/status.json`.

@@ -100,6 +100,9 @@ def shirt(c):  # 速
 
 def dreaming_girls(c):  # うっとり
     c.heal((0, 0, 28, 14), {1, 4, 5, 15})
+    c.fill((23, 9, 27, 10), 12)  # the top of the thought bubble, which the り covered
+    for rect in ((23, 10, 27, 11), (22, 11, 27, 12), (22, 12, 28, 13)):
+        c.fill(rect, 8)
     c.text(1, 3, "SWOON", 5, "tiny", edge=15)
 
 
@@ -175,9 +178,10 @@ def snack(c):  # ポテチ on the bag, which runs on past the picture's edge
 
 def food_dream(c):  # うっとり…; じゅる
     c.heal((62, 0, 96, 9), {12, 13})
-    c.heal((48, 36, 62, 64), {12, 13}, "h")
+    for y in range(36, 64):  # right of the panel's slanted border, which is black too
+        c.heal((58 - (y - 36) // 2, y, 62, y + 1), {12, 13}, "h")
     c.text(95, 1, "SWOON...", 12, "tiny", align="r")
-    for k, x in enumerate((61, 60, 58, 56, 53)):
+    for k, x in enumerate((61, 59, 58, 56, 53)):
         c.text(x, 34 + k * 6, "SLURP"[k], 12, "tiny", align="c")
 
 

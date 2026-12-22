@@ -18,8 +18,8 @@ STAFF_LINES = (  # map row, then a centred line or (x, align, text)s
     (54, (110, "l", "Tsuyoshi")), (56, "GRAPHICS"), (59, (110, "r", "Ito-chan")),
     (62, (110, "r", "Shiopi"), (146, "l", "Hiro-chan")), (64, "TEST PLAYERS"), (67, "Atsuki Takeda"),
     (70, (116, "r", "Takashi Abe"), (140, "l", "Toshiyuki Hino")), (72, "SPECIAL THANKS"),
-    (75, (116, "r", "Atsushi Osuga"), (140, "l", "Takashi Matsuda")),
-    (78, (116, "r", "Ichiro Honma"), (140, "l", "Tomo-chan's Papa")))
+    (75, (108, "r", "Atsushi Osuga"), (132, "l", "Takashi Matsuda")),
+    (78, (108, "r", "Ichiro Honma"), (132, "l", "Tomo-chan's Papa")))
 STAGE, PRAISE =0x0AD42D, (0x09F8FA, 0x09F910, 0x09F926, 0x09F93C)
 TIPS, ABSENT = 0x09F27E, 0x09F32F  # label records (1 row, n tiles, tile numbers); 7x2 bytes copied into each empty player box
 
@@ -84,10 +84,11 @@ def bet(block, out):  # the odds page and the grid of bets to its right
     heart = [row[209:216] for row in odds.px[121:128]]
     odds.fill((168, 120, 216, 128), 10)
     odds.fill((209, 104, 224, 112), 10)
-    odds.text(166, 121, "TO BEGIN", 15, "start")
+    odds.text(169, 121, "TO BEGIN", 15, "start", gap=-1)
     for y, row in enumerate(heart):
-        odds.px[121 + y][215:222] = row
+        odds.px[121 + y][211:218] = row
     grid = screens.canvas(out, GRID)
+    assert 0x78 in grid.tiles
     for i, t in enumerate(grid.tiles):
         if t == 0x78:  # the い of ばい; here it isn't tile 0E
             grid.put(i, grid.tile(0x20 + 4))

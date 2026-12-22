@@ -10,7 +10,6 @@ sys.path.append(str(ROOT / "tools"))
 
 import build  # noqa: E402
 import extract  # noqa: E402
-import gfx_screens as screens  # noqa: E402
 import jptext  # noqa: E402
 import lz  # noqa: E402
 import romdiff  # noqa: E402
@@ -48,9 +47,11 @@ def test_writes_stay_in_their_places(rom, english):
     # labels and tile maps that aren't packed
     allowed += [range(min(at), max(at) + size_) for _, _, block, top, bottom, size_ in extract.tile_lines(rom, extract.blocks(rom))
                 if block is None for at in (top, bottom)]
-    allowed += size(28 * 64, screens.ODDS, screens.GRID) + size(14, screens.ABSENT) + size(10, screens.ENDS)
-    allowed += [range(a, a + 2 + 2 * rom[a + 1]) for a in screens.PRAISE] + size(1, screens.GO_SPRITE)
-    at = screens.TIPS
+    # written out here, not taken from gfx_screens: a wrong address there must fail
+    allowed += size(28 * 64, 0x03BE47, 0x03C647) + size(14, 0x09F32F) + size(10, 0x09FAFF)  # odds, grid, absent, The End
+    allowed += [range(a, a + 2 + 2 * rom[a + 1]) for a in (0x09F8FA, 0x09F910, 0x09F926, 0x09F93C)]  # praise
+    allowed += size(1, 0x09B29C)  # the first O of FWOOOO
+    at = 0x09F27E  # Oyaji's tips
     for _ in range(6):
         allowed.append(range(at + 2, at := at + 2 + rom[at + 1]))
     # packed blocks, and the loader's address of each
