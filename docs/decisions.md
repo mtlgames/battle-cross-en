@@ -15,3 +15,4 @@ D1-D7 are the owner's standing answers for one-shot runs, given in the run promp
 | D5 | 2026-12-22 | Graphics text left in Japanese | none (default), list | Translate all of it (titles, menus, banners, cards); the original Japanese logo stays only if it has no official English version |
 | D6 | 2026-12-22 | Specs and plans | need approval, pre-approved | Pre-approved: keep going through checkpoints. The run ends at a built and verified release zip; no GitHub release, no visibility change |
 | D7 | 2026-12-22 | Review agent | claude, codex, opencode, antigravity | `claude:claude-opus-5-6:high`, through the skill's `review_agent.py`; a harness that names another in its prompt wins |
+| D8 | 2026-12-24 | Publish v1.0 (replaces the last sentence of D6) | - | Yes, after the user's own play session ("all good", no reports): repository public, GitHub release v1.0, then `tools/clean.py` |

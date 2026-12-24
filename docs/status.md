@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: passed. v1.0 is built and verified in `release/` (2026-12-23), not published. Build sha1 is in the zip's README.
+- **Phase:** 9. Release: passed. v1.0 was built and verified on 2026-12-23, played by the user without a report and published on
+  2026-12-24 (GitHub release `v1.0`, zip also in `release/`). Build sha1 is in the zip's README.
 - **Done:** Phase 0 (setup). Phase 1 (recon): text codes, all 250 strings, label tables, LZ format, ROM map, free space and
   the graphics-text survey are in `docs/re/`; `tests/test_recon.py` guards them. No earlier patch turned up in two web
   searches (romhacking.net itself not checked). Phase 2 (debug tool): `tools/debug/warp.lua` reaches all 90 scenes of
@@ -33,7 +34,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Phase 9 (release): eight agent playtesters covered every route won and lost, the finale both ways, credits, menus, a real race,
   Skill Test and party mode; all 14 findings are fixed (`docs/bugs.md`), the changed scenes re-shot and re-reviewed (two passes),
   the changed chapters re-read. `tools/release.py --version 1.0 --force` exits 0: `release/Battle_Cross_EN_v1.0.zip` (BPS + README).
-- **Next:** the user publishes, if they want to (`references/pipeline.md` "Publish" in the skill).
+- **Next:** player reports (`gh issue list --label bug`). `tools/clean.py` ran after publishing: before new work, fetch the emulator and
+  asar again ("Fresh clone" in `AGENTS.md`) and build; `work/states_jp/` and the playtest shots named in `docs/bugs.md` are gone.
   After any code, font or art change: `scene_states.py regen`, `tools/tour.py`, verdicts for what `qa_gate.py todo` lists; after a
   text change also `batches.py chapters` and the story verdicts (`release.py` stops at both), then `release.py --version 1.1`.
   - Emulator slots are shared with other sessions on this machine: long scenes can wait minutes for one.
